@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Language } from '../types';
 import { BrandMark } from './BrandMark';
 import { BRANDS } from './brands';
+import { STACK_NOTES } from './stackNotes';
 
 // ─── Faixa "Onde atuei" ───────────────────────────────────────────────────────
 // Logo (ou nome, quando não há arquivo público) + legenda com o papel.
@@ -67,6 +68,33 @@ const STACK: { k: [string, string]; ids: string[] }[] = [
 ];
 
 
+// Tile com balão de resumo (hover e foco). O balão é deslocado para não sair da tela.
+const StackTile: React.FC<{ id: string; pt: boolean }> = ({ id, pt }) => {
+  const note = STACK_NOTES[id]?.[pt ? 0 : 1];
+  const ref = React.useRef<HTMLSpanElement>(null);
+  const place = () => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.setProperty('--shift', '0px');
+    const r = el.getBoundingClientRect();
+    // limites: a área da seção (que corta o que passa dela) ou a tela
+    const box = el.closest('.stack-groups')?.getBoundingClientRect();
+    const minX = Math.max(8, box?.left ?? 0);
+    const maxX = Math.min(document.documentElement.clientWidth - 8, box?.right ?? Infinity);
+    const shift = r.left < minX ? minX - r.left : r.right > maxX ? maxX - r.right : 0;
+    el.style.setProperty('--shift', `${shift}px`);
+  };
+  return (
+    <div className="stack-tile brand-host" tabIndex={note ? 0 : undefined}
+      aria-describedby={note ? `note-${id}` : undefined}
+      onMouseEnter={place} onFocus={place}>
+      <BrandMark id={id} height={id === 'aws' ? 34 : id === 'px4' ? 24 : id === 'aeropendulo' ? 34 : 28} maxWidth={64} />
+      <span className="stack-name">{BRANDS[id]?.name}</span>
+      {note && <span ref={ref} id={`note-${id}`} role="tooltip" className="stack-note">{note}</span>}
+    </div>
+  );
+};
+
 export const StackGrid: React.FC<{ lang: Language }> = ({ lang }) => {
   const pt = lang === 'pt';
   return (
@@ -94,10 +122,7 @@ export const StackGrid: React.FC<{ lang: Language }> = ({ lang }) => {
             </div>
             <div className="stack-tiles">
               {g.ids.map(id => (
-                <div key={id} className="stack-tile brand-host">
-                  <BrandMark id={id} height={id === 'aws' ? 34 : id === 'px4' ? 24 : id === 'aeropendulo' ? 34 : 28} maxWidth={64} />
-                  <span className="stack-name">{BRANDS[id]?.name}</span>
-                </div>
+                <StackTile key={id} id={id} pt={pt} />
               ))}
             </div>
           </motion.div>
