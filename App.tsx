@@ -28,6 +28,8 @@ import { AuroraBackground } from './components/AuroraBackground';
 import { MediumPosts } from './components/MediumPosts';
 import { TrustBand, StackGrid } from './components/BrandSections';
 import { LogoPlate } from './components/BrandMark';
+import { NoteHost } from './components/Note';
+import { TAG_NOTES } from './components/tagNotes';
 import { ProjectVisual, hasProjectVisual } from './components/ProjectVisual';
 
 // ─── Theme tokens: Graphite & Copper (night-mountain) ────────────────────────
@@ -844,9 +846,7 @@ const App: React.FC = () => {
                   <p style={{ margin: '0 0 16px', fontSize: 14, lineHeight: 1.6, color: 'var(--fg-muted)' }}>{p.d}</p>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
                     {p.tags.map(tag => (
-                      <span key={tag} className="chip">
-                        {tag}
-                      </span>
+                      <NoteHost key={tag} id={tag} className="chip" note={TAG_NOTES[tag]?.[pt ? 0 : 1]}>{tag}</NoteHost>
                     ))}
                   </div>
                 </div>
@@ -873,7 +873,7 @@ const App: React.FC = () => {
                   ? 'var(--accent-2)'
                   : 'var(--fg-muted)';
               return (
-                <motion.article key={i} data-proj-key={proj.id ?? String(i)} className="mod card-interactive"
+                <motion.article key={i} data-proj-key={proj.id ?? String(i)} className="mod card-interactive proj-card"
                   initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-30px' }}
                   transition={{ duration: 0.6, ease: [0.2, 0.7, 0.2, 1] }}
@@ -1029,9 +1029,7 @@ const App: React.FC = () => {
                     margin: '18px 0 0', paddingTop: 16, borderTop: '1px solid var(--line)',
                   }}>
                     {proj.tags.map(tag => (
-                      <span key={tag} className="tech-tag">
-                        {tag}
-                      </span>
+                      <NoteHost key={tag} id={tag} className="tech-tag" note={TAG_NOTES[tag]?.[pt ? 0 : 1]}>{tag}</NoteHost>
                     ))}
                   </div>
 
@@ -1119,9 +1117,7 @@ const App: React.FC = () => {
                   </p>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
                     {exp.tags.map(tag => (
-                      <span key={tag} className="chip">
-                        {tag}
-                      </span>
+                      <NoteHost key={tag} id={tag} className="chip" note={TAG_NOTES[tag]?.[pt ? 0 : 1]}>{tag}</NoteHost>
                     ))}
                   </div>
                 </div>
@@ -1188,9 +1184,7 @@ const App: React.FC = () => {
                   </p>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
                     {r.tags.map(tag => (
-                      <span key={tag} className="chip">
-                        {tag}
-                      </span>
+                      <NoteHost key={tag} id={tag} className="chip" note={TAG_NOTES[tag]?.[pt ? 0 : 1]}>{tag}</NoteHost>
                     ))}
                   </div>
                 </div>
@@ -1259,7 +1253,7 @@ const App: React.FC = () => {
                   alignItems: 'flex-start', textAlign: 'left',
                 }}>
                   <span className="modbar" />
-                  {/* Mesma placa de logo da Trajetória */}
+                  {/* Mesma placa de logo da Experiência */}
                   <div style={{ marginBottom: 18 }}>
                     <LogoPlate id={edu.id === 'oracle' ? 'oracle-one' : edu.id} />
                   </div>

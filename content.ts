@@ -5,7 +5,7 @@ export const translations: Record<Language, Content> = {
     nav: {
       about:      "Sobre",
       focus:      "Foco",
-      experience: "Trajetória",
+      experience: "Experiência",
       projects:   "Projetos",
       opensource: "Open Source",
       research:   "Pesquisa",
@@ -51,7 +51,7 @@ export const translations: Record<Language, Content> = {
       publications: "Publicações",
     },
     experience: {
-      title:    "Trajetória",
+      title:    "Experiência",
       subtitle: "Da bancada de engenharia à IA na borda",
     },
     projects: {
@@ -92,7 +92,7 @@ export const translations: Record<Language, Content> = {
     nav: {
       about:      "About",
       focus:      "Focus",
-      experience: "Path",
+      experience: "Experience",
       projects:   "Projects",
       opensource: "Open Source",
       research:   "Research",
@@ -138,7 +138,7 @@ export const translations: Record<Language, Content> = {
       publications: "Publications",
     },
     experience: {
-      title:    "Path",
+      title:    "Experience",
       subtitle: "From the engineering bench to AI at the edge",
     },
     projects: {

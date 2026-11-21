@@ -499,8 +499,8 @@ export const ProjectVisual: React.FC<{ id: string; lang: Language }> = ({ id, la
       </svg>
       <div className="pv-stack">
         {v.stack.map(b => (
-          <span key={b} className="brand-host" style={{ display: 'inline-flex' }}>
-            <BrandMark id={b} height={({ aws: 24, ufabc: 30, ufpa: 30, afosr: 24 } as Record<string, number>)[b] ?? 20} maxWidth={64} />
+          <span key={b} className="logo-box pv-logo brand-host">
+            <BrandMark id={b} height={({ aws: 16, ufabc: 22, ufpa: 22, afosr: 16 } as Record<string, number>)[b] ?? 18} maxWidth={24} />
           </span>
         ))}
       </div>
