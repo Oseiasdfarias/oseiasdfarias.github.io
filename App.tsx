@@ -30,6 +30,7 @@ import { TrustBand, StackGrid } from './components/BrandSections';
 import { LogoPlate } from './components/BrandMark';
 import { NoteHost } from './components/Note';
 import { SubLabel } from './components/SubLabel';
+import { Highlights } from './components/Highlights';
 import { TAG_NOTES } from './components/tagNotes';
 import { ProjectVisual, hasProjectVisual } from './components/ProjectVisual';
 
@@ -321,13 +322,13 @@ const App: React.FC = () => {
 
   // Ordem idêntica à das seções na página
   const NAV_ITEMS: { id: string; label: string; drawerOnly?: boolean }[] = [
-    { id: 'about',        label: content.nav.about },
-    { id: 'capabilities', label: content.nav.focus },
-    { id: 'projects',     label: content.nav.projects },
     { id: 'experience',   label: content.nav.experience },
+    { id: 'projects',     label: content.nav.projects },
+    { id: 'capabilities', label: content.nav.focus },
     { id: 'research',     label: content.nav.research },
-    { id: 'writing',      label: content.nav.writing },
     { id: 'education',    label: content.nav.education },
+    { id: 'about',        label: content.nav.about },
+    { id: 'writing',      label: content.nav.writing },
     { id: 'community',    label: content.nav.community, drawerOnly: true },
     { id: 'contact',      label: content.nav.contact },
   ];
@@ -722,6 +723,10 @@ const App: React.FC = () => {
                 className="btn btn-primary" style={{ height: 42, padding: '0 20px', fontSize: 14 }}>
                 {content.hero.ctaPrimary} <ArrowRight size={15} />
               </a>
+              <a href={(CV_FILES.find(f => f.lang === lang) ?? CV_FILES[0]).href} download
+                className="btn" style={{ height: 42, padding: '0 20px', fontSize: 14 }}>
+                {pt ? 'Baixar CV' : 'Download CV'} <Download size={15} />
+              </a>
               <a href="#contact"
                 onClick={e => { e.preventDefault(); scrollTo('contact'); }}
                 className="btn" style={{ height: 42, padding: '0 20px', fontSize: 14 }}>
@@ -748,108 +753,62 @@ const App: React.FC = () => {
           <TrustBand lang={lang} />
         </section>
 
-        {/* ── METRICS ─────────────────────────────────────────── */}
-        <section className="github-strip" style={{
-          padding: 'clamp(28px,4vw,44px) 0',
-          borderBottom: '1px solid var(--line)',
-        }}>
-          <GithubActivity lang={lang} />
+        {/* ── DESTAQUES EM NÚMEROS ────────────────────────────── */}
+        <section style={{ padding: 'clamp(28px,4vw,44px) 0', borderBottom: '1px solid var(--line)' }}>
+          <Highlights lang={lang} onGo={scrollTo} />
         </section>
 
-        {/* ── ABOUT §00 ──────────────────────────────────────── */}
-        <section id="about" data-section="about" style={{
+        {/* ── EXPERIENCE §01 ─────────────────────────────────── */}
+        <section id="experience" data-section="experience" style={{
           scrollMarginTop: 70,
           padding: 'clamp(40px,6vw,72px) 0',
           borderBottom: '1px solid var(--line)',
         }}>
-          <SectionHeader
-            num="§00"
-            title={content.about.title}
-            subtitle={`[ 04 ${pt ? 'PILARES' : 'PILLARS'} ]`}
-          />
-          <FadeIn>
-            <p style={serif('clamp(20px,2.5vw,28px)' as unknown as number, 400, {
-              lineHeight: 1.4, letterSpacing: '-.015em', margin: '0 0 28px', maxWidth: 900,
-              color: 'var(--fg)', borderLeft: '2px solid var(--accent)', paddingLeft: 22,
-            })}>
-              {content.about.lede}
-            </p>
-          </FadeIn>
-          <div className="about-paras-grid" style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
-            gap: 20,
-          }}>
-            {content.about.paras.map((para, i) => (
-              <FadeIn key={i} delay={i * 0.08}>
-                <div className="mod" style={{
-                  border: '1px solid var(--line)',
-                  borderRadius: 0,
-                  background: 'var(--panel)',
-                  padding: '24px 22px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  height: '100%',
+          <SectionHeader num="§01" title={content.experience.title}
+            subtitle={pt ? 'TRAJETÓRIA' : 'TRACK RECORD'} />
+
+          <div style={{ maxWidth: 900 }}>
+            {experience.map((exp, i) => (
+              <motion.div key={i}
+                className="experience-row"
+                initial={{ opacity: 0, x: 14 }} whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: '-5%' }}
+                transition={{ duration: 0.65, delay: i * 0.07, ease: [0.2, 0.7, 0.2, 1] }}
+                style={{
+                  display: 'grid', gridTemplateColumns: '200px 1fr',
+                  gap: 24, padding: '22px 0', borderTop: '1px solid var(--line)',
                 }}>
-                  <span className="modbar" />
-                  <div style={{
-                    width: 38, height: 38, borderRadius: 0, marginBottom: 16,
-                    border: '1px solid var(--accent)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    ...mono(12, { color: 'var(--accent-2)' }),
-                  }}>
-                    0{i + 1}
-                  </div>
-                  <p style={{
-                    fontSize: 14,
-                    lineHeight: 1.65,
-                    color: 'var(--fg-muted)',
-                    margin: 0,
-                  }}
-                    dangerouslySetInnerHTML={{ __html: para }} />
+                <div className="experience-period"
+                  style={mono(12, { color: 'var(--fg-soft)', paddingTop: 4 })}>
+                  {exp.period}
+                  {exp.brand && <LogoPlate id={exp.brand} />}
                 </div>
-              </FadeIn>
-            ))}
-          </div>
-        </section>
-
-        {/* ── CAPABILITIES §01 ───────────────────────────────── */}
-        <section id="capabilities" data-section="capabilities" style={{
-          scrollMarginTop: 70,
-          padding: 'clamp(40px,6vw,72px) 0',
-          borderBottom: '1px solid var(--line)',
-        }}>
-          <SectionHeader
-            num="§01" title={content.focus.title}
-            subtitle={`[ 04 ${pt ? 'MÓDULOS' : 'MODULES'} ]`}
-          />
-          <div className="capabilities-grid"
-            style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(252px,1fr))', gap: 20, alignItems: 'stretch' }}>
-            {content.focus.pillars.map((p, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.6, delay: i * 0.07, ease: [0.2, 0.7, 0.2, 1] }}
-                style={{ display: 'flex', flexDirection: 'column' }}
-              >
-                <div className="mod" style={{
-                  border: '1px solid var(--line)', borderRadius: 0,
-                  background: 'var(--panel)', padding: '24px 22px',
-                  display: 'flex', flexDirection: 'column', flex: 1,
-                }}>
-                  <span className="modbar" />
+                <div>
                   <div style={{
-                    display: 'flex', alignItems: 'center',
-                    justifyContent: 'space-between', marginBottom: 18, ...mono(11),
+                    display: 'flex', alignItems: 'baseline', gap: 11,
+                    flexWrap: 'wrap', marginBottom: 4,
                   }}>
-                    <span style={{ color: 'var(--accent)' }}>[{p.k}]</span>
-                    <span style={{ color: 'var(--fg-soft)' }}>M.0{i + 1}</span>
+                    <h3 style={serif(19, 500, { margin: 0 })}>{exp.title}</h3>
+                    <span className="badge">
+                      {exp.type === 'industry'
+                        ? (pt ? 'Mercado' : 'Industry')
+                        : exp.type === 'volunteer'
+                          ? (pt ? 'Voluntário' : 'Volunteer')
+                          : (pt ? 'Pesquisa' : 'Research')}
+                    </span>
+                    {exp.current && (
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                        <LiveDot />
+                        <span style={mono(10, { color: 'var(--accent)' })}>{pt ? 'atual' : 'current'}</span>
+                      </span>
+                    )}
                   </div>
-                  <h3 style={serif(22, 500, { margin: '0 0 9px', letterSpacing: '-.01em' })}>{p.t}</h3>
-                  <p style={{ margin: '0 0 16px', fontSize: 14, lineHeight: 1.6, color: 'var(--fg-muted)' }}>{p.d}</p>
+                  <p style={{ margin: '0 0 10px', ...mono(12, { color: 'var(--fg-muted)' }) }}>{exp.company}</p>
+                  <p style={{ margin: '0 0 12px', fontSize: 14.5, lineHeight: 1.62, color: 'var(--fg-muted)' }}>
+                    {exp.description}
+                  </p>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
-                    {p.tags.map(tag => (
+                    {exp.tags.map(tag => (
                       <NoteHost key={tag} id={tag} className="chip" note={TAG_NOTES[tag]?.[pt ? 0 : 1]}>{tag}</NoteHost>
                     ))}
                   </div>
@@ -857,7 +816,6 @@ const App: React.FC = () => {
               </motion.div>
             ))}
           </div>
-          <StackGrid lang={lang} />
         </section>
 
         {/* ── PROJECTS §02 ───────────────────────────────────── */}
@@ -1070,57 +1028,43 @@ const App: React.FC = () => {
           </FadeIn>
         </section>
 
-        {/* ── EXPERIENCE §03 ─────────────────────────────────── */}
-        <section id="experience" data-section="experience" style={{
+        {/* ── CAPABILITIES §03 ───────────────────────────────── */}
+        <section id="capabilities" data-section="capabilities" style={{
           scrollMarginTop: 70,
           padding: 'clamp(40px,6vw,72px) 0',
           borderBottom: '1px solid var(--line)',
         }}>
-          <SectionHeader num="§03" title={content.experience.title}
-            subtitle={pt ? 'TRAJETÓRIA' : 'TRACK RECORD'} />
-
-          <div style={{ maxWidth: 900 }}>
-            {experience.map((exp, i) => (
-              <motion.div key={i}
-                className="experience-row"
-                initial={{ opacity: 0, x: 14 }} whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: '-5%' }}
-                transition={{ duration: 0.65, delay: i * 0.07, ease: [0.2, 0.7, 0.2, 1] }}
-                style={{
-                  display: 'grid', gridTemplateColumns: '200px 1fr',
-                  gap: 24, padding: '22px 0', borderTop: '1px solid var(--line)',
+          <SectionHeader
+            num="§03" title={content.focus.title}
+            subtitle={`[ 04 ${pt ? 'MÓDULOS' : 'MODULES'} ]`}
+          />
+          <div className="capabilities-grid"
+            style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(252px,1fr))', gap: 20, alignItems: 'stretch' }}>
+            {content.focus.pillars.map((p, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.6, delay: i * 0.07, ease: [0.2, 0.7, 0.2, 1] }}
+                style={{ display: 'flex', flexDirection: 'column' }}
+              >
+                <div className="mod" style={{
+                  border: '1px solid var(--line)', borderRadius: 0,
+                  background: 'var(--panel)', padding: '24px 22px',
+                  display: 'flex', flexDirection: 'column', flex: 1,
                 }}>
-                <div className="experience-period"
-                  style={mono(12, { color: 'var(--fg-soft)', paddingTop: 4 })}>
-                  {exp.period}
-                  {exp.brand && <LogoPlate id={exp.brand} />}
-                </div>
-                <div>
+                  <span className="modbar" />
                   <div style={{
-                    display: 'flex', alignItems: 'baseline', gap: 11,
-                    flexWrap: 'wrap', marginBottom: 4,
+                    display: 'flex', alignItems: 'center',
+                    justifyContent: 'space-between', marginBottom: 18, ...mono(11),
                   }}>
-                    <h3 style={serif(19, 500, { margin: 0 })}>{exp.title}</h3>
-                    <span className="badge">
-                      {exp.type === 'industry'
-                        ? (pt ? 'Mercado' : 'Industry')
-                        : exp.type === 'volunteer'
-                          ? (pt ? 'Voluntário' : 'Volunteer')
-                          : (pt ? 'Pesquisa' : 'Research')}
-                    </span>
-                    {exp.current && (
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                        <LiveDot />
-                        <span style={mono(10, { color: 'var(--accent)' })}>{pt ? 'atual' : 'current'}</span>
-                      </span>
-                    )}
+                    <span style={{ color: 'var(--accent)' }}>[{p.k}]</span>
+                    <span style={{ color: 'var(--fg-soft)' }}>M.0{i + 1}</span>
                   </div>
-                  <p style={{ margin: '0 0 10px', ...mono(12, { color: 'var(--fg-muted)' }) }}>{exp.company}</p>
-                  <p style={{ margin: '0 0 12px', fontSize: 14.5, lineHeight: 1.62, color: 'var(--fg-muted)' }}>
-                    {exp.description}
-                  </p>
+                  <h3 style={serif(22, 500, { margin: '0 0 9px', letterSpacing: '-.01em' })}>{p.t}</h3>
+                  <p style={{ margin: '0 0 16px', fontSize: 14, lineHeight: 1.6, color: 'var(--fg-muted)' }}>{p.d}</p>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
-                    {exp.tags.map(tag => (
+                    {p.tags.map(tag => (
                       <NoteHost key={tag} id={tag} className="chip" note={TAG_NOTES[tag]?.[pt ? 0 : 1]}>{tag}</NoteHost>
                     ))}
                   </div>
@@ -1128,6 +1072,15 @@ const App: React.FC = () => {
               </motion.div>
             ))}
           </div>
+          <StackGrid lang={lang} />
+        </section>
+
+        {/* ── METRICS ─────────────────────────────────────────── */}
+        <section className="github-strip" style={{
+          padding: 'clamp(28px,4vw,44px) 0',
+          borderBottom: '1px solid var(--line)',
+        }}>
+          <GithubActivity lang={lang} />
         </section>
 
         {/* ── RESEARCH §04 ───────────────────────────────────── */}
@@ -1219,23 +1172,13 @@ const App: React.FC = () => {
           </div>
         </section>
 
-        {/* ── WRITING §05 ────────────────────────────────────── */}
-        <section id="writing" data-section="writing" style={{
-          scrollMarginTop: 70,
-          padding: 'clamp(40px,6vw,72px) 0',
-          borderBottom: '1px solid var(--line)',
-        }}>
-          <SectionHeader num="§05" title={pt ? 'Artigos' : 'Writing'} subtitle={pt ? 'MEDIUM · SÉRIE IA NA PRÁTICA' : 'MEDIUM · AI IN PRACTICE SERIES'} />
-          <MediumPosts lang={lang} />
-        </section>
-
-        {/* ── EDUCATION §06 ──────────────────────────────────── */}
+        {/* ── EDUCATION §05 ──────────────────────────────────── */}
         <section id="education" data-section="education" style={{
           scrollMarginTop: 70,
           padding: 'clamp(40px,6vw,72px) 0',
           borderBottom: '1px solid var(--line)',
         }}>
-          <SectionHeader num="§06" title={content.education.title}
+          <SectionHeader num="§05" title={content.education.title}
             subtitle={pt ? 'FORMAÇÃO' : 'DEGREES'} />
 
           {/* Degree cards */}
@@ -1278,14 +1221,81 @@ const App: React.FC = () => {
           <Certifications certs={certs} lang={lang} />
         </section>
 
-        {/* ── COMMUNITY §07 ─────────────────────────────────── */}
+        {/* ── ABOUT §06 ──────────────────────────────────────── */}
+        <section id="about" data-section="about" style={{
+          scrollMarginTop: 70,
+          padding: 'clamp(40px,6vw,72px) 0',
+          borderBottom: '1px solid var(--line)',
+        }}>
+          <SectionHeader
+            num="§06"
+            title={content.about.title}
+            subtitle={`[ 04 ${pt ? 'PILARES' : 'PILLARS'} ]`}
+          />
+          <FadeIn>
+            <p style={serif('clamp(20px,2.5vw,28px)' as unknown as number, 400, {
+              lineHeight: 1.4, letterSpacing: '-.015em', margin: '0 0 28px', maxWidth: 900,
+              color: 'var(--fg)', borderLeft: '2px solid var(--accent)', paddingLeft: 22,
+            })}>
+              {content.about.lede}
+            </p>
+          </FadeIn>
+          <div className="about-paras-grid" style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+            gap: 20,
+          }}>
+            {content.about.paras.map((para, i) => (
+              <FadeIn key={i} delay={i * 0.08}>
+                <div className="mod" style={{
+                  border: '1px solid var(--line)',
+                  borderRadius: 0,
+                  background: 'var(--panel)',
+                  padding: '24px 22px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  height: '100%',
+                }}>
+                  <span className="modbar" />
+                  <div style={{
+                    width: 38, height: 38, borderRadius: 0, marginBottom: 16,
+                    border: '1px solid var(--accent)',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    ...mono(12, { color: 'var(--accent-2)' }),
+                  }}>
+                    0{i + 1}
+                  </div>
+                  <p style={{
+                    fontSize: 14,
+                    lineHeight: 1.65,
+                    color: 'var(--fg-muted)',
+                    margin: 0,
+                  }}
+                    dangerouslySetInnerHTML={{ __html: para }} />
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        </section>
+
+        {/* ── WRITING §07 ────────────────────────────────────── */}
+        <section id="writing" data-section="writing" style={{
+          scrollMarginTop: 70,
+          padding: 'clamp(40px,6vw,72px) 0',
+          borderBottom: '1px solid var(--line)',
+        }}>
+          <SectionHeader num="§07" title={pt ? 'Artigos' : 'Writing'} subtitle={pt ? 'MEDIUM · SÉRIE IA NA PRÁTICA' : 'MEDIUM · AI IN PRACTICE SERIES'} />
+          <MediumPosts lang={lang} />
+        </section>
+
+        {/* ── COMMUNITY §08 ─────────────────────────────────── */}
         <section id="community" data-section="community" style={{
           scrollMarginTop: 70,
           padding: 'clamp(40px,6vw,72px) 0',
           borderBottom: '1px solid var(--line)',
         }}>
           <SectionHeader
-            num="§07"
+            num="§08"
             title={pt ? 'Onde estou online' : 'Find me online'}
             subtitle={pt ? '[ 04 CANAIS ]' : '[ 04 CHANNELS ]'}
           />
@@ -1370,7 +1380,7 @@ const App: React.FC = () => {
           </div>
         </section>
 
-        {/* ── CONTACT §08 ────────────────────────────────────── */}
+        {/* ── CONTACT §09 ────────────────────────────────────── */}
         <section id="contact" data-section="contact" style={{
           scrollMarginTop: 70,
           padding: 'clamp(40px,6vw,72px) 0 clamp(48px,7vw,80px)',
@@ -1384,7 +1394,7 @@ const App: React.FC = () => {
             <FadeIn>
               <div>
                 <div style={caps(10, { marginBottom: 18, display: 'flex', alignItems: 'center', gap: 14 })}>
-                  <span style={{ color: 'var(--accent)' }}>08</span>
+                  <span style={{ color: 'var(--accent)' }}>09</span>
                   <span aria-hidden="true" style={{ width: 'clamp(24px,6vw,64px)', height: 1, background: 'var(--line-2)' }} />
                   <span>{pt ? 'CONTATO' : 'CONTACT'}</span>
                 </div>
