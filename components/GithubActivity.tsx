@@ -119,22 +119,14 @@ export const GithubActivity: React.FC<{ lang: Language }> = ({ lang }) => {
                 : `Weekly contributions over the last 12 months; peak of ${weeks[peak].total} in the week of ${fmt(weeks[peak].start, { day: '2-digit', month: 'long' })}.`}
               onMouseLeave={() => setHover(null)}>
               <line x1="0" x2={VW} y1={VH - PAD_B} y2={VH - PAD_B} stroke="var(--line)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+              <path d={area} fill="var(--series)" fillOpacity="0.07" />
               <defs>
-                {/* área com profundidade: cor forte junto à linha, some em direção à base */}
-                <linearGradient id="pulse-area" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor="var(--series)" stopOpacity="0.38" />
-                  <stop offset="0.55" stopColor="var(--series)" stopOpacity="0.12" />
-                  <stop offset="1" stopColor="var(--series)" stopOpacity="0" />
-                </linearGradient>
+                <filter id="pulse-shadow" filterUnits="userSpaceOnUse" x={-20} y={-20} width={VW + 40} height={VH + 60}>
+                  <feDropShadow className="pulse-shadow-near" dx="0" dy="4" stdDeviation="1.2" floodColor="#000" />
+                  <feDropShadow className="pulse-shadow-far" dx="0" dy="8" stdDeviation="4" floodColor="#000" />
+                </filter>
               </defs>
-              <path d={area} fill="url(#pulse-area)" />
-              {/* espessura da fita: cópia escura deslocada para baixo, como uma extrusão */}
-              <path d={line} fill="none" stroke="#000" strokeOpacity="0.45" strokeWidth="5" transform="translate(0 5)"
-                strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-              <path d={line} fill="none" stroke="var(--series)" strokeWidth="3.5"
-                strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-              {/* brilho na aresta de cima */}
-              <path d={line} fill="none" stroke="#fff" strokeOpacity="0.45" strokeWidth="1" transform="translate(0 -1)"
+              <path className="pulse-line" filter="url(#pulse-shadow)" d={line} fill="none" stroke="var(--series)" strokeWidth="2"
                 strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
               <line x1={x(focus)} x2={x(focus)} y1={PAD_T - 6} y2={VH - PAD_B} stroke="var(--fg-soft)" strokeWidth="1"
                 strokeDasharray="2 3" vectorEffect="non-scaling-stroke" opacity={hover !== null ? 0.8 : 0.4} />
@@ -147,8 +139,8 @@ export const GithubActivity: React.FC<{ lang: Language }> = ({ lang }) => {
             {/* ponto e rótulos em HTML para não deformar com preserveAspectRatio="none" */}
             <span aria-hidden="true" style={{
               position: 'absolute', left: `${(x(focus) / VW) * 100}%`, top: `${(y(weeks[focus].total) / VH) * 100}%`,
-              width: 12, height: 12, borderRadius: 999, transform: 'translate(-50%,-50%)',
-              background: 'radial-gradient(circle at 35% 30%, #fff 0, var(--series) 45%, color-mix(in srgb, var(--series) 55%, #000) 100%)', boxShadow: '0 0 0 2px var(--bg), 0 3px 6px rgba(0,0,0,.45)', pointerEvents: 'none',
+              width: 9, height: 9, borderRadius: 999, transform: 'translate(-50%,-50%)',
+              background: 'var(--series)', boxShadow: '0 0 0 2px var(--bg)', pointerEvents: 'none',
               transition: 'left .12s ease, top .12s ease',
             }} />
             {ticks.map(t => (
