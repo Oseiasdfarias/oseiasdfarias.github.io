@@ -876,7 +876,7 @@ const App: React.FC = () => {
                   ? 'var(--accent-2)'
                   : 'var(--fg-muted)';
               return (
-                <motion.article key={i} data-proj-key={proj.id ?? String(i)} className="mod card-interactive proj-card"
+                <motion.article key={i} data-proj-key={proj.id ?? String(i)} className="mod card-interactive"
                   initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-30px' }}
                   transition={{ duration: 0.6, ease: [0.2, 0.7, 0.2, 1] }}
@@ -915,7 +915,7 @@ const App: React.FC = () => {
                   </div>
 
                   {/* Visual preview padronizado (220px de altura para todos os cards) */}
-                  <div style={{
+                  <div className="visual-panel" style={{
                     marginBottom: 16,
                     border: '1px solid var(--line)',
                     overflow: 'hidden',
@@ -1146,7 +1146,7 @@ const App: React.FC = () => {
                 transition={{ duration: 0.6, delay: i * 0.08, ease: [0.2, 0.7, 0.2, 1] }}
                 style={{ display: 'flex', flexDirection: 'column' }}
               >
-                <div className="mod proj-card" style={{
+                <div className="mod" style={{
                   border: '1px solid var(--line)', borderRadius: 8,
                   background: 'var(--panel)', padding: '24px 22px',
                   display: 'flex', flexDirection: 'column', flex: 1,
@@ -1167,7 +1167,7 @@ const App: React.FC = () => {
 
                   {/* Diagrama técnico da pesquisa */}
                   {r.id && (r.id === 'ufabc' || r.id === 'ufpa') && (
-                    <div style={{
+                    <div className="visual-panel" style={{
                       marginBottom: 16,
                       border: '1px solid var(--line)',
                       borderRadius: 6,
@@ -1249,7 +1249,7 @@ const App: React.FC = () => {
                 transition={{ duration: 0.6, delay: i * 0.06, ease: [0.2, 0.7, 0.2, 1] }}
                 style={{ display: 'flex', flexDirection: 'column' }}
               >
-                <div className="mod proj-card" style={{
+                <div className="mod" style={{
                   border: '1px solid var(--line)', borderRadius: 8,
                   background: 'var(--panel)', padding: 22,
                   display: 'flex', flexDirection: 'column', flex: 1,
