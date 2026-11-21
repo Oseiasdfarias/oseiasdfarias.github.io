@@ -61,7 +61,7 @@ export const Certifications: React.FC<{ certs: CertificationData[]; lang: Langua
               <Icon size={17} style={{ color, flexShrink: 0 }} />
               <span>{g.label}</span>
               <span style={{
-                fontSize: 10.5, fontWeight: 500, letterSpacing: '.04em', color, padding: '1px 7px', borderRadius: 999,
+                fontSize: 10.5, fontWeight: 500, letterSpacing: '.04em', color, padding: '1px 7px', borderRadius: 0,
                 border: `1px solid color-mix(in srgb, ${color} 45%, transparent)`,
                 background: `color-mix(in srgb, ${color} 10%, transparent)`,
               }}>{String(g.items.length).padStart(2, '0')}</span>

@@ -248,7 +248,7 @@ export const Aeropendulo3D: React.FC<Aeropendulo3DProps> = ({ interactive = true
         background: 'var(--stage-bg)',
         cursor: dragActive ? 'grabbing' : 'grab',
         overflow: 'hidden',
-        borderRadius: 2,
+        borderRadius: 0,
       }}
     >
       <div ref={mountRef} style={{ width: '100%', height: '100%' }} />

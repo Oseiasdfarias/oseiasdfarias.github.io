@@ -523,7 +523,7 @@ const App: React.FC = () => {
               {cvMenuOpen && (
                 <div role="menu" style={{
                   position: 'absolute', right: 0, top: 'calc(100% + 6px)', minWidth: 190, zIndex: 60,
-                  background: 'var(--menu)', border: '1px solid var(--line-2)', borderRadius: 8, padding: 6,
+                  background: 'var(--menu)', border: '1px solid var(--line-2)', borderRadius: 0, padding: 6,
                   WebkitBackdropFilter: 'blur(12px)', backdropFilter: 'blur(12px)',
                   boxShadow: '0 12px 28px -10px rgba(0,0,0,.45)',
                 }}>
@@ -532,7 +532,7 @@ const App: React.FC = () => {
                       onClick={() => setCvMenuOpen(false)}
                       style={{
                         display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10,
-                        padding: '9px 10px', borderRadius: 6, textDecoration: 'none',
+                        padding: '9px 10px', borderRadius: 0, textDecoration: 'none',
                         color: 'var(--fg)', fontSize: 13,
                       }}
                       onMouseEnter={e => (e.currentTarget.style.background = 'var(--inset)')}
@@ -651,11 +651,11 @@ const App: React.FC = () => {
               <div className="hero-photo" style={{
                 position: 'relative', flexShrink: 0,
                 width: 'clamp(116px,min(13vw,19vh),172px)', aspectRatio: '1',
-                padding: 5, borderRadius: 22,
+                padding: 5, borderRadius: 0,
                 background: 'var(--panel)', border: '1px solid var(--line-2)',
                 backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)',
               }}>
-                <div style={{ width: '100%', height: '100%', borderRadius: 17, overflow: 'hidden' }}>
+                <div style={{ width: '100%', height: '100%', borderRadius: 0, overflow: 'hidden' }}>
                   <img
                     src="https://github.com/oseiasdfarias.png?size=460"
                     alt="Oséias Farias"
@@ -783,7 +783,7 @@ const App: React.FC = () => {
               <FadeIn key={i} delay={i * 0.08}>
                 <div className="mod" style={{
                   border: '1px solid var(--line)',
-                  borderRadius: 8,
+                  borderRadius: 0,
                   background: 'var(--panel)',
                   padding: '24px 20px',
                   display: 'flex',
@@ -792,7 +792,7 @@ const App: React.FC = () => {
                 }}>
                   <span className="modbar" />
                   <div style={{
-                    width: 38, height: 38, borderRadius: 999, marginBottom: 16,
+                    width: 38, height: 38, borderRadius: 0, marginBottom: 16,
                     border: '1px solid var(--accent)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     ...mono(12, { color: 'var(--accent-2)' }),
@@ -833,7 +833,7 @@ const App: React.FC = () => {
                 style={{ display: 'flex', flexDirection: 'column' }}
               >
                 <div className="mod" style={{
-                  border: '1px solid var(--line)', borderRadius: 8,
+                  border: '1px solid var(--line)', borderRadius: 0,
                   background: 'var(--panel)', padding: '24px 22px',
                   display: 'flex', flexDirection: 'column', flex: 1,
                 }}>
@@ -881,7 +881,7 @@ const App: React.FC = () => {
                   viewport={{ once: true, margin: '-30px' }}
                   transition={{ duration: 0.6, ease: [0.2, 0.7, 0.2, 1] }}
                   style={{
-                    border: '1px solid var(--line)', borderRadius: 8,
+                    border: '1px solid var(--line)', borderRadius: 0,
                     background: 'var(--panel)', padding: '26px 24px',
                     display: 'flex', flexDirection: 'column',
                   }}
@@ -899,7 +899,7 @@ const App: React.FC = () => {
                           background: 'var(--glow)',
                           color: 'var(--accent)',
                           padding: '1px 6px',
-                          borderRadius: 2,
+                          borderRadius: 0,
                           fontSize: 9.5,
                           letterSpacing: '.05em',
                           fontWeight: 500,
@@ -959,7 +959,7 @@ const App: React.FC = () => {
                   {proj.metrics && proj.metrics.length > 0 && (
                     <div style={{
                       display: 'grid', gridTemplateColumns: `repeat(${proj.metrics.length}, 1fr)`,
-                      gap: 8, padding: '10px 12px', background: 'var(--inset)', borderRadius: 8,
+                      gap: 8, padding: '10px 12px', background: 'var(--inset)', borderRadius: 0,
                       border: '1px solid var(--line)', marginBottom: 16,
                     }}>
                       {proj.metrics.map(m => (
@@ -1147,7 +1147,7 @@ const App: React.FC = () => {
                 style={{ display: 'flex', flexDirection: 'column' }}
               >
                 <div className="mod" style={{
-                  border: '1px solid var(--line)', borderRadius: 8,
+                  border: '1px solid var(--line)', borderRadius: 0,
                   background: 'var(--panel)', padding: '24px 22px',
                   display: 'flex', flexDirection: 'column', flex: 1,
                 }}>
@@ -1170,7 +1170,7 @@ const App: React.FC = () => {
                     <div className="visual-panel" style={{
                       marginBottom: 16,
                       border: '1px solid var(--line)',
-                      borderRadius: 6,
+                      borderRadius: 0,
                       overflow: 'hidden',
                       background: 'var(--inset)',
                       height: 220,
@@ -1250,7 +1250,7 @@ const App: React.FC = () => {
                 style={{ display: 'flex', flexDirection: 'column' }}
               >
                 <div className="mod" style={{
-                  border: '1px solid var(--line)', borderRadius: 8,
+                  border: '1px solid var(--line)', borderRadius: 0,
                   background: 'var(--panel)', padding: 22,
                   display: 'flex', flexDirection: 'column', flex: 1,
                   alignItems: 'flex-start', textAlign: 'left',
@@ -1343,7 +1343,7 @@ const App: React.FC = () => {
                 style={{ display: 'flex', flexDirection: 'column' }}
               >
                 <div className="mod" style={{
-                  border: '1px solid var(--line)', borderRadius: 8,
+                  border: '1px solid var(--line)', borderRadius: 0,
                   background: 'var(--panel)', padding: '28px 24px',
                   display: 'flex', flexDirection: 'column', flex: 1,
                 }}>
