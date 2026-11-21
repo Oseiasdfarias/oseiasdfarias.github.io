@@ -86,11 +86,11 @@ body {
 /* Grades responsivas: no desktop, Formação e Comunidade numa linha; Projetos com a última linha centralizada */
 .edu-grid, .community-grid {
   display: grid;
-  gap: 16px;
+  gap: 20px;
   align-items: stretch;
   grid-template-columns: repeat(auto-fit, minmax(262px, 1fr));
 }
-.edu-grid { margin-bottom: 30px; }
+.edu-grid { margin-bottom: 0; }
 @media (min-width: 1024px) {
   .edu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .community-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }

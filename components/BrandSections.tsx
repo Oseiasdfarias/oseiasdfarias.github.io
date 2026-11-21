@@ -5,6 +5,7 @@ import { BrandMark } from './BrandMark';
 import { BRANDS } from './brands';
 import { STACK_NOTES } from './stackNotes';
 import { NoteHost } from './Note';
+import { SubLabel } from './SubLabel';
 
 // ─── Faixa "Onde atuei" ───────────────────────────────────────────────────────
 // Logo (ou nome, quando não há arquivo público) + legenda com o papel.
@@ -31,13 +32,7 @@ export const TrustBand: React.FC<{ lang: Language }> = ({ lang }) => {
   const pt = lang === 'pt';
   return (
     <div>
-      <div style={{
-        fontFamily: "'JetBrains Mono', monospace", fontSize: 10, letterSpacing: '.24em', textTransform: 'uppercase',
-        color: 'var(--fg-soft)', marginBottom: 26, display: 'flex', alignItems: 'center', gap: 14,
-      }}>
-        <span>{pt ? 'Onde atuei' : "Where I've worked"}</span>
-        <span aria-hidden="true" style={{ flex: 1, height: 1, background: 'var(--line)' }} />
-      </div>
+      <SubLabel first>{pt ? 'Onde atuei' : "Where I've worked"}</SubLabel>
       <div className="trust-band">
         {TRUST.map((t, i) => (
           <motion.div key={t.word ?? t.id} className="trust-item brand-host"
@@ -80,14 +75,8 @@ const StackTile: React.FC<{ id: string; pt: boolean }> = ({ id, pt }) => (
 export const StackGrid: React.FC<{ lang: Language }> = ({ lang }) => {
   const pt = lang === 'pt';
   return (
-    <div style={{ marginTop: 'clamp(36px,5vw,56px)' }}>
-      <div style={{
-        fontFamily: "'JetBrains Mono', monospace", fontSize: 10, letterSpacing: '.24em', textTransform: 'uppercase',
-        color: 'var(--fg-soft)', marginBottom: 22, display: 'flex', alignItems: 'center', gap: 14,
-      }}>
-        <span>{pt ? 'Stack do dia a dia' : 'Everyday stack'}</span>
-        <span aria-hidden="true" style={{ flex: 1, height: 1, background: 'var(--line)' }} />
-      </div>
+    <div>
+      <SubLabel>{pt ? 'Stack do dia a dia' : 'Everyday stack'}</SubLabel>
       <div className="stack-groups">
         {STACK.map((g, gi) => (
           <motion.div key={g.k[0]}

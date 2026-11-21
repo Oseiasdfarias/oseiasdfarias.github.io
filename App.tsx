@@ -29,6 +29,7 @@ import { MediumPosts } from './components/MediumPosts';
 import { TrustBand, StackGrid } from './components/BrandSections';
 import { LogoPlate } from './components/BrandMark';
 import { NoteHost } from './components/Note';
+import { SubLabel } from './components/SubLabel';
 import { TAG_NOTES } from './components/tagNotes';
 import { ProjectVisual, hasProjectVisual } from './components/ProjectVisual';
 
@@ -777,7 +778,7 @@ const App: React.FC = () => {
           <div className="about-paras-grid" style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
-            gap: 16,
+            gap: 20,
           }}>
             {content.about.paras.map((para, i) => (
               <FadeIn key={i} delay={i * 0.08}>
@@ -785,7 +786,7 @@ const App: React.FC = () => {
                   border: '1px solid var(--line)',
                   borderRadius: 0,
                   background: 'var(--panel)',
-                  padding: '24px 20px',
+                  padding: '24px 22px',
                   display: 'flex',
                   flexDirection: 'column',
                   height: '100%',
@@ -800,7 +801,7 @@ const App: React.FC = () => {
                     0{i + 1}
                   </div>
                   <p style={{
-                    fontSize: 13.5,
+                    fontSize: 14,
                     lineHeight: 1.65,
                     color: 'var(--fg-muted)',
                     margin: 0,
@@ -823,7 +824,7 @@ const App: React.FC = () => {
             subtitle={`[ 04 ${pt ? 'MÓDULOS' : 'MODULES'} ]`}
           />
           <div className="capabilities-grid"
-            style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(252px,1fr))', gap: 16, alignItems: 'stretch' }}>
+            style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(252px,1fr))', gap: 20, alignItems: 'stretch' }}>
             {content.focus.pillars.map((p, i) => (
               <motion.div
                 key={i}
@@ -845,7 +846,7 @@ const App: React.FC = () => {
                     <span style={{ color: 'var(--accent)' }}>[{p.k}]</span>
                     <span style={{ color: 'var(--fg-soft)' }}>M.0{i + 1}</span>
                   </div>
-                  <h3 style={serif(21, 500, { margin: '0 0 9px', letterSpacing: '-.01em' })}>{p.t}</h3>
+                  <h3 style={serif(22, 500, { margin: '0 0 9px', letterSpacing: '-.01em' })}>{p.t}</h3>
                   <p style={{ margin: '0 0 16px', fontSize: 14, lineHeight: 1.6, color: 'var(--fg-muted)' }}>{p.d}</p>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
                     {p.tags.map(tag => (
@@ -882,7 +883,7 @@ const App: React.FC = () => {
                   transition={{ duration: 0.6, ease: [0.2, 0.7, 0.2, 1] }}
                   style={{
                     border: '1px solid var(--line)', borderRadius: 0,
-                    background: 'var(--panel)', padding: '26px 24px',
+                    background: 'var(--panel)', padding: '24px 22px',
                     display: 'flex', flexDirection: 'column',
                   }}
                 >
@@ -948,7 +949,7 @@ const App: React.FC = () => {
                     ) : null}
                   </div>
 
-                  <h3 style={serif(24, 500, { margin: '0 0 5px', letterSpacing: '-.015em', lineHeight: 1.05 })}>
+                  <h3 style={serif(22, 500, { margin: '0 0 5px', letterSpacing: '-.015em', lineHeight: 1.1 })}>
                     {proj.title}
                   </h3>
                   <div style={mono(11, { color: 'var(--fg-soft)', marginBottom: 14 })}>
@@ -1182,7 +1183,7 @@ const App: React.FC = () => {
 
                   <h3 style={serif(19, 500, { margin: '0 0 6px', lineHeight: 1.2 })}>{r.title}</h3>
                   <p style={mono(11.5, { color: 'var(--accent)', margin: '0 0 12px' })}>{r.institution}</p>
-                  <p style={{ margin: '0 0 14px', fontSize: 13.5, lineHeight: 1.6, color: 'var(--fg-muted)', flex: 1 }}>
+                  <p style={{ margin: '0 0 14px', fontSize: 14, lineHeight: 1.6, color: 'var(--fg-muted)', flex: 1 }}>
                     {r.description}
                   </p>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
@@ -1197,9 +1198,7 @@ const App: React.FC = () => {
 
           {/* Publications */}
           <FadeIn>
-            <div style={caps(10.5, { margin: '32px 0 6px' })}>
-              {content.research.publications}
-            </div>
+            <SubLabel>{content.research.publications}</SubLabel>
           </FadeIn>
           <div>
             {pubs.map((pub, i) => (
@@ -1251,7 +1250,7 @@ const App: React.FC = () => {
               >
                 <div className="mod" style={{
                   border: '1px solid var(--line)', borderRadius: 0,
-                  background: 'var(--panel)', padding: 22,
+                  background: 'var(--panel)', padding: '24px 22px',
                   display: 'flex', flexDirection: 'column', flex: 1,
                   alignItems: 'flex-start', textAlign: 'left',
                 }}>
@@ -1263,8 +1262,8 @@ const App: React.FC = () => {
                   <div style={mono(11, { color: 'var(--accent)', marginBottom: 6 })}>
                     {edu.period} · {edu.institution}
                   </div>
-                  <h3 style={serif(18, 500, { margin: '0 0 8px', lineHeight: 1.25 })}>{edu.title}</h3>
-                  <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: 'var(--fg-muted)', flex: 1 }}>
+                  <h3 style={serif(19, 500, { margin: '0 0 8px', lineHeight: 1.25 })}>{edu.title}</h3>
+                  <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--fg-muted)', flex: 1 }}>
                     {edu.description}
                   </p>
                 </div>
@@ -1274,9 +1273,7 @@ const App: React.FC = () => {
 
           {/* Certifications */}
           <FadeIn>
-            <div style={caps(10.5, { marginBottom: 12 })}>
-              {content.education.certifications}
-            </div>
+            <SubLabel>{content.education.certifications}</SubLabel>
           </FadeIn>
           <Certifications certs={certs} lang={lang} />
         </section>
@@ -1344,7 +1341,7 @@ const App: React.FC = () => {
               >
                 <div className="mod" style={{
                   border: '1px solid var(--line)', borderRadius: 0,
-                  background: 'var(--panel)', padding: '28px 24px',
+                  background: 'var(--panel)', padding: '24px 22px',
                   display: 'flex', flexDirection: 'column', flex: 1,
                 }}>
                   <span className="modbar" />

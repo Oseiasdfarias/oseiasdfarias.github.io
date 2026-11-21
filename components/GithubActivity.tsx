@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState, CSSProperties } from 'react';
+import { SubLabel } from './SubLabel';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { Language } from '../types';
@@ -77,17 +78,16 @@ export const GithubActivity: React.FC<{ lang: Language }> = ({ lang }) => {
 
   return (
     <div className="pulse">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12, flexWrap: 'wrap', marginBottom: 'clamp(18px,3vw,28px)' }}>
-        <div style={caps(10)}>
-          <span style={{ color: 'var(--accent)' }}>{pt ? 'Ritmo' : 'Cadence'}</span>
-          <span style={{ margin: '0 10px', opacity: 0.5 }}>—</span>
-          {pt ? 'contribuições por semana · 12 meses' : 'weekly contributions · 12 months'}
-        </div>
+      <SubLabel first right={
         <a href={`https://github.com/${data.login}`} target="_blank" rel="noreferrer" className="reglink"
-          style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 13 }}>
+          style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 13, letterSpacing: 0, textTransform: 'none' }}>
           GitHub <ArrowUpRight size={13} />
         </a>
-      </div>
+      }>
+        <span style={{ color: 'var(--accent)' }}>{pt ? 'Ritmo' : 'Cadence'}</span>
+        <span style={{ margin: '0 10px', opacity: 0.5 }}>—</span>
+        {pt ? 'contribuições por semana · 12 meses' : 'weekly contributions · 12 months'}
+      </SubLabel>
 
       <div className="pulse-grid" style={{ display: 'grid', gridTemplateColumns: 'auto minmax(0,1fr)', gap: 'clamp(20px,4vw,56px)', alignItems: 'end' }}>
         {/* Número principal */}
