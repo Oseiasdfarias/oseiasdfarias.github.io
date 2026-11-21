@@ -18,6 +18,8 @@ export const translations: Record<Language, Content> = {
       kicker:       "Aberto a vagas remotas",
       name:         "Oséias Farias",
       role:         "Machine Learning & AI Engineer · MLOps",
+      headline:     "Machine Learning & AI Engineer",
+      focus:        ["Agentes LLM", "MLOps", "IA confiável"],
       lede:         "Construo sistemas de IA que mantêm sistemas físicos funcionando: detectam quando algo falha e ajudam a corrigir, em produção. Engenheiro eletricista que migrou para software e IA, com agentes LLM, MLOps e arquiteturas serverless na AWS.",
       ctaPrimary:   "Ver projetos",
       ctaSecondary: "Currículo",
@@ -27,7 +29,7 @@ export const translations: Record<Language, Content> = {
       title: "Sobre",
       lede:  "Engenheiro eletricista que migrou para software e nunca largou o hardware. Comecei em plantas industriais, por isso me importo com o sistema em volta do modelo, não só com o modelo.",
       paras: [
-        "<strong>Pesquisa aplicada (UFABC, projeto financiado pela AFOSR):</strong> construí um <strong>supervisor multiagente</strong> que detecta falhas num conversor de energia e reconfigura o controlador sozinho, e o software que liga a planta (Simulink, hardware-in-the-loop) a ele. Primeiro autor de artigo apresentado no <strong>CBA 2026</strong>. No mestrado da UFPA, rodo simulações reprodutíveis, com mais de 1.700 execuções conferidas por hash.",
+        "<strong>Pesquisa aplicada (UFABC, projeto financiado pela AFOSR):</strong> trabalho num <strong>supervisor agêntico</strong> para um conversor de energia. <strong>Agentes LLM</strong> (CrewAI) diagnosticam a falha com saída estruturada, e uma porta de segurança determinística decide o que chega à planta. Faço a <strong>engenharia de prompt</strong> e de contexto e a memória de casos (−77% de tokens). 1º autor no <strong>CBA 2026</strong>.",
         "<strong>Produção (Verzel):</strong> como <strong>Desenvolvedor Backend & IA</strong>, entreguei funções de voz com IA e integrações multi-tenant na plataforma de agentes <strong>Lunella</strong>, com Java (Quarkus), Vue.js e AWS serverless. Cada cliente conecta a própria conta de voz, com a chave criptografada, e integrei agentes de voz para atendimento por telefone, numa plataforma de mais de 9 microsserviços.",
         "<strong>ML em produção:</strong> serviço de detecção de anomalias em vibração escalado em réplicas, com modelos no S3 e estado no Redis, que me levou à etapa final do processo de ML Engineering da <strong>Tractian</strong> (top 5%). Mantenho o <strong>Youfy</strong>, laboratório de MLOps com DVC e MLflow, e publiquei no PyPI o <strong>glassllm</strong>, um Transformer em NumPy em que se vê cada cálculo de um LLM.",
         "<strong>Ferramentas do dia a dia:</strong> trabalho em <strong>Linux</strong> tanto em IA, ML, deep learning e ciência de dados quanto na pesquisa do mestrado, com <strong>Docker</strong>, <strong>AWS</strong> e CI/CD com <strong>GitHub Actions</strong>. Uso MATLAB e Simulink para controle, Python para modelos e serviços, Shell para automação, Git para versionar tudo e Claude Code como parte do fluxo de desenvolvimento, do código aos testes.",
@@ -103,6 +105,8 @@ export const translations: Record<Language, Content> = {
       kicker:       "Open to remote roles",
       name:         "Oséias Farias",
       role:         "Machine Learning & AI Engineer · MLOps",
+      headline:     "Machine Learning & AI Engineer",
+      focus:        ["LLM agents", "MLOps", "Reliable AI"],
       lede:         "I build AI systems that keep physical systems running: they detect when something fails and help fix it, in production. Electrical engineer turned software and AI engineer, working with LLM agents, MLOps and serverless architectures on AWS.",
       ctaPrimary:   "View projects",
       ctaSecondary: "CV",
@@ -112,7 +116,7 @@ export const translations: Record<Language, Content> = {
       title: "About",
       lede:  "Electrical engineer who moved into software and never left the hardware behind. I started in industrial plants, so I care about the system around the model, not only the model.",
       paras: [
-        "<strong>Applied research (UFABC, AFOSR-funded project):</strong> I built a <strong>multi-agent supervisor</strong> that detects faults in a power converter and reconfigures its controller on its own, plus the software that connects the plant (Simulink, hardware-in-the-loop) to it. First author of a paper presented at <strong>CBA 2026</strong>. In my UFPA master's I run reproducible simulations, with 1,700+ runs verified by hash.",
+        "<strong>Applied research (UFABC, AFOSR-funded project):</strong> I work on an <strong>agentic supervisor</strong> that closes the loop with a power converter. Specialist <strong>LLM agents</strong> (CrewAI) diagnose the fault with structured output, and a deterministic safety gate decides what reaches the plant. I do the <strong>prompt and context engineering</strong> and the case memory (−77% tokens). First author at <strong>CBA 2026</strong>.",
         "<strong>Production (Verzel):</strong> as a <strong>Backend & AI Developer</strong>, I delivered voice AI features and multi-tenant integrations for <strong>Lunella</strong>, an AI agent platform, with Java (Quarkus), Vue.js and AWS serverless. Each client connects its own voice account, with the key stored encrypted, and I integrated voice agents for phone support, on a platform of 9+ microservices.",
         "<strong>ML in production:</strong> a vibration anomaly detection service scaled across replicas, with models in S3 and state in Redis, which took me to the final stage of <strong>Tractian</strong>'s ML Engineering hiring process (top 5%). I maintain <strong>Youfy</strong>, an MLOps lab with DVC and MLflow, and published <strong>glassllm</strong> on PyPI, a NumPy Transformer where you see every calculation of an LLM.",
         "<strong>Everyday tools:</strong> I work on <strong>Linux</strong> for AI, ML, deep learning and data science as well as for my master's research, with <strong>Docker</strong>, <strong>AWS</strong> and CI/CD with <strong>GitHub Actions</strong>. I use MATLAB and Simulink for control, Python for models and services, Shell for automation, Git for versioning everything and Claude Code as part of my development workflow, from code to tests.",
@@ -183,9 +187,9 @@ export const getResearch = (lang: Language): ResearchData[] => [
     period:      lang === 'pt' ? "abr 2025 — presente" : "Apr 2025 — Present",
     ongoing:     true,
     description: lang === 'pt'
-      ? "Supervisão adaptativa de um conversor Buck: um sistema multiagente (JADE) detecta anomalias (observador de Luenberger, CUSUM adaptativo), identifica o modelo online e reconfigura o controlador (LQR ou H∞) com troca a quente sem salto. Planta no Simulink ligada ao Python por software-in-the-loop e validação em hardware-in-the-loop (FPGA/FPAA). Na etapa atual, o supervisor também roda com agentes LLM (CrewAI, Gemini) sobre MQTT e Redis, num workspace Docker Compose com uma biblioteca compartilhada de estados e falhas. Projeto financiado pela AFOSR (Força Aérea dos EUA)."
-      : "Adaptive supervision of a buck converter: a multi-agent system (JADE) detects anomalies (Luenberger observer, adaptive CUSUM), identifies the model online and reconfigures the controller (LQR or H∞) with a bumpless hot swap. Simulink plant coupled to Python by software-in-the-loop, with hardware-in-the-loop validation (FPGA/FPAA). In its current stage the supervisor also runs with LLM agents (CrewAI, Gemini) over MQTT and Redis, in a Docker Compose workspace with a shared library for states and faults. Funded by the U.S. Air Force Office of Scientific Research (AFOSR).",
-    tags: ["Python", "JADE", "CrewAI", "CUSUM", "LQR / H∞", "Simulink", "MQTT", "HIL"],
+      ? "Supervisão autônoma de um conversor Buck com agentes LLM. A primeira geração (CBA 2026) usava um sistema multiagente JADE com CUSUM, identificação ARX e LQR/H∞. A atual é agêntica: agentes LLM especialistas (CrewAI) observam, analisam, diagnosticam e especificam a receita de controle como saída estruturada, e o cálculo dos ganhos, a porta de segurança e o veredito são determinísticos. Uma memória de casos (PostgreSQL com pgvector) reaproveita o que já funcionou e reduziu em 76% as chamadas ao LLM. Planta no Simulink em software-in-the-loop, ligada por ZeroMQ e MQTT; 169 episódios avaliados, nenhum instável. Projeto financiado pela AFOSR (Força Aérea dos EUA)."
+      : "Autonomous supervision of a buck converter with LLM agents. The first generation (CBA 2026) used a JADE multi-agent system with CUSUM, ARX identification and LQR/H∞. The current one is agentic: specialist LLM agents (CrewAI) observe, analyse, diagnose and specify the control recipe as structured output, while gain computation, the safety gate and the verdict stay deterministic. A case memory (PostgreSQL with pgvector) reuses what already worked and cut LLM calls by 76%. Simulink plant in software-in-the-loop, linked by ZeroMQ and MQTT; 169 episodes evaluated, none unstable. Funded by the U.S. Air Force Office of Scientific Research (AFOSR).",
+    tags: ["Python", "LLM agents", "CrewAI", lang === 'pt' ? "Engenharia de prompt" : "Prompt engineering", lang === 'pt' ? "Saída estruturada" : "Structured output", "pgvector", "Simulink", "MQTT"],
   },
   {
     id:          "ufpa",
@@ -196,8 +200,8 @@ export const getResearch = (lang: Language): ResearchData[] => [
     period:      lang === 'pt' ? "2025 — presente" : "2025 — Present",
     ongoing:     true,
     description: lang === 'pt'
-      ? "Controle preditivo e aprendizado por reforço profundo (DQN) para conversores de eletrônica de potência, com identificação de sistemas online (ARX via RLS). Artigo apresentado no CBA 2026 sobre FCS-MPC robusto a variações paramétricas em inversores conectados à rede. Os ensaios são reprodutíveis: modelo do Simulink gerado por script, protocolo único com cenários casados, mais de 1.700 execuções conferidas por hash e análise pré-registrada em Python."
-      : "Predictive control and deep reinforcement learning (DQN) for power electronics converters, with online system identification (ARX via RLS). Paper presented at CBA 2026 on FCS-MPC robust to parameter variations in grid-connected inverters. The trials are reproducible: Simulink model generated by script, a single protocol with matched scenarios, 1,700+ runs verified by hash and a pre-registered analysis in Python.",
+      ? "Controle preditivo e aprendizado por reforço profundo (DQN) para conversores de eletrônica de potência, com identificação de sistemas online (ARX via RLS). A dissertação compara três preditores do FCS-MPC no controle de potência ativa e reativa de um inversor trifásico conectado à rede: o modelo físico, um ARX fixo e um ARX atualizado online por RLS, sob variações paramétricas. Artigo apresentado no CBA 2026. Os ensaios são reprodutíveis: modelo do Simulink gerado por script, protocolo único com cenários casados, mais de 1.700 execuções conferidas por hash e análise pré-registrada em Python; uma nova simulação em Simscape está em andamento."
+      : "Predictive control and deep reinforcement learning (DQN) for power electronics converters, with online system identification (ARX via RLS). The thesis compares three FCS-MPC predictors for active and reactive power control of a grid-connected three-phase inverter: the physical model, a fixed ARX and an ARX updated online by RLS, under parameter variations. Paper presented at CBA 2026. The trials are reproducible: Simulink model generated by script, a single protocol with matched scenarios, 1,700+ runs verified by hash and a pre-registered analysis in Python; a new Simscape simulation is in progress.",
     tags: ["PyTorch", "Deep RL", "DQN", "MATLAB", "SciPy", lang === 'pt' ? "Reprodutibilidade" : "Reproducibility"],
   },
 ];
@@ -348,116 +352,32 @@ export const getProjects = (lang: Language): ProjectData[] => {
       github: "https://github.com/Oseiasdfarias/lab-virtual",
     },
     {
-      id:       "glassllm",
+      id:       "fraud-detection",
       summary:  pt
-        ? "Transformer escrito do zero em NumPy, no PyPI, em que se vê a equação, o código e os valores reais de cada passo de um LLM."
-        : "A Transformer written from scratch in NumPy, on PyPI, where you see the equation, the code and the real values of every step of an LLM.",
-      title:    pt ? "glassllm: um LLM que dá para enxergar por dentro" : "glassllm: an LLM you can see inside",
+        ? "Detecção de fraude em cartão de ponta a ponta: decisão em milissegundos, back office por eventos na AWS e retreino com o feedback dos analistas, rodando local no LocalStack."
+        : "End-to-end card fraud detection: decisions in milliseconds, an event-driven back office on AWS and retraining from analyst feedback, running locally on LocalStack.",
+      title:    pt ? "Detecção de fraude em tempo real, orientada a eventos" : "Real-time, event-driven fraud detection",
       year:     "2026",
-      category: pt ? "ML · LLM · Educação" : "ML · LLM · Education",
+      category: pt ? "MLOps · Sistemas orientados a eventos" : "MLOps · Event-driven systems",
       featured: false,
       status:   "open source",
       metrics: [
-        { label: "Runtime", value: pt ? "só NumPy" : "NumPy only" },
-        { label: pt ? "Parâmetros" : "Parameters", value: "852.608" },
-        { label: pt ? "Operações rastreadas" : "Traced ops", value: pt ? "77 por previsão" : "77 per prediction" },
+        { label: "PR AUC", value: pt ? "0,77" : "0.77" },
+        { label: pt ? "Fraude barrada" : "Fraud stopped", value: pt ? "90,5%" : "90.5%" },
+        { label: pt ? "Latência p95" : "p95 latency", value: "22 ms" },
       ],
       problem:  pt
-        ? "Um LLM costuma ser uma caixa-preta: as bibliotecas escondem os cálculos entre o token de entrada e o próximo, e estudar atenção e treino exige ler milhares de linhas."
-        : "An LLM is usually a black box: libraries hide the math between the input token and the next one, and studying attention and training means reading thousands of lines.",
+        ? "Revisar toda transação à mão não escala, e um modelo sozinho não basta: a decisão precisa sair em milissegundos, e fila de revisão, auditoria e rótulos não podem travar o pagamento."
+        : "Reviewing every transaction by hand does not scale, and a model alone is not enough: the decision must come in milliseconds, and the review queue, audit and labels must never block a payment.",
       solution: pt
-        ? "Transformer decoder-only em NumPy, com tokenizador BPE, autograd próprio, RoPE, KV cache e SwiGLU. Um Tracer mostra a equação e a linha de código de cada operação, e o laboratório roda no navegador."
-        : "A decoder-only Transformer in NumPy, with a BPE tokenizer, its own autograd, RoPE, KV cache and SwiGLU. A Tracer shows the equation and source line of every operation, and the lab runs in the browser.",
+        ? "API FastAPI decide aprovar, revisar ou bloquear, com cortes escolhidos pelo custo. EventBridge, SQS com DLQ, Lambda e DynamoDB cuidam da fila, da auditoria e dos rótulos, e o retreino só vira campeão no MLflow se passar por uma barreira de promoção."
+        : "A FastAPI service decides approve, review or block, with cost-based thresholds. EventBridge, SQS with DLQs, Lambda and DynamoDB handle the queue, the audit trail and the labels, and a retrain only becomes champion in MLflow by passing a promotion gate.",
       impact: pt
-        ? "No PyPI sob licença MIT, com modelos em português e inglês treinados em obras de domínio público, testes de paridade com o PyTorch e docs bilíngues."
-        : "On PyPI under the MIT license, with Portuguese and English models trained on public-domain books, parity tests against PyTorch and bilingual docs.",
-      tags:  ["Python", "NumPy", "Transformer", "Autograd", "PyPI", "Pyodide"],
-      link:  "https://oseiasdfarias.github.io/glassllm/",
-      github: "https://github.com/Oseiasdfarias/glassllm",
-    },
-    {
-      id:       "otensor",
-      summary:  pt
-        ? "Plataforma IoT multi-tenant que liga ESP32 e Raspberry Pi a um painel em tempo real e a automações por evento, testada em hardware."
-        : "A multi-tenant IoT platform connecting ESP32 and Raspberry Pi to a real-time dashboard and event-driven automations, tested on hardware.",
-      title:    pt ? "Otensor: plataforma de automação IoT" : "Otensor: IoT automation platform",
-      year:     "2026",
-      category: pt ? "IoT · Edge · Cloud" : "IoT · Edge · Cloud",
-      featured: false,
-      status:   pt ? "MVP" : "MVP",
-      metrics: [
-        { label: pt ? "Hardware validado" : "Hardware validated", value: "RPi 5 + Sense HAT" },
-        { label: pt ? "Protocolo" : "Protocol", value: "MQTT" },
-        { label: "Deploy", value: "Docker & AWS SAM" },
-      ],
-      problem:  pt
-        ? "Sensores de maker e de indústria costumam ficar ligados a brokers MQTT soltos, sem orquestração e presos a plataformas que cobram por mensagem."
-        : "Maker and industrial sensors often talk to ad-hoc MQTT brokers, with no orchestration and locked into platforms that charge per message.",
-      solution: pt
-        ? "Plataforma multi-tenant que liga dispositivos (ESP32, Raspberry Pi) a um painel em tempo real e a um motor de automações orientado a eventos. Roda 100% local em Docker e usa AWS SAM e Lambda na nuvem."
-        : "A multi-tenant platform that connects devices (ESP32, Raspberry Pi) to a real-time dashboard and an event-driven automation engine. Runs fully local in Docker and uses AWS SAM and Lambda in the cloud.",
-      impact: pt
-        ? "Ciclo validado em hardware real: telemetria ao vivo, automação disparada por limiar e o acionamento do dispositivo refletido no painel."
-        : "Loop validated on real hardware: live telemetry, threshold-triggered automation and device actuation reflected back in the dashboard.",
-      tags:  ["Python", "ESP32", "Raspberry Pi", "MQTT", "AWS SAM", "Docker"],
-      link:  "https://docs.otensor.com.br",
-    },
-    {
-      id:       "animaflow",
-      summary:  pt
-        ? "Biblioteca Python para diagramas de arquitetura animados como código, renderizados em Manim ou em HTML interativo. Publicada no PyPI."
-        : "A Python library for animated architecture diagrams as code, rendered with Manim or as interactive HTML. Published on PyPI.",
-      title:    pt ? "animaflow: diagramas de arquitetura como código" : "animaflow: architecture diagrams as code",
-      year:     "2025–2026",
-      category: "Open Source · Developer Tools · Python",
-      featured: false,
-      status:   "open source",
-      image:    "/assets/animaflow_stream.gif",
-      metrics: [
-        { label: "Render", value: "Manim, SVG & Canvas" },
-        { label: pt ? "Publicação" : "Package", value: "PyPI" },
-      ],
-      problem:  pt
-        ? "Diagramas de arquitetura animados exigem edição manual de vídeo, que não dá para versionar no Git e precisa ser refeita a cada mudança no sistema."
-        : "Animated architecture diagrams usually need manual video editing, which cannot be versioned in Git and has to be redone whenever the system changes.",
-      solution: pt
-        ? "Biblioteca Python declarativa: o fluxo é descrito uma vez em código e renderizado com Manim (MP4/GIF), como HTML/SVG interativo ou com Remotion. O diagrama vira código versionável e revisável."
-        : "A declarative Python library: the flow is described once in code and rendered with Manim (MP4/GIF), as interactive HTML/SVG or with Remotion. The diagram becomes versionable, reviewable code.",
-      impact: pt
-        ? "Publicada no PyPI, com documentação online e exemplos prontos de pipelines orientados a eventos, sistemas multiagentes e RAG."
-        : "Published on PyPI, with online docs and ready-made examples of event-driven pipelines, multi-agent systems and RAG.",
-      tags:  ["Python", "Manim", "SVG", "JavaScript", "PyPI"],
-      link:  "https://oseiasdfarias.github.io/animaflow/",
-      github: "https://github.com/Oseiasdfarias/animaflow",
-    },
-    {
-      id:       "synapsys",
-      summary:  pt
-        ? "Framework Python que une controle clássico e ML, com simulação 3D e fluxos MIL, SIL e HIL. 501 testes e 100% de cobertura."
-        : "A Python framework joining classical control and ML, with 3D simulation and MIL, SIL and HIL workflows. 501 tests, 100% coverage.",
-      title:    pt ? "Synapsys: controle e ML em Python" : "Synapsys: control and ML in Python",
-      year:     "2025–2026",
-      category: pt ? "Open Source · Controle · Simulação" : "Open Source · Control · Simulation",
-      featured: false,
-      status:   "open source",
-      image:    "/gifs/06_quadcopter_3d.gif",
-      metrics: [
-        { label: pt ? "Testes" : "Tests", value: "501" },
-        { label: pt ? "Cobertura" : "Coverage", value: "100%" },
-        { label: pt ? "Publicação" : "Package", value: "PyPI" },
-      ],
-      problem:  pt
-        ? "Testar um controlador baseado em rede neural costuma exigir juntar MATLAB, scripts soltos e simuladores que não conversam entre si."
-        : "Testing a neural network controller usually means stitching together MATLAB, loose scripts and simulators that do not talk to each other.",
-      solution: pt
-        ? "Framework que usa modelos PyTorch, Keras ou JAX como controladores, ao lado de PID e LQR, com API compatível com MATLAB, simulação distribuída (ZeroMQ) e visualização 3D para fluxos MIL, SIL e HIL."
-        : "A framework that uses PyTorch, Keras or JAX models as controllers alongside PID and LQR, with a MATLAB-compatible API, distributed simulation (ZeroMQ) and 3D visualization for MIL, SIL and HIL workflows.",
-      impact: pt
-        ? "Publicado no PyPI como open source, com 501 testes e 100% de cobertura. Demo: um quadricóptero 3D controlado por Neural-LQR a 50 Hz."
-        : "Published on PyPI as open source, with 501 tests and 100% coverage. Demo: a 3D quadcopter controlled by Neural-LQR at 50 Hz.",
-      tags:  ["Python", "PyTorch", "ZeroMQ", "SciPy", "PyVista"],
-      link:  "https://pypi.org/project/synapsys/",
-      github: "https://github.com/synapsys-lab/synapsys",
+        ? "Terraform aplicado no LocalStack e validado para ECS em sa-east-1. Corrigi o viés de seleção dos rótulos das transações bloqueadas (PR AUC ao vivo de 0,27 para 0,76), com testes e CI."
+        : "Terraform applied to LocalStack and validated for ECS in sa-east-1. I fixed the selection bias in the labels of blocked transactions (live PR AUC from 0.27 to 0.76), with tests and CI.",
+      tags:  ["Python", "XGBoost", "MLflow", "FastAPI", "AWS", "Terraform", "LocalStack"],
+      link:  "",
+      github: "https://github.com/Oseiasdfarias/realtime-fraud-detection",
     },
   ];
 };
@@ -474,9 +394,9 @@ export const getExperience = (lang: Language): ExperienceData[] => {
       type:        "research",
       current:     true,
       description: pt
-        ? "Supervisor multiagente (JADE) que detecta anomalias num conversor de energia e reconfigura o controlador sozinho, com troca a quente sem salto (1º autor, CBA 2026). Software que liga a planta no Simulink e o hardware-in-the-loop (FPGA/FPAA) ao supervisor, com detecção de falhas em Python. Componentes distribuídos com ZeroMQ, memória compartilhada, contratos Pydantic e testes Pytest. Ponte entre o time de software e IA e o de hardware e controle."
-        : "Multi-agent supervisor (JADE) that detects anomalies in a power converter and reconfigures its controller on its own, with a bumpless hot swap (first author, CBA 2026). Software that connects the Simulink plant and hardware-in-the-loop (FPGA/FPAA) to the supervisor, with fault detection in Python. Distributed components with ZeroMQ, shared memory, Pydantic contracts and Pytest suites. Bridge between the software and AI team and the hardware and control team.",
-      tags: ["Python", "JADE", "Simulink", "HIL", "ZeroMQ", "Pydantic", "Pytest"],
+        ? "Supervisor agêntico para um conversor de energia: agentes LLM especialistas (CrewAI) com saída estruturada validada pelo código e uma porta de segurança determinística antes de qualquer mudança na planta. Engenharia de prompt e de contexto, memória de casos que corta 77% dos tokens, campanhas de ensaio pareadas e o software que liga o Simulink e o hardware-in-the-loop aos agentes, por ZeroMQ e MQTT. Antes, supervisor multiagente JADE com troca a quente sem salto (1º autor, CBA 2026). Ponte entre o time de software e IA e o de hardware e controle."
+        : "Agentic supervisor for a power converter: specialist LLM agents (CrewAI) with structured output validated by code and a deterministic safety gate before any change reaches the plant. Prompt and context engineering, a case memory that cuts tokens by 77%, paired test campaigns and the software that links Simulink and hardware-in-the-loop to the agents, over ZeroMQ and MQTT. Before that, a JADE multi-agent supervisor with a bumpless hot swap (first author, CBA 2026). Bridge between the software and AI team and the hardware and control team.",
+      tags: ["Python", "LLM agents", "CrewAI", pt ? "Engenharia de prompt" : "Prompt engineering", "MQTT", "Simulink", "Docker", "Pytest"],
     },
     {
       title:       pt ? "Fundador e Engenheiro Líder"                    : "Founder & Lead Engineer",
@@ -599,8 +519,8 @@ export const getEducation = (lang: Language): EducationData[] => {
       institution: "UFABC",
       period:      "2025 — 2027",
       description: pt
-        ? "Antifragilidade artificial (AFOSR) · supervisão multiagente · detecção de falhas · SIL/HIL · previsão de defesa: 2027"
-        : "Artificial antifragility (AFOSR) · multi-agent supervision · fault detection · SIL/HIL · expected 2027",
+        ? "Antifragilidade artificial (AFOSR) · agentes LLM para supervisão autônoma · detecção de falhas · SIL/HIL · previsão de defesa: 2027"
+        : "Artificial antifragility (AFOSR) · LLM agents for autonomous supervision · fault detection · SIL/HIL · expected 2027",
     },
     {
       id:          "ufpa",

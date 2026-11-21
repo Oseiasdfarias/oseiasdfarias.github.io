@@ -41,6 +41,8 @@ export interface Content {
     kicker: string;
     name: string;
     role: string;
+    headline: string;
+    focus: string[];
     lede: string;
     ctaPrimary: string;
     ctaSecondary: string;

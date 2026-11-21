@@ -612,9 +612,19 @@ const App: React.FC = () => {
             style={serif('clamp(34px,min(5.4vw,8vh),76px)' as unknown as number, 600, {
               lineHeight: 1.0, letterSpacing: '-.035em', margin: '0 0 clamp(22px,4.5vh,48px)',
             })}>
-            Machine Learning &amp; AI Engineer<br />
-            <span style={{ color: 'var(--fg-soft)', whiteSpace: 'nowrap' }}>
-              MLOps · Reliable AI
+            {content.hero.headline}
+            <span className="hero-focus" style={{
+              display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0 .55em',
+              marginTop: 'clamp(10px,1.8vh,18px)',
+              fontSize: 'clamp(17px,min(2.1vw,3.2vh),30px)', fontWeight: 400,
+              letterSpacing: '-.01em', lineHeight: 1.25, color: 'var(--fg-soft)',
+            }}>
+              {content.hero.focus.map((f, i) => (
+                <React.Fragment key={f}>
+                  {i > 0 && <span aria-hidden="true" style={{ color: 'var(--accent)' }}>·</span>}
+                  <span style={{ whiteSpace: 'nowrap' }}>{f}</span>
+                </React.Fragment>
+              ))}
             </span>
           </motion.h1>
 

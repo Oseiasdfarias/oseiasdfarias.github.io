@@ -351,9 +351,49 @@ const Glass: React.FC<ArtProps> = ({ pt, t }) => {
   );
 };
 
+// realtime-fraud-detection: transações entram, o score decide em ms, três faixas; o feedback volta para o retreino
+const Fraud: React.FC<ArtProps> = ({ pt, t }) => {
+  const f = fadeEnd(t);
+  const lanes = [
+    { y: 44, label: pt ? 'aprovar' : 'approve', color: 'var(--fg-muted)', dash: undefined as string | undefined },
+    { y: 76, label: pt ? 'revisar' : 'review',  color: ACC, dash: '3 3' },
+    { y: 108, label: pt ? 'bloquear' : 'block', color: ACC, dash: undefined },
+  ];
+  // cada transação: instante de chegada e faixa de destino (a maioria aprovada)
+  const txs = [[0.02, 0], [0.12, 0], [0.22, 1], [0.32, 0], [0.42, 2], [0.52, 0], [0.62, 1], [0.70, 0]] as const;
+  const gate = seg(t, 0.0, 0.08) * f, loop = seg(t, 0.74, 0.86) * f;
+  return (
+    <>
+      <Label x={24} y={22}>{pt ? 'TRANSAÇÕES' : 'TRANSACTIONS'}</Label>
+      <line x1={24} x2={150} y1={76} y2={76} stroke={LINE} />
+      <rect x={150} y={58} width={64} height={36} rx={3} fill="none" stroke={ACC} opacity={0.4 + 0.6 * gate} />
+      <text x={182} y={74} textAnchor="middle" fill="var(--fg)" fontFamily={MONO} fontSize={9} letterSpacing=".08em">SCORE</text>
+      <text x={182} y={86} textAnchor="middle" fill={INK} fontFamily={MONO} fontSize={8}>22 ms p95</text>
+      {lanes.map(l => (
+        <g key={l.y}>
+          <path d={`M214 76 C236 76 236 ${l.y} 258 ${l.y} H318`} fill="none" stroke={l.color} strokeDasharray={l.dash} strokeWidth={1.2} opacity={0.55} />
+          <text x={324} y={l.y + 3} fill={l.color} fontFamily={MONO} fontSize={9} letterSpacing=".06em">{l.label}</text>
+        </g>
+      ))}
+      {txs.map(([t0, lane], i) => {
+        const a = seg(t, t0, t0 + 0.08), b = seg(t, t0 + 0.08, t0 + 0.16);
+        if (a <= 0 || b >= 1) return null;
+        const y = lanes[lane].y;
+        const x = a < 1 ? 24 + 126 * ease(a) : 214 + 104 * ease(b);
+        const yy = a < 1 ? 76 : 76 + (y - 76) * ease(Math.min(1, b * 1.6));
+        return <circle key={i} cx={x} cy={yy} r={3} fill={lane === 0 ? 'var(--fg-muted)' : ACC} opacity={f} />;
+      })}
+      <path d="M318 116 C318 136 182 140 182 98" fill="none" stroke={ACC} strokeDasharray="2 3" strokeWidth={1.2} opacity={0.25 + 0.75 * loop} />
+      <path d="M178 104 L182 96 L186 104" fill="none" stroke={ACC} strokeWidth={1.2} opacity={0.25 + 0.75 * loop} />
+      <Label x={24} y={142}>{pt ? 'EventBridge · SQS · Lambda' : 'EventBridge · SQS · Lambda'}</Label>
+      <Label x={376} y={142} anchor="end" color={ACC} o={0.35 + 0.65 * loop}>{pt ? 'rótulos → retreino' : 'labels → retrain'}</Label>
+    </>
+  );
+};
+
 // ── Pesquisa ──────────────────────────────────────────────────────────────
 
-// Tensão de saída do Buck: falha → CUSUM detecta → troca PI → LQR → recupera
+// Tensão de saída do Buck: falha → detecção → agentes LLM especificam a receita → troca sem salto → recupera
 const Buck: React.FC<ArtProps> = ({ pt, t }) => {
   const X0 = 24, X1 = 376, REF = 62;
   const tF = 0.3, tD = 0.42, tS = 0.5; // falha, detecção, troca
@@ -390,9 +430,9 @@ const Buck: React.FC<ArtProps> = ({ pt, t }) => {
       <line x1={x(tS)} x2={x(tS)} y1={30} y2={132} stroke={ACC} strokeDasharray="2 3" opacity={0.3 + 0.7 * swap} />
       <Pop k={swap} cx={x(tS) + 48} cy={44}>
         <rect x={x(tS) + 6} y={36} width={84} height={16} rx={2} fill={ACC} />
-        <text x={x(tS) + 48} y={47} textAnchor="middle" fill="var(--bg)" fontFamily={MONO} fontSize={8.5} fontWeight={600} letterSpacing=".08em">PI → LQR</text>
+        <text x={x(tS) + 48} y={47} textAnchor="middle" fill="var(--bg)" fontFamily={MONO} fontSize={8.5} fontWeight={600} letterSpacing=".08em">{pt ? 'receita LLM' : 'LLM recipe'}</text>
       </Pop>
-      <Label x={24} y={142}>{pt ? 'CUSUM detecta' : 'CUSUM detects'}</Label>
+      <Label x={24} y={142}>{pt ? 'detecção → agentes LLM' : 'detection → LLM agents'}</Label>
       <Label x={X1} y={142} anchor="end" color={ACC} o={0.35 + 0.65 * ok}>{pt ? 'troca sem salto' : 'bumpless swap'}</Label>
     </>
   );
@@ -439,8 +479,7 @@ const VISUALS: Record<string, { art: React.FC<ArtProps>; stack: string[] }> = {
   'rag-manual':        { art: Rag,       stack: ['python', 'pytorch', 'ollama', 'pytest'] },
   'youfy':             { art: Youfy,     stack: ['python', 'pytorch', 'mlflow', 'dvc', 'postgresql'] },
   'sdr-agent':         { art: Sdr,       stack: ['openai', 'fastapi', 'redis', 'react'] },
-  'glassllm':          { art: Glass,     stack: ['python', 'numpy', 'pytorch', 'pypi'] },
-  'otensor':           { art: Otensor,   stack: ['espressif', 'raspberrypi', 'mqtt', 'docker', 'aws'] },
+  'fraud-detection':   { art: Fraud,     stack: ['python', 'mlflow', 'fastapi', 'aws', 'docker'] },
   'research:ufabc':    { art: Buck,      stack: ['ufabc', 'afosr', 'python', 'crewai', 'matlab'] },
   'research:ufpa':     { art: Inverter,  stack: ['ufpa', 'python', 'pytorch', 'matlab', 'scipy'] },
 };
