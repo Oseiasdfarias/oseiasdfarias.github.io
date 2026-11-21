@@ -474,7 +474,10 @@ const App: React.FC = () => {
           background: scrolled ? (darkMode ? 'rgba(8,8,8,.88)' : 'rgba(250,250,249,.88)') : 'transparent',
           backdropFilter: scrolled ? 'blur(20px)' : 'none',
           WebkitBackdropFilter: scrolled ? 'blur(20px)' : 'none',
-          transition: 'padding .5s cubic-bezier(.19,1,.22,1), height .5s cubic-bezier(.19,1,.22,1), border-radius .5s, background .4s, border-color .4s',
+          boxShadow: scrolled
+            ? (darkMode ? '0 2px 6px rgba(0,0,0,.4), 0 14px 34px -12px rgba(0,0,0,.75)' : '0 2px 6px rgba(0,0,0,.06), 0 14px 34px -14px rgba(0,0,0,.28)')
+            : 'none',
+          transition: 'padding .5s cubic-bezier(.19,1,.22,1), height .5s cubic-bezier(.19,1,.22,1), border-radius .5s, background .4s, border-color .4s, box-shadow .4s',
         }}>
           {/* Logo */}
           <a href="#top"
@@ -1143,7 +1146,7 @@ const App: React.FC = () => {
                 transition={{ duration: 0.6, delay: i * 0.08, ease: [0.2, 0.7, 0.2, 1] }}
                 style={{ display: 'flex', flexDirection: 'column' }}
               >
-                <div className="mod" style={{
+                <div className="mod proj-card" style={{
                   border: '1px solid var(--line)', borderRadius: 8,
                   background: 'var(--panel)', padding: '24px 22px',
                   display: 'flex', flexDirection: 'column', flex: 1,
@@ -1246,7 +1249,7 @@ const App: React.FC = () => {
                 transition={{ duration: 0.6, delay: i * 0.06, ease: [0.2, 0.7, 0.2, 1] }}
                 style={{ display: 'flex', flexDirection: 'column' }}
               >
-                <div className="mod" style={{
+                <div className="mod proj-card" style={{
                   border: '1px solid var(--line)', borderRadius: 8,
                   background: 'var(--panel)', padding: 22,
                   display: 'flex', flexDirection: 'column', flex: 1,
