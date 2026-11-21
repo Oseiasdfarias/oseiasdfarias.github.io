@@ -121,7 +121,7 @@ export const GithubActivity: React.FC<{ lang: Language }> = ({ lang }) => {
               <line x1="0" x2={VW} y1={VH - PAD_B} y2={VH - PAD_B} stroke="var(--line)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
               <path d={area} fill="var(--series)" fillOpacity="0.07" />
               <defs>
-                <filter id="pulse-shadow" filterUnits="userSpaceOnUse" x={-20} y={-20} width={VW + 40} height={VH + 60}>
+                <filter id="pulse-shadow" filterUnits="userSpaceOnUse" x={0} y={0} width={VW} height={VH}>
                   <feDropShadow className="pulse-shadow-near" dx="0" dy="4" stdDeviation="1.2" floodColor="#000" />
                   <feDropShadow className="pulse-shadow-far" dx="0" dy="8" stdDeviation="4" floodColor="#000" />
                 </filter>
