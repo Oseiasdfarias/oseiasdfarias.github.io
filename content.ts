@@ -351,35 +351,6 @@ export const getProjects = (lang: Language): ProjectData[] => {
       github: "https://github.com/Oseiasdfarias/oseias_desafio_elite_dev_ia",
     },
     {
-      id:       "lab-virtual",
-      summary:  pt
-        ? "Aeropêndulo real com ESP32 e gêmeo digital 3D para testar controle em malha fechada. Meu TCC, com artigo no COBENGE 2023."
-        : "A real ESP32 aeropendulum with a 3D digital twin for testing closed-loop control. My thesis, with a COBENGE 2023 paper.",
-      title:    pt ? "Laboratório Virtual: aeropêndulo e gêmeo digital" : "Virtual Lab: aeropendulum and digital twin",
-      year:     "2023–2026",
-      category: pt ? "Hardware · Gêmeo Digital 3D · Controle" : "Hardware · 3D Digital Twin · Control",
-      featured: true,
-      status:   pt ? "concluído / docs" : "shipped / docs",
-      image:    "/assets/aeropendulo_gemeo_digital.png",
-      metrics: [
-        { label: "Hardware", value: pt ? "ESP32 + planta real" : "ESP32 + real plant" },
-        { label: pt ? "Ambiente 3D" : "3D engine", value: "VPython & Three.js" },
-        { label: pt ? "Publicação" : "Thesis", value: "BDM / UFPA" },
-      ],
-      problem:  pt
-        ? "O ensino de controle costuma ficar só na teoria, sem uma planta real e barata em que o aluno teste leis de controle em malha fechada."
-        : "Control courses often stay on paper, without a real, low-cost plant where students can test closed-loop control laws themselves.",
-      solution: pt
-        ? "Plataforma aberta com protótipo físico (aeropêndulo com ESP32), firmware com PID rodando na placa, interface para ensaios em tempo real e um gêmeo digital 3D que acompanha o movimento medido."
-        : "An open platform with a physical prototype (ESP32 aeropendulum), PID firmware running on the board, a desktop interface for real-time tests and a 3D digital twin that follows the measured motion.",
-      impact: pt
-        ? "Validado com PID em malha fechada. Monografia na biblioteca da UFPA, artigo no COBENGE 2023 e documentação online de modelagem e controle."
-        : "Validated with closed-loop PID. Thesis at the UFPA library, a COBENGE 2023 paper and online docs on modeling, identification and control.",
-      tags:  ["ESP32", "C++", "Python", "VPython", "PID", "Three.js"],
-      link:  "https://oseiasdfarias.github.io/lab-virtual/",
-      github: "https://github.com/Oseiasdfarias/lab-virtual",
-    },
-    {
       id:       "fraud-detection",
       summary:  pt
         ? "Detecção de fraude em cartão de ponta a ponta: decisão em milissegundos, back office por eventos na AWS e retreino com o feedback dos analistas, rodando local no LocalStack."
