@@ -598,17 +598,19 @@ export const getPublications = (lang: Language): PublicationData[] => {
                       : "A virtual lab combining a physical Aeropendulum prototype, a 3D simulator and an interactive interface, validated with closed-loop PID.",
     },
     {
-      title:       pt ? "Laboratório Virtual de Controle de Sistemas com VPython no ensino de Engenharia"
-                       : "Virtual Control Systems Laboratory with VPython for Engineering Education",
-      venue:       "COBENGE 2023",
+      title:       pt ? "Explorando o potencial do Laboratório Virtual de Controle de Sistemas com VPython no ensino de Engenharia: análise e perspectivas para o futuro"
+                       : "Exploring the Potential of a Virtual Control Systems Laboratory with VPython in Engineering Education: Analysis and Future Perspectives",
+      venue:       "COBENGE 2023 · Abenge",
       date:        "2023",
+      link:        "https://admin.abenge.org.br/public/conteudo/artigo?cod_trab=4253",
       description: pt ? "Simulações de MAGLEV e Aeropêndulo demonstrando a efetividade do VPython no ensino de engenharia."
                       : "MAGLEV and Aeropendulum simulations showing how effective VPython is for engineering education.",
     },
     {
       title:       pt ? "SMART HOUSE — Automação Residencial com Arduino" : "SMART HOUSE: Home Automation with Arduino",
-      venue:       "ENEEL 2018 · Even3",
+      venue:       "XIII ENEEL · Even3",
       date:        "2018",
+      link:        "https://www.even3.com.br/anais/xiiieneeel/101679-smart-house---automacao-residencial-com-arduino/",
       description: pt ? "Automação residencial com Arduino, app Android e sensores de luminosidade, temperatura e gás."
                       : "Home automation with Arduino, an Android app and light, temperature and gas sensors.",
     },
