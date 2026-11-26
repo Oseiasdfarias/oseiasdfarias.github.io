@@ -1153,28 +1153,33 @@ const App: React.FC = () => {
           <FadeIn>
             <SubLabel>{content.research.publications}</SubLabel>
           </FadeIn>
-          <div>
-            {pubs.map((pub, i) => (
-              <FadeIn key={i} delay={i * 0.07}>
-                <div className="pub-row" style={{
-                  display: 'grid', gridTemplateColumns: '1fr auto',
-                  gap: 14, alignItems: 'baseline',
-                  padding: '14px 0', borderTop: '1px solid var(--line)',
-                }}>
-                  <h4 style={serif(16, 500, { margin: 0, lineHeight: 1.3 })}>
-                    {pub.link
-                      ? <a href={pub.link} target="_blank" rel="noreferrer" className="pub-link">
-                          {pub.title} <ArrowUpRight size={13} className="pub-arrow" aria-hidden="true" />
-                        </a>
-                      : pub.title}
-                  </h4>
-                  <p className="pub-meta"
-                    style={mono(11, { margin: 0, color: 'var(--fg-soft)', whiteSpace: 'nowrap' })}>
-                    {pub.venue} · {pub.date}
-                  </p>
-                </div>
-              </FadeIn>
-            ))}
+          {/* mesmo cartão das Certificações, com colunas mais largas e título em até 3 linhas */}
+          <div className="cert-grid pub-grid">
+            {pubs.map((pub, i) => {
+              const body = (
+                <>
+                  <div style={{ minWidth: 0, flex: 1 }}>
+                    <div className="cert-title pub-title">{pub.title}</div>
+                    <div className="cert-meta">
+                      <span className="cert-issuer">{pub.venue}</span>
+                      <span aria-hidden="true">·</span>
+                      <span style={{ whiteSpace: 'nowrap' }}>{pub.date}</span>
+                    </div>
+                  </div>
+                  {pub.link && <ArrowUpRight size={12} className="cert-arrow" />}
+                </>
+              );
+              return (
+                <motion.div key={pub.title}
+                  initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-20px' }}
+                  transition={{ duration: 0.4, delay: i * 0.05 }}>
+                  {pub.link
+                    ? <a href={pub.link} target="_blank" rel="noreferrer" className="cert-card" title={pub.title}>{body}</a>
+                    : <div className="cert-card is-static" title={pub.title}>{body}</div>}
+                </motion.div>
+              );
+            })}
           </div>
         </section>
 
