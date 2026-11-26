@@ -1161,7 +1161,13 @@ const App: React.FC = () => {
                   gap: 14, alignItems: 'baseline',
                   padding: '14px 0', borderTop: '1px solid var(--line)',
                 }}>
-                  <h4 style={serif(16, 500, { margin: 0, lineHeight: 1.3 })}>{pub.title}</h4>
+                  <h4 style={serif(16, 500, { margin: 0, lineHeight: 1.3 })}>
+                    {pub.link
+                      ? <a href={pub.link} target="_blank" rel="noreferrer" className="pub-link">
+                          {pub.title} <ArrowUpRight size={13} className="pub-arrow" aria-hidden="true" />
+                        </a>
+                      : pub.title}
+                  </h4>
                   <p className="pub-meta"
                     style={mono(11, { margin: 0, color: 'var(--fg-soft)', whiteSpace: 'nowrap' })}>
                     {pub.venue} · {pub.date}

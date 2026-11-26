@@ -568,29 +568,32 @@ export const getEducation = (lang: Language): EducationData[] => {
 // ─── Publications ──────────────────────────────────────────────────────────
 export const getPublications = (lang: Language): PublicationData[] => {
   const pt = lang === 'pt';
-  const presented = pt ? "apresentado" : "presented";
+  const published = pt ? "anais" : "proceedings";
   return [
     {
       title:       pt ? "Supervisão Adaptativa de Conversor Buck por Sistema Multiagente com Ciclo Percepção-Raciocínio-Ação e Reconfiguração Autônoma de Controladores"
                        : "Adaptive Supervision of a Buck Converter by a Multi-Agent System with a Perception-Reasoning-Action Cycle and Autonomous Controller Reconfiguration",
-      venue:       `CBA 2026 · ${presented}`,
+      venue:       `CBA 2026 · ${published}`,
       date:        "2026",
+      link:        "https://ojs.sba.org.br/index.php/cba/article/view/5816",
       description: pt ? "Farias, O. D. (1º autor), Estrada Martínez, E., Lescano, J. C. O. S., Potts, A. S. Supervisor multiagente JADE que detecta falhas e reconfigura o controlador de um conversor Buck."
                       : "Farias, O. D. (first author), Estrada Martínez, E., Lescano, J. C. O. S., Potts, A. S. A JADE multi-agent supervisor that detects faults and reconfigures a Buck converter's controller.",
     },
     {
       title:       pt ? "FCS-MPC com ARX Adaptativo via RLS para Controle P-Q Robusto a Variações Paramétricas em Inversores Trifásicos Conectados à Rede"
                        : "FCS-MPC with RLS-Adaptive ARX for P-Q Control Robust to Parametric Variations in Grid-Connected Three-Phase Inverters",
-      venue:       `CBA 2026 · ${presented}`,
+      venue:       `CBA 2026 · ${published}`,
       date:        "2026",
+      link:        "https://ojs.sba.org.br/index.php/cba/article/view/5966",
       description: pt ? "Farias, O. D. (1º autor), Teixeira, R. B. Controle preditivo com modelo identificado online para inversores conectados à rede."
                       : "Farias, O. D. (first author), Teixeira, R. B. Predictive control with an online-identified model for grid-connected inverters.",
     },
     {
-      title:       pt ? "Gêmeo Digital como ferramenta para um Laboratório Virtual de modelagem e controle de sistemas dinâmicos"
-                       : "Digital Twin as a Tool for a Virtual Laboratory on Modeling and Control of Dynamic Systems",
-      venue:       pt ? "BDM · UFPA" : "UFPA Digital Monograph Library (BDM)",
+      title:       pt ? "Desenvolvimento de protótipo e gêmeo digital como ferramenta para um laboratório virtual com foco em modelagem e controle de sistemas dinâmicos"
+                       : "Development of a Prototype and Digital Twin as a Tool for a Virtual Laboratory on Modeling and Control of Dynamic Systems",
+      venue:       pt ? "TCC · BDM UFPA" : "Thesis · UFPA BDM",
       date:        "2023",
+      link:        "https://bdm.ufpa.br/handle/prefix/6944",
       description: pt ? "Laboratório virtual combinando protótipo físico do Aeropêndulo, simulador 3D e interface interativa, validado com PID em malha fechada."
                       : "A virtual lab combining a physical Aeropendulum prototype, a 3D simulator and an interactive interface, validated with closed-loop PID.",
     },

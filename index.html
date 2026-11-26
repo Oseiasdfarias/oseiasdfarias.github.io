@@ -332,6 +332,12 @@
       .story-step-bar > span { display: block; height: 100%; background: var(--accent); }
       @media (max-width: 560px) { .story-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
+      /* ── Publicações com link ── */
+      .pub-link { color: inherit; text-decoration: none; background-image: linear-gradient(var(--accent), var(--accent)); background-size: 0 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .35s, color .25s; }
+      .pub-link:hover, .pub-link:focus-visible { color: var(--accent); background-size: 100% 1px; }
+      .pub-arrow { color: var(--accent); vertical-align: -1px; transition: transform .25s; }
+      .pub-link:hover .pub-arrow { transform: translate(2px, -2px); }
+
       /* ── Link para pular o menu (aparece só com o teclado) ── */
       .skip-link {
         position: fixed; left: 12px; top: -60px; z-index: 200; padding: 10px 14px;
