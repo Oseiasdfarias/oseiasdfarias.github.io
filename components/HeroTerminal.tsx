@@ -29,7 +29,7 @@ const HeroTerminal: React.FC<{ darkMode: boolean }> = ({ darkMode }) => {
       style={{
         background: darkMode ? '#0a0f1c' : '#f8fbff',
         border: `1px solid ${darkMode ? 'rgba(56,189,248,0.18)' : 'rgba(3,105,161,0.2)'}`,
-        borderRadius: 12,
+        borderRadius: 0,
         padding: '20px 24px',
         marginTop: 36,
         marginBottom: 40,

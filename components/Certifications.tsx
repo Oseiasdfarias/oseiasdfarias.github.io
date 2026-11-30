@@ -22,7 +22,7 @@ const MONTHS_EN: Record<string, string> = {
   jan: 'Jan', fev: 'Feb', mar: 'Mar', abr: 'Apr', mai: 'May', jun: 'Jun',
   jul: 'Jul', ago: 'Aug', set: 'Sep', out: 'Oct', nov: 'Nov', dez: 'Dec',
 };
-const MONO = "'JetBrains Mono', 'IBM Plex Mono', monospace";
+const MONO = "'Inter', -apple-system, sans-serif";  // labels in sans (warm editorial style)
 
 export const Certifications: React.FC<{ certs: CertificationData[]; lang: Language }> = ({ certs, lang }) => {
   const pt = lang === 'pt';
@@ -52,27 +52,35 @@ export const Certifications: React.FC<{ certs: CertificationData[]; lang: Langua
       {shown.map(g => {
         const { Icon, color } = ICONS[g.id];
         return (
-          <div key={g.id} style={{ marginTop: 26 }}>
+          <div key={g.id} style={{ marginTop: 18 }}>
             <div style={{
-              display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12,
-              fontFamily: MONO, fontSize: 11, letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--fg-muted)',
+              display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10,
+              fontFamily: MONO, fontSize: 12.5, fontWeight: 600, letterSpacing: '.12em', textTransform: 'uppercase',
+              color: 'var(--fg)',
             }}>
-              <Icon size={14} style={{ color, flexShrink: 0 }} />
+              <Icon size={17} style={{ color, flexShrink: 0 }} />
               <span>{g.label}</span>
-              <span aria-hidden="true" style={{ flex: 1, height: 1, background: 'var(--line)' }} />
-              <span style={{ color: 'var(--fg-soft)' }}>{String(g.items.length).padStart(2, '0')}</span>
+              <span style={{
+                fontSize: 10.5, fontWeight: 500, letterSpacing: '.04em', color, padding: '1px 7px', borderRadius: 0,
+                border: `1px solid color-mix(in srgb, ${color} 45%, transparent)`,
+                background: `color-mix(in srgb, ${color} 10%, transparent)`,
+              }}>{String(g.items.length).padStart(2, '0')}</span>
+              <span aria-hidden="true" style={{ flex: 1, height: 1, background: 'var(--line-2)' }} />
             </div>
             <div className="cert-grid">
               {g.items.map((cert, i) => {
+                // compacto: o ícone da categoria fica só no título do grupo; emissor e data numa linha só
                 const body = (
                   <>
-                    <Icon size={15} style={{ color, flexShrink: 0, marginTop: 2 }} />
                     <div style={{ minWidth: 0, flex: 1 }}>
                       <div className="cert-title">{cert.title}</div>
-                      <div style={{ fontFamily: MONO, fontSize: 10, color: 'var(--fg-soft)', marginTop: 3 }}>{cert.issuer}</div>
+                      <div className="cert-meta">
+                        <span className="cert-issuer">{cert.issuer}</span>
+                        <span aria-hidden="true">·</span>
+                        <span style={{ whiteSpace: 'nowrap' }}>{date(cert.date)}</span>
+                      </div>
                     </div>
-                    <span style={{ fontFamily: MONO, fontSize: 10.5, color: 'var(--fg-soft)', whiteSpace: 'nowrap' }}>{date(cert.date)}</span>
-                    {cert.link && <ArrowUpRight size={13} className="cert-arrow" />}
+                    {cert.link && <ArrowUpRight size={12} className="cert-arrow" />}
                   </>
                 );
                 return (
