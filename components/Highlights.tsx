@@ -10,19 +10,19 @@ import { SubLabel } from './SubLabel';
 type Item = { n: string; t: [string, string]; to: string };
 
 const ITEMS: Item[] = [
-  { n: 'Top 5%', to: 'projects',
-    t: ['no processo de ML Engineering da Tractian, até a etapa final',
-        "in Tractian's ML Engineering hiring process, up to the final stage"] },
-  { n: '1º', to: 'research',
-    t: ['autor de artigo no CBA 2026, o Congresso Brasileiro de Automática',
-        'author of a paper at CBA 2026, the Brazilian Automation Conference'] },
+  { n: 'AWS', to: 'credentials',
+    t: ['Agentic AI Demonstrated: microcredencial em agentes Bedrock e guardrails',
+        'Agentic AI Demonstrated: microcredential on Bedrock agents and guardrails'] },
   { n: '−76%', to: 'research',
     t: ['de chamadas ao LLM com a memória de casos (RAG) da pesquisa UFABC · AFOSR',
         'LLM calls with the RAG case memory in the UFABC · AFOSR research'] },
-  { n: '90,5%', to: 'projects',
-    t: ['da fraude barrada no sistema de detecção em tempo real (dados sintéticos)',
-        'of fraud stopped by the real-time detection system (synthetic data)'] },
-];
+  { n: '1º', to: 'research',
+    t: ['autor de artigo no CBA 2026, sobre supervisão multiagente de um conversor',
+        'author of a CBA 2026 paper on multi-agent supervision of a converter'] },
+  { n: 'Top 5%', to: 'projects',
+    t: ['no processo de ML Engineering da Tractian, até a etapa final',
+        "in Tractian's ML Engineering hiring process, up to the final stage"] },
+]
 
 export const Highlights: React.FC<{ lang: Language; onGo: (id: string) => void }> = ({ lang, onGo }) => {
   const pt = lang === 'pt';

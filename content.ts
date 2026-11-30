@@ -18,31 +18,32 @@ export const translations: Record<Language, Content> = {
     hero: {
       kicker:       "Aberto a vagas remotas",
       name:         "Oséias Farias",
-      role:         "Machine Learning & AI Engineer · MLOps",
-      headline:     "Machine Learning & AI Engineer",
-      focus:        ["Agentes LLM", "MLOps", "IA confiável"],
-      lede:         "Construo sistemas de IA que mantêm sistemas físicos funcionando: detectam quando algo falha e ajudam a corrigir, em produção. Engenheiro eletricista que migrou para software e IA, com agentes LLM, MLOps e arquiteturas serverless na AWS.",
+      role:         "Agentic AI Engineer · Arquitetura de IA · ML Engineering",
+      headline:     "Agentic AI Engineer",
+      focus:        ["Sistemas agênticos", "Arquitetura de IA", "IA segura"],
+      lede:         "Projeto e construo sistemas de IA agêntica para produção: agentes que usam ferramentas, buscam conhecimento e lembram contexto, com segurança, identidade e dados pessoais tratados na arquitetura, não no prompt. Engenheiro eletricista que migrou para software e IA, uso Machine Learning e MLOps como a base que sustenta esses agentes.",
       ctaPrimary:   "Ver projetos",
       ctaSecondary: "Currículo",
       location:     "Brasil · Remoto",
     },
     about: {
       title: "Sobre",
-      lede:  "Engenheiro eletricista que migrou para software e nunca largou o hardware. Comecei em plantas industriais, por isso me importo com o sistema em volta do modelo, não só com o modelo.",
+      lede:  "Engenheiro eletricista que migrou para software e IA. Meu foco é IA agêntica: como agentes usam ferramentas, conhecimento e memória com segurança, e como a arquitetura em volta deles se sustenta em produção. Comecei em plantas industriais, por isso me importo com o sistema inteiro, não só com o modelo.",
       paras: [
+        "<strong>Arquitetura agêntica:</strong> no <strong>Secure Agentic Supply Chain</strong> recriei os seis desafios do laboratório <strong>AWS Agentic AI</strong> (microcredencial conquistada) com orquestrador e especialista, ferramentas por <strong>MCP</strong>, delegação por <strong>A2A</strong>, RAG e memória no padrão do <strong>Bedrock AgentCore</strong>, e com o que um sistema real precisa: guardrails com trilha de segurança, dados pessoais pseudonimizados antes do modelo (LGPD), escopo OAuth2 por ferramenta e rede sem saída para a internet. Cada ameaça tem teste de ataque.",
         "<strong>Pesquisa aplicada (UFABC, projeto financiado pela AFOSR):</strong> num supervisor com <strong>agentes LLM</strong> para um conversor de energia, construí a <strong>memória de casos (RAG)</strong>, que recupera falhas parecidas e reaproveita a receita já validada, cortando 76% das chamadas ao LLM, e a <strong>planta simulada</strong> no Simulink, em software-in-the-loop, com a detecção de falhas (<strong>filtro de Kalman</strong> UKF e CUSUM) e a ligação ao supervisor por ZeroMQ e MQTT. 1º autor no <strong>CBA 2026</strong>.",
         "<strong>Produção (Verzel):</strong> como <strong>Desenvolvedor Backend & IA</strong>, entreguei funções de voz com IA e integrações multi-tenant na plataforma de agentes <strong>Lunella</strong>, com Java (Quarkus), Vue.js e AWS serverless. Cada cliente conecta a própria conta de voz, com a chave criptografada, e integrei agentes de voz para atendimento por telefone, numa plataforma de mais de 9 microsserviços.",
-        "<strong>ML em produção:</strong> serviço de detecção de anomalias em vibração escalado em réplicas, com modelos no S3 e estado no Redis, que me levou à etapa final do processo de ML Engineering da <strong>Tractian</strong> (top 5%). Mantenho o <strong>Youfy</strong>, laboratório de MLOps com DVC e MLflow, e publiquei no PyPI o <strong>glassllm</strong>, um Transformer em NumPy em que se vê cada cálculo de um LLM.",
+        "<strong>Machine Learning como base:</strong> serviço de detecção de anomalias em vibração escalado em réplicas, com modelos no S3 e estado no Redis, que me levou à etapa final do processo de ML Engineering da <strong>Tractian</strong> (top 5%). Mantenho o <strong>Youfy</strong>, laboratório de MLOps com DVC e MLflow, e publiquei no PyPI o <strong>glassllm</strong>, um Transformer em NumPy em que se vê cada cálculo de um LLM.",
         "<strong>Ferramentas do dia a dia:</strong> trabalho em <strong>Linux</strong> tanto em IA, ML, deep learning e ciência de dados quanto na pesquisa do mestrado, com <strong>Docker</strong>, <strong>AWS</strong> e CI/CD com <strong>GitHub Actions</strong>. Uso MATLAB e Simulink para controle, Python para modelos e serviços, Shell para automação, Git para versionar tudo e Claude Code como parte do fluxo de desenvolvimento, do código aos testes.",
       ],
     },
     focus: {
       title:    "No que sou forte",
-      subtitle: "Quatro frentes de engenharia que se conectam",
+      subtitle: "IA agêntica à frente, com engenharia sólida por baixo",
       pillars: [
-        { k: "MLOps", t: "Ciclo de vida de modelos", d: "Dados versionados (DVC), treino reprodutível rastreado no MLflow, registro de modelos com portão de promoção e serving que recusa entradas fora da especificação. Serviço de inferência em réplicas atrás de nginx, com modelos no S3 e estado no Redis. Testes automatizados e CI.", tags: ["Python", "DVC", "MLflow", "PyTorch", "Pytest", "Docker", "nginx"] },
-        { k: "AI & Agentes", t: "Agentes LLM com ferramentas", d: "Agentes que chamam APIs reais (CRM, agenda), funções de voz com IA (ElevenLabs, VAPI, Twilio), orquestração multiagente (CrewAI, LangChain) e plataforma de agentes multi-tenant em produção.", tags: ["LLM agents", "CrewAI", "LangChain", "OpenAI API", "VAPI", "ElevenLabs", "FastAPI"] },
-        { k: "Cloud & Back-end", t: "Serverless e microsserviços na AWS", d: "Serviços orientados a eventos com Lambda, SQS e DynamoDB, back-end Java reativo (Quarkus), GraphQL, PostgreSQL e Redis, com infraestrutura como código e CI/CD.", tags: ["AWS Lambda", "SQS", "Quarkus", "GraphQL", "PostgreSQL", "Redis"] },
+        { k: "IA agêntica", t: "Agentes que usam ferramentas e conhecimento", d: "Agentes LLM com ferramentas reais por MCP, delegação entre agentes por A2A, RAG com memória de casos e memória de longo prazo no padrão do AgentCore. Orquestração com Strands, LangGraph, CrewAI e LangChain, e agentes de voz multi-tenant em produção.", tags: ["Strands Agents", "MCP", "A2A", "LangGraph", "RAG", "CrewAI", "LangChain"] },
+        { k: "Arquitetura de IA", t: "Segura, testada e pronta para a AWS", d: "Guardrails no padrão Bedrock com trilha de segurança, dados pessoais pseudonimizados antes do modelo (LGPD), OAuth2 com escopo por ferramenta, rede isolada e Clean Architecture. Serverless e orientada a eventos na AWS (Lambda, SQS, DynamoDB), seguindo os contratos do Bedrock AgentCore.", tags: ["Bedrock AgentCore", "Guardrails", "OAuth2", "LGPD", "AWS Lambda", "Terraform", "Docker"] },
+        { k: "ML Engineering & MLOps", t: "A base que sustenta os agentes", d: "Dados versionados (DVC), treino reprodutível rastreado no MLflow, registro de modelos com portão de promoção e serving que recusa entradas fora da especificação. Serviço de inferência em réplicas atrás de nginx, com modelos no S3 e estado no Redis. Testes automatizados e CI.", tags: ["Python", "PyTorch", "MLflow", "DVC", "Pytest", "Redis", "nginx"] },
         { k: "Sistemas físicos", t: "Do sensor à nuvem", d: "Controle e detecção de falhas (LQR, H∞, Kalman, CUSUM), Simulink com software-in-the-loop e hardware-in-the-loop, firmware em ESP32 e telemetria MQTT. Montei um quadricóptero completo com PX4, telemetria e rádio, testado em voo.", tags: ["Simulink", "HIL", "PX4", "ESP32", "MQTT", "FPGA/FPAA"] },
       ],
     },
@@ -53,7 +54,7 @@ export const translations: Record<Language, Content> = {
     },
     experience: {
       title:    "Experiência",
-      subtitle: "Da bancada de engenharia à IA na borda",
+      subtitle: "Da bancada de engenharia à IA agêntica",
     },
     projects: {
       title:    "Projetos",
@@ -71,7 +72,7 @@ export const translations: Record<Language, Content> = {
     },
     contact: {
       title:    "Vamos conversar",
-      subtitle: "Estou aberto a oportunidades em Machine Learning Engineering, MLOps e AI Engineering, parcerias técnicas e projetos de engenharia. Minha caixa de entrada está sempre aberta.",
+      subtitle: "Estou aberto a oportunidades em AI Engineering e arquitetura de sistemas agênticos, com Machine Learning e MLOps como complemento, além de parcerias técnicas. Minha caixa de entrada está sempre aberta.",
       name:     "Nome",
       email:    "Email",
       message:  "Mensagem",
@@ -82,7 +83,7 @@ export const translations: Record<Language, Content> = {
     },
     footer: {
       rights: "© 2026 Oséias Farias",
-      built:  "Machine Learning & AI Engineer · MLOps",
+      built:  "Agentic AI Engineer · Arquitetura de IA",
     },
     status: {
       ongoing: "Em andamento",
@@ -106,31 +107,32 @@ export const translations: Record<Language, Content> = {
     hero: {
       kicker:       "Open to remote roles",
       name:         "Oséias Farias",
-      role:         "Machine Learning & AI Engineer · MLOps",
-      headline:     "Machine Learning & AI Engineer",
-      focus:        ["LLM agents", "MLOps", "Reliable AI"],
-      lede:         "I build AI systems that keep physical systems running: they detect when something fails and help fix it, in production. Electrical engineer turned software and AI engineer, working with LLM agents, MLOps and serverless architectures on AWS.",
+      role:         "Agentic AI Engineer · AI Architecture · ML Engineering",
+      headline:     "Agentic AI Engineer",
+      focus:        ["Agentic systems", "AI architecture", "Secure AI"],
+      lede:         "I design and build agentic AI systems for production: agents that use tools, retrieve knowledge and remember context, with security, identity and personal data handled in the architecture, not in the prompt. Electrical engineer turned software and AI engineer; machine learning and MLOps are the foundation those agents stand on.",
       ctaPrimary:   "View projects",
       ctaSecondary: "CV",
       location:     "Brazil · Remote",
     },
     about: {
       title: "About",
-      lede:  "Electrical engineer who moved into software and never left the hardware behind. I started in industrial plants, so I care about the system around the model, not only the model.",
+      lede:  "Electrical engineer who moved into software and AI. My focus is agentic AI: how agents use tools, knowledge and memory safely, and how the architecture around them holds up in production. I started in industrial plants, so I care about the whole system, not only the model.",
       paras: [
+        "<strong>Agentic architecture:</strong> in <strong>Secure Agentic Supply Chain</strong> I rebuilt the six challenges of the <strong>AWS Agentic AI</strong> lab (microcredential earned) with an orchestrator and a specialist, tools over <strong>MCP</strong>, delegation over <strong>A2A</strong>, RAG and memory shaped like <strong>Bedrock AgentCore</strong>, plus what a real system needs: guardrails with a security trace, personal data pseudonymized before the model (LGPD), an OAuth2 scope per tool and a network with no route out. Every threat has an attack test.",
         "<strong>Applied research (UFABC, AFOSR-funded project):</strong> in a supervisor where <strong>LLM agents</strong> close the loop with a power converter, I built the <strong>case memory (RAG)</strong>, which retrieves similar faults and reuses the already validated recipe, cutting LLM calls by 76%, and the <strong>simulated plant</strong> in Simulink, in software-in-the-loop, with its fault detection (an <strong>unscented Kalman filter</strong> and CUSUM) and its link to the supervisor over ZeroMQ and MQTT. First author at <strong>CBA 2026</strong>.",
         "<strong>Production (Verzel):</strong> as a <strong>Backend & AI Developer</strong>, I delivered voice AI features and multi-tenant integrations for <strong>Lunella</strong>, an AI agent platform, with Java (Quarkus), Vue.js and AWS serverless. Each client connects its own voice account, with the key stored encrypted, and I integrated voice agents for phone support, on a platform of 9+ microservices.",
-        "<strong>ML in production:</strong> a vibration anomaly detection service scaled across replicas, with models in S3 and state in Redis, which took me to the final stage of <strong>Tractian</strong>'s ML Engineering hiring process (top 5%). I maintain <strong>Youfy</strong>, an MLOps lab with DVC and MLflow, and published <strong>glassllm</strong> on PyPI, a NumPy Transformer where you see every calculation of an LLM.",
+        "<strong>Machine learning as the foundation:</strong> a vibration anomaly detection service scaled across replicas, with models in S3 and state in Redis, which took me to the final stage of <strong>Tractian</strong>'s ML Engineering hiring process (top 5%). I maintain <strong>Youfy</strong>, an MLOps lab with DVC and MLflow, and published <strong>glassllm</strong> on PyPI, a NumPy Transformer where you see every calculation of an LLM.",
         "<strong>Everyday tools:</strong> I work on <strong>Linux</strong> for AI, ML, deep learning and data science as well as for my master's research, with <strong>Docker</strong>, <strong>AWS</strong> and CI/CD with <strong>GitHub Actions</strong>. I use MATLAB and Simulink for control, Python for models and services, Shell for automation, Git for versioning everything and Claude Code as part of my development workflow, from code to tests.",
       ],
     },
     focus: {
       title:    "What I'm strong at",
-      subtitle: "Four interconnected engineering fronts",
+      subtitle: "Agentic AI first, with solid engineering underneath",
       pillars: [
-        { k: "MLOps", t: "Model lifecycle", d: "Versioned data (DVC), reproducible training tracked in MLflow, a model registry with a promotion gate and serving that rejects inputs outside the spec. Inference service on replicas behind nginx, with models in S3 and state in Redis. Automated tests and CI.", tags: ["Python", "DVC", "MLflow", "PyTorch", "Pytest", "Docker", "nginx"] },
-        { k: "AI & Agents", t: "LLM agents with tools", d: "Agents that call real APIs (CRM, calendar), voice AI features (ElevenLabs, VAPI, Twilio), multi-agent orchestration (CrewAI, LangChain) and a multi-tenant AI agent platform in production.", tags: ["LLM agents", "CrewAI", "LangChain", "OpenAI API", "VAPI", "ElevenLabs", "FastAPI"] },
-        { k: "Cloud & Back end", t: "Serverless and microservices on AWS", d: "Event-driven services with Lambda, SQS and DynamoDB, a reactive Java back end (Quarkus), GraphQL, PostgreSQL and Redis, with infrastructure as code and CI/CD.", tags: ["AWS Lambda", "SQS", "Quarkus", "GraphQL", "PostgreSQL", "Redis"] },
+        { k: "Agentic AI", t: "Agents that use tools and knowledge", d: "LLM agents with real tools over MCP, agent-to-agent delegation over A2A, RAG with case memory and long-term memory shaped like AgentCore. Orchestration with Strands, LangGraph, CrewAI and LangChain, and multi-tenant voice agents in production.", tags: ["Strands Agents", "MCP", "A2A", "LangGraph", "RAG", "CrewAI", "LangChain"] },
+        { k: "AI architecture", t: "Secure, tested and AWS-ready", d: "Bedrock-style guardrails with a security trace, personal data pseudonymized before the model (LGPD), an OAuth2 scope per tool, network isolation and Clean Architecture. Serverless and event-driven on AWS (Lambda, SQS, DynamoDB), following the Bedrock AgentCore contracts.", tags: ["Bedrock AgentCore", "Guardrails", "OAuth2", "LGPD", "AWS Lambda", "Terraform", "Docker"] },
+        { k: "ML Engineering & MLOps", t: "The foundation under the agents", d: "Versioned data (DVC), reproducible training tracked in MLflow, a model registry with a promotion gate and serving that rejects inputs outside the spec. Inference service on replicas behind nginx, with models in S3 and state in Redis. Automated tests and CI.", tags: ["Python", "PyTorch", "MLflow", "DVC", "Pytest", "Redis", "nginx"] },
         { k: "Physical systems", t: "From sensor to cloud", d: "Control and fault detection (LQR, H∞, Kalman, CUSUM), Simulink with software-in-the-loop and hardware-in-the-loop, ESP32 firmware and MQTT telemetry. I built a full PX4 quadcopter with telemetry and radio, and flew it.", tags: ["Simulink", "HIL", "PX4", "ESP32", "MQTT", "FPGA/FPAA"] },
       ],
     },
@@ -141,7 +143,7 @@ export const translations: Record<Language, Content> = {
     },
     experience: {
       title:    "Experience",
-      subtitle: "From the engineering bench to AI at the edge",
+      subtitle: "From the engineering bench to agentic AI",
     },
     projects: {
       title:    "Projects",
@@ -159,7 +161,7 @@ export const translations: Record<Language, Content> = {
     },
     contact: {
       title:    "Let's talk",
-      subtitle: "I'm open to Machine Learning Engineering, MLOps, and AI Engineering opportunities, technical collaborations, and engineering discussions. My inbox is always open.",
+      subtitle: "I'm open to AI Engineering and agentic systems architecture roles, with machine learning and MLOps as a complement, and to technical collaborations. My inbox is always open.",
       name:     "Name",
       email:    "Email",
       message:  "Message",
@@ -170,7 +172,7 @@ export const translations: Record<Language, Content> = {
     },
     footer: {
       rights: "© 2026 Oséias Farias",
-      built:  "Machine Learning & AI Engineer · MLOps",
+      built:  "Agentic AI Engineer · AI Architecture",
     },
     status: {
       ongoing: "Ongoing",

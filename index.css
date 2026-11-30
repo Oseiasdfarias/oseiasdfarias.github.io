@@ -219,3 +219,23 @@ body {
 [data-theme-root] .proj-more, [data-theme-root] .cert-platform, [data-theme-root] .cert-chip,
 [data-theme-root] .psi-toggle { font-family: 'Inter', sans-serif !important; letter-spacing: .01em !important; font-size: 12.5px !important; }
 [data-theme-root] .cert-chip { border-radius: 999px !important; }
+
+/* ── Header (Anthropic-like: one calm bar, sans links, solid primary) ── */
+[data-theme-root] .site-header { box-shadow: none !important; }
+[data-theme-root] .logo-mark { font: 600 11px 'Inter', sans-serif; letter-spacing: .06em; width: 26px; height: 26px; display: grid; place-items: center;
+  border-radius: 7px; background: var(--fg); color: var(--bg); }
+[data-theme-root] .site-nav { display: flex; align-items: center; gap: 2px; }
+[data-theme-root] .site-nav .nav-item { position: relative; padding: 8px 10px !important; border-radius: 8px; color: var(--fg-muted) !important;
+  font: 400 14px 'Inter', sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; background: none !important;
+  white-space: nowrap; transition: color .2s, background .2s; }
+[data-theme-root] .site-nav .nav-item:hover { color: var(--fg) !important; background: var(--inset) !important; }
+[data-theme-root] .site-nav .nav-item.is-active { color: var(--fg) !important; font-weight: 500 !important; }
+[data-theme-root] .hdr-ghost { display: inline-flex; align-items: center; justify-content: center; height: 36px; min-width: 36px; padding: 0 8px;
+  border: 0; border-radius: 8px; background: none; color: var(--fg-muted); font: 500 13px 'Inter', sans-serif; cursor: pointer; }
+[data-theme-root] .hdr-ghost:hover { background: var(--inset); color: var(--fg); }
+[data-theme-root] .hdr-btn { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 8px;
+  border: 1px solid var(--line-2); background: transparent; color: var(--fg); font: 500 14px 'Inter', sans-serif; text-decoration: none; cursor: pointer;
+  white-space: nowrap; transition: background .2s, border-color .2s; }
+[data-theme-root] .hdr-btn:hover { background: var(--inset); }
+[data-theme-root] .hdr-solid { background: var(--fg); color: var(--bg) !important; border-color: var(--fg); }
+[data-theme-root] .hdr-solid:hover { background: var(--accent-2); border-color: var(--accent-2); }

@@ -574,54 +574,35 @@ const App: React.FC = () => {
       <a href="#top" className="skip-link">{pt ? 'Pular para o conteúdo' : 'Skip to content'}</a>
 
       {/* ── HEADER ──────────────────────────────────────────── */}
-      <header style={{
-        position: 'sticky', top: 0, zIndex: 70, height: 58,
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        padding: scrolled ? '0 8px' : 0,
-        pointerEvents: scrolled ? 'none' : 'auto',
-        background: scrolled ? 'transparent' : darkMode
-          ? 'rgba(5,5,5,0.72)'
-          : 'rgba(244,244,243,0.78)',
-        backdropFilter: scrolled ? 'none' : 'blur(12px)',
-        borderBottom: scrolled ? '1px solid transparent' : '1px solid var(--line)',
-        transition: 'background .4s, border-color .4s, padding .5s cubic-bezier(.19,1,.22,1)',
+      <header className="site-header" style={{
+        position: 'sticky', top: 0, zIndex: 70,
+        display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column',
+        background: 'color-mix(in srgb, var(--bg) 94%, transparent)',
+        backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)',
+        borderBottom: '1px solid var(--line)',
       }}>
         <div style={{
-          width: '100%', maxWidth: 1240, pointerEvents: 'auto', minWidth: 0,
-          padding: scrolled ? '0 clamp(16px,2.4vw,28px)' : '0 clamp(20px,4vw,40px)',
-          height: scrolled ? 46 : 58, display: 'flex', alignItems: 'center',
-          justifyContent: 'space-between', gap: 18,
-          borderRadius: scrolled ? 'var(--hdr-r)' : 0,
-          border: scrolled ? '1px solid var(--line-2)' : '1px solid transparent',
-          background: scrolled ? (darkMode ? 'rgba(8,8,8,.88)' : 'rgba(250,250,249,.88)') : 'transparent',
-          backdropFilter: scrolled ? 'blur(20px)' : 'none',
-          WebkitBackdropFilter: scrolled ? 'blur(20px)' : 'none',
-          boxShadow: scrolled
-            ? (darkMode ? '0 2px 6px rgba(0,0,0,.4), 0 14px 34px -12px rgba(0,0,0,.75)' : '0 2px 6px rgba(0,0,0,.06), 0 14px 34px -14px rgba(0,0,0,.28)')
-            : 'none',
-          transition: 'padding .5s cubic-bezier(.19,1,.22,1), height .5s cubic-bezier(.19,1,.22,1), border-radius .5s, background .4s, border-color .4s, box-shadow .4s',
+          width: '100%', maxWidth: 1240, minWidth: 0, height: 64,
+          padding: '0 clamp(20px,4vw,40px)', display: 'flex', alignItems: 'center',
+          justifyContent: 'space-between', gap: 24,
         }}>
           {/* Logo */}
           <a href="#top"
             onClick={e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-            style={{ textDecoration: 'none', display: 'flex', alignItems: 'baseline', gap: 11, color: 'var(--fg)' }}>
-            <span style={mono(13, { fontWeight: 600, letterSpacing: '.04em', color: 'var(--accent)' })}>OF</span>
-            <span className="logo-name" style={serif(17, 500, { letterSpacing: '-.01em' })}>Oséias Farias</span>
+            style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 10, color: 'var(--fg)', whiteSpace: 'nowrap', flexShrink: 0 }}>
+            <span className="logo-mark">OF</span>
+            <span className="logo-name" style={serif(20, 500, { letterSpacing: '-.015em' })}>Oséias Farias</span>
           </a>
 
           {/* Navegação: itens na ordem em que as seções aparecem na página */}
-          <nav className="nav-links nav-pill" aria-label={pt ? 'Seções' : 'Sections'}>
+          <nav className="nav-links site-nav" aria-label={pt ? 'Seções' : 'Sections'}>
             {NAV_ITEMS.filter(it => !it.drawerOnly).map(it => {
               const active = activeSection === it.id;
               return (
                 <a key={it.id} href={`#${it.id}`} aria-current={active ? 'true' : undefined}
                   onClick={e => { e.preventDefault(); scrollTo(it.id); }}
                   className={`nav-item${active ? ' is-active' : ''}`}>
-                  {active && (
-                    <motion.span layoutId="nav-active" className="nav-active"
-                      transition={{ type: 'spring', stiffness: 420, damping: 34 }} />
-                  )}
-                  <span style={{ position: 'relative' }}>{it.label}</span>
+                  {it.label}
                 </a>
               );
             })}
@@ -629,23 +610,23 @@ const App: React.FC = () => {
 
           {/* Actions */}
           <div className="header-actions" style={{ display: 'flex', alignItems: 'center', gap: 7, flexShrink: 0 }}>
-            <button onClick={toggleLang} className="btn btn-sm btn-icon" style={{ fontSize: 11.5, fontWeight: 600 }}
+            <button onClick={toggleLang} className="hdr-ghost"
               aria-label={pt ? 'Mudar o idioma para inglês' : 'Switch language to Portuguese'} lang={pt ? 'en' : 'pt-BR'}>
               {pt ? 'EN' : 'PT'}
             </button>
-            <button onClick={toggleTheme} className="btn btn-sm btn-icon"
+            <button onClick={toggleTheme} className="hdr-ghost"
               aria-label={darkMode ? (pt ? 'Usar tema claro' : 'Use light theme') : (pt ? 'Usar tema escuro' : 'Use dark theme')}>
               {darkMode ? <Sun size={14} /> : <Moon size={14} />}
             </button>
             <div ref={cvMenuRef} style={{ position: 'relative' }}>
-              <button className="btn btn-sm" aria-haspopup="menu" aria-expanded={cvMenuOpen}
+              <button className="hdr-btn" aria-haspopup="menu" aria-expanded={cvMenuOpen}
                 onClick={() => setCvMenuOpen(o => !o)}>
                 <span className="li-full">{content.hero.ctaSecondary}</span><span className="li-short">CV</span> <ChevronDown size={14} />
               </button>
               {cvMenuOpen && (
                 <div role="menu" style={{
                   position: 'absolute', right: 0, top: 'calc(100% + 6px)', minWidth: 190, zIndex: 60,
-                  background: 'var(--menu)', border: '1px solid var(--line-2)', borderRadius: 0, padding: 6,
+                  background: 'var(--panel)', border: '1px solid var(--line)', borderRadius: 12, padding: 6,
                   WebkitBackdropFilter: 'blur(12px)', backdropFilter: 'blur(12px)',
                   boxShadow: '0 12px 28px -10px rgba(0,0,0,.45)',
                 }}>
@@ -654,7 +635,7 @@ const App: React.FC = () => {
                       onClick={() => setCvMenuOpen(false)}
                       style={{
                         display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10,
-                        padding: '9px 10px', borderRadius: 0, textDecoration: 'none',
+                        padding: '9px 10px', borderRadius: 8, textDecoration: 'none',
                         color: 'var(--fg)', fontSize: 13,
                       }}
                       onMouseEnter={e => (e.currentTarget.style.background = 'var(--inset)')}
@@ -666,11 +647,11 @@ const App: React.FC = () => {
                 </div>
               )}
             </div>
-            <a className="btn btn-sm" href="https://www.linkedin.com/in/oseiasfarias/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <a className="hdr-btn hdr-solid" href="https://www.linkedin.com/in/oseiasfarias/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
               <span className="li-full">LinkedIn</span><span className="li-short">in</span> <ArrowUpRight size={14} className="li-full" />
             </a>
             {/* Hamburger */}
-            <button className="mobile-menu-btn btn btn-sm btn-icon"
+            <button className="mobile-menu-btn hdr-ghost"
               aria-label={mobileMenuOpen ? (pt ? 'Fechar menu' : 'Close menu') : (pt ? 'Abrir menu' : 'Open menu')}
               aria-expanded={mobileMenuOpen} aria-controls="mobile-nav"
               onClick={() => setMobileMenuOpen(o => !o)}
@@ -794,7 +775,7 @@ const App: React.FC = () => {
                   Oséias Farias
                 </div>
                 <div style={{ display: 'grid', gap: 3, ...mono(11.5, { color: 'var(--fg-soft)' }) }}>
-                  <div><span>ROLE&nbsp;/ </span><span style={{ color: 'var(--fg-muted)' }}>ML &amp; AI ENGINEER · MLOPS</span></div>
+                  <div><span>ROLE&nbsp;/ </span><span style={{ color: 'var(--fg-muted)' }}>{pt ? 'AGENTIC AI · ARQUITETURA DE IA · ML' : 'AGENTIC AI · AI ARCHITECTURE · ML'}</span></div>
                   <div><span>STACK/ </span><span style={{ color: 'var(--fg-muted)' }}>PYTHON · AWS · PYTORCH · FASTAPI</span></div>
                   <div><span>LOC&nbsp;&nbsp;/ </span><span style={{ color: 'var(--fg-muted)' }}>{content.hero.location}</span></div>
                 </div>
