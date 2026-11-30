@@ -325,32 +325,32 @@ export const getProjects = (lang: Language): ProjectData[] => {
       github: "https://github.com/Oseiasdfarias/youfy",
     },
     {
-      id:       "sdr-agent",
+      id:       "rastro",
       summary:  pt
-        ? "Agente de vendas com LLM que conversa com o lead, registra tudo no CRM e marca a reunião na agenda, sem intervenção humana."
-        : "An LLM sales agent that talks to the lead, records everything in the CRM and books the meeting, with no human in the loop.",
-      title:    pt ? "sdr-agent: agente LLM com ferramentas" : "sdr-agent: LLM agent with tools",
-      year:     "2025",
-      category: pt ? "Agentes LLM · Serverless" : "LLM agents · Serverless",
+        ? "Agente de IA que segue a reclamação de um cliente pelo CRM e pelo ERP (dados sintéticos no formato SAP) até a máquina, com cada fato ligado a um registro e revisão humana."
+        : "An AI agent that follows a customer complaint through CRM and ERP records (synthetic SAP-format data) to the machine, with every fact tied to a record and human review.",
+      title:    pt ? "rastro: da reclamação até a máquina" : "rastro: from complaint to machine",
+      year:     "2026",
+      category: pt ? "Agentes LLM · Indústria · Avaliação" : "LLM agents · Manufacturing · Evaluation",
       featured: true,
       status:   "open source",
       metrics: [
-        { label: "Tools", value: pt ? "CRM + agenda" : "CRM + calendar" },
-        { label: pt ? "Sessão" : "Session", value: "Redis" },
-        { label: "Deploy", value: "Vercel" },
+        { label: pt ? "Pipeline fixo" : "Fixed pipeline", value: "39/40" },
+        { label: pt ? "Agente" : "Agent", value: "33/40" },
+        { label: pt ? "Testes" : "Tests", value: "69" },
       ],
       problem:  pt
-        ? "Qualificar leads e marcar reuniões exige um vendedor repetindo as mesmas perguntas e alternando o tempo todo entre o CRM e a agenda."
-        : "Qualifying leads and booking meetings means a salesperson repeating the same questions and constantly switching between a CRM and a calendar.",
+        ? "Quando um lote volta com defeito, a qualidade monta o rastro à mão: reclamação, entrega, lote, máquina e o que a manutenção escreveu naquela semana, em sistemas diferentes e com notas em texto livre."
+        : "When a batch comes back defective, quality rebuilds the trail by hand: complaint, delivery, batch, machine and what maintenance wrote that week, across systems and in free-text notes.",
       solution: pt
-        ? "Agente na API de Assistentes da OpenAI que conversa num chat web, registra o lead no Pipefy, busca horários e marca a reunião no Cal.com por chamadas de ferramentas. FastAPI serverless e sessão em Redis."
-        : "A sales agent on the OpenAI Assistants API that talks in a web chat, records the lead in Pipefy, finds free slots and books the meeting in Cal.com through tool calls. Serverless FastAPI back end and Redis sessions.",
+        ? "Agente LangGraph com seis ferramentas validadas, limite de passos e troca de provedor via LiteLLM. Todo registro citado é conferido, e uma pessoa aprova o relatório. Postgres com pgvector, Redis, Langfuse e FastAPI no Docker Compose."
+        : "A LangGraph agent with six validated tools, a step limit and provider fallback through LiteLLM. Every cited record is checked and a person approves the report. Postgres with pgvector, Redis, Langfuse and FastAPI in Docker Compose.",
       impact: pt
-        ? "Fluxo completo do primeiro contato à reunião marcada, com o agente usando o CRM e a agenda de verdade. Vídeo de demonstração no repositório."
-        : "Full flow from the first message to a booked meeting, with the agent using a real CRM and calendar. Demo video in the repository.",
-      tags:  ["Python", "FastAPI", "OpenAI API", "Redis", "React"],
+        ? "Em 40 casos com resposta conhecida, um pipeline fixo com uma chamada ao LLM acertou 39, contra 33 do agente, com 6 vezes menos tokens. A medição mostrou onde o agente não compensa."
+        : "On 40 cases with a known answer, a fixed pipeline with one LLM call got 39 right against the agent's 33, with 6x fewer tokens. The measurement showed where an agent does not pay off.",
+      tags:  ["Python", "LangGraph", "LiteLLM", "pgvector", "FastAPI", "Docker"],
       link:  "",
-      github: "https://github.com/Oseiasdfarias/oseias_desafio_elite_dev_ia",
+      github: "https://github.com/Oseiasdfarias/rastro-agent",
     },
     {
       id:       "fraud-detection",
