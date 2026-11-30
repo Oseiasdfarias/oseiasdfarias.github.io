@@ -35,71 +35,71 @@ import { Highlights } from './components/Highlights';
 import { TAG_NOTES } from './components/tagNotes';
 import { ProjectVisual, hasProjectVisual } from './components/ProjectVisual';
 
-// ─── Theme tokens: Graphite & Copper (night-mountain) ────────────────────────
-// Dark: near-black graphite with a fixed mountain wallpaper and a copper accent
-// Light: misty stone with pale mountains and a burnt-copper accent
+// ─── Theme tokens: warm editorial (cream paper, ink, terracotta) ─────────────
+// Light (default): cream paper, warm ink and a terracotta accent, close to the copper of before
+// Dark: warm charcoal with the same accent
 
 const DARK: CSSProperties = {
-  '--bg':           '#050505',
-  '--bg2':          '#101011',
-  '--panel':        'rgba(16,16,17,.55)',
-  '--line':         'rgba(255,255,255,.12)',
-  '--line-2':       'rgba(255,255,255,.22)',
-  '--grid':         'rgba(255,255,255,.025)',
-  '--fg':           '#f5f5f3',
-  '--fg-muted':     '#b8b8b6',
-  '--fg-soft':      '#969694',
-  '--accent':       '#d4885a',
-  '--accent-2':     '#e3a47c',
-  '--glow':         'rgba(212,136,90,.22)',
-  '--c-teal':       '#2dd4bf',
-  '--c-sky':        '#38bdf8',
-  '--c-red':        '#f87171',
-  '--c-amber':      '#f59e0b',
-  '--c-violet':     '#a78bfa',
-  '--hud-bg':       'rgba(20,18,15,.75)',
-  '--stage-bg':     'rgba(0,0,0,.35)',
-  '--mtn-opacity':  '1',
-  '--hero-panel':   'rgba(20,20,22,.42)',
-  '--inset':        'rgba(255,255,255,.035)',
-  '--series':       '#c97d50',
-  '--node':         'rgba(10,10,11,.55)',
-  '--menu':         'rgba(20,20,22,.82)',
+  '--bg':           '#1f1e1d',
+  '--bg2':          '#262624',
+  '--panel':        '#262624',
+  '--line':         'rgba(250,249,245,.10)',
+  '--line-2':       'rgba(250,249,245,.20)',
+  '--grid':         'rgba(250,249,245,.025)',
+  '--fg':           '#faf9f5',
+  '--fg-muted':     '#c2c0b6',
+  '--fg-soft':      '#9c9a92',
+  '--accent':       '#d97757',
+  '--accent-2':     '#e59a7f',
+  '--glow':         'rgba(217,119,87,.18)',
+  '--c-teal':       '#5fb3a8',
+  '--c-sky':        '#7aa7d6',
+  '--c-red':        '#e07a6e',
+  '--c-amber':      '#d9a457',
+  '--c-violet':     '#a99bd8',
+  '--hud-bg':       'rgba(38,38,36,.92)',
+  '--stage-bg':     'rgba(0,0,0,.18)',
+  '--mtn-opacity':  '0',
+  '--hero-panel':   '#262624',
+  '--inset':        '#2b2a28',
+  '--series':       '#d97757',
+  '--node':         '#2b2a28',
+  '--menu':         'rgba(31,30,29,.92)',
 } as CSSProperties;
 
 const LIGHT: CSSProperties = {
-  '--bg':           '#f5f5f4',
-  '--bg2':          '#e9e8e6',
-  '--panel':        'rgba(255,255,255,.42)',
-  '--line':         'rgba(0,0,0,.13)',
-  '--line-2':       'rgba(0,0,0,.30)',
-  '--grid':         'rgba(0,0,0,.04)',
-  '--fg':           '#0c0a09',
-  '--fg-muted':     '#3a3633',
-  '--fg-soft':      '#57514c',
-  '--accent':       '#9a4a24',
-  '--accent-2':     '#82391a',
-  '--glow':         'rgba(154,74,36,.16)',
-  '--c-teal':       '#0f766e',
-  '--c-sky':        '#0369a1',
-  '--c-red':        '#b91c1c',
-  '--c-amber':      '#b45309',
-  '--c-violet':     '#6d28d9',
-  '--hud-bg':       'rgba(255,255,255,.88)',
-  '--stage-bg':     'rgba(0,0,0,.04)',
-  '--mtn-opacity':  '1',
-  '--hero-panel':   'rgba(255,255,255,.38)',
-  '--inset':        'rgba(0,0,0,.035)',
-  '--series':       '#9a4a24',
-  '--node':         'rgba(255,255,255,.5)',
-  '--menu':         'rgba(250,250,249,.82)',
+  '--bg':           '#faf9f5',
+  '--bg2':          '#f0eee6',
+  '--panel':        '#ffffff',
+  '--line':         'rgba(20,20,19,.10)',
+  '--line-2':       'rgba(20,20,19,.22)',
+  '--grid':         'rgba(20,20,19,.035)',
+  '--fg':           '#141413',
+  '--fg-muted':     '#5e5d59',
+  '--fg-soft':      '#87867f',
+  '--accent':       '#c15f3c',
+  '--accent-2':     '#a9512f',
+  '--glow':         'rgba(193,95,60,.12)',
+  '--c-teal':       '#2f7d72',
+  '--c-sky':        '#3a6ea5',
+  '--c-red':        '#b5473a',
+  '--c-amber':      '#a86b1f',
+  '--c-violet':     '#6a5aa8',
+  '--hud-bg':       'rgba(255,255,255,.94)',
+  '--stage-bg':     '#f0eee6',
+  '--mtn-opacity':  '0',
+  '--hero-panel':   '#ffffff',
+  '--inset':        '#f0eee6',
+  '--series':       '#c15f3c',
+  '--node':         '#ffffff',
+  '--menu':         'rgba(250,249,245,.92)',
 } as CSSProperties;
 
 // Rótulo em caixa alta com tracking largo (estilo "CLAUDE CODE TIP")
 const caps = (size = 10.5, extra?: CSSProperties): CSSProperties => ({
-  fontFamily: "'JetBrains Mono', 'IBM Plex Mono', monospace",
-  fontSize: size, fontWeight: 400,
-  textTransform: 'uppercase', letterSpacing: '.22em',
+  fontFamily: "'Inter', -apple-system, sans-serif",
+  fontSize: size + 1.5, fontWeight: 500,
+  textTransform: 'uppercase', letterSpacing: '.08em',
   color: 'var(--fg-soft)',
   ...extra,
 });
@@ -107,13 +107,14 @@ const caps = (size = 10.5, extra?: CSSProperties): CSSProperties => ({
 // ─── Typography helpers ───────────────────────────────────────────────────────
 
 const mono = (size: number | string = 12, extra?: CSSProperties): CSSProperties => ({
-  fontFamily: "'JetBrains Mono', 'IBM Plex Mono', monospace",
-  fontSize: size as number,
+  fontFamily: "'Inter', -apple-system, sans-serif",
+  fontVariantNumeric: 'tabular-nums',
+  fontSize: (typeof size === 'number' ? size + 1 : size) as number,
   ...extra,
 });
 
 const serif = (size: number | string = 16, weight = 500, extra?: CSSProperties): CSSProperties => ({
-  fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif",
+  fontFamily: "'Source Serif 4', Georgia, serif",
   fontSize: size as number,
   fontWeight: weight,
   letterSpacing: '-0.02em',
@@ -366,7 +367,7 @@ const STATUS_COLORS    = ['var(--accent-2)', 'var(--accent)', 'var(--fg-muted)',
 
 const App: React.FC = () => {
   const [lang,           setLang]           = useState<Language>('en');
-  const [darkMode,       setDarkMode]       = useState(true);
+  const [darkMode,       setDarkMode]       = useState(false);
   const [activeSection,  setActiveSection]  = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [cvMenuOpen,     setCvMenuOpen]     = useState(false);
@@ -464,9 +465,9 @@ const App: React.FC = () => {
   ];
 
   useEffect(() => {
-    const saved     = localStorage.getItem('of_theme2');
+    const saved     = localStorage.getItem('of_theme3');
     const savedLang = localStorage.getItem('of_lang') as Language | null;
-    setDarkMode(saved ? saved === 'dark' : true);
+    setDarkMode(saved ? saved === 'dark' : false);
     // Sem escolha salva: português para quem usa o navegador em português, inglês para o resto
     if (savedLang) setLang(savedLang);
     else setLang((navigator.language || '').toLowerCase().startsWith('pt') ? 'pt' : 'en');
@@ -479,7 +480,7 @@ const App: React.FC = () => {
   const toggleTheme = () => {
     const next = !darkMode;
     setDarkMode(next);
-    localStorage.setItem('of_theme2', next ? 'dark' : 'light');
+    localStorage.setItem('of_theme3', next ? 'dark' : 'light');
   };
 
   const toggleLang = () => {
@@ -549,7 +550,7 @@ const App: React.FC = () => {
       background: 'var(--bg)',
       color: 'var(--fg)',
       minHeight: '100vh',
-      fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif",
+      fontFamily: "'Inter', -apple-system, sans-serif",
       WebkitFontSmoothing: 'antialiased',
       position: 'relative', isolation: 'isolate',
     }}>
@@ -557,16 +558,6 @@ const App: React.FC = () => {
       {/* Progress bar */}
       <div ref={progressRef} id="progress-bar" />
 
-      {/* ── WALLPAPER: montanhas noturnas fixas no rodapé da viewport ── */}
-      <div aria-hidden="true" className="mountain-bg">
-        <div ref={mountainRef} className="mountain-img"
-          style={{ backgroundImage: `url(/assets/bg/summit-${darkMode ? 'dark' : 'light'}.webp)` }} />
-        {/* Véu escuro do lado do texto, para manter a leitura sobre a foto no modo escuro */}
-        <div className="mountain-veil" style={{ background: darkMode
-          ? 'linear-gradient(90deg, rgba(5,5,5,.52) 0%, rgba(5,5,5,.26) 45%, rgba(5,5,5,.02) 100%)'
-          : 'none' }} />
-        <div className="mountain-grain" />
-      </div>
 
       {/* ── ÍNDICE LATERAL: seções, só em telas largas ───────── */}
       <nav aria-label={pt ? 'Índice' : 'Index'} className="side-index">

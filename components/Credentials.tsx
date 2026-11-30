@@ -5,7 +5,7 @@ import { CredentialData, Language } from '../types';
 import { CERT_PLATFORMS } from '../content';
 import { BrandMark } from './BrandMark';
 
-const MONO = "'JetBrains Mono', 'IBM Plex Mono', monospace";
+const MONO = "'Inter', -apple-system, sans-serif";  // labels in sans (warm editorial style)
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 const asset = (p: string) => (p.startsWith('http') ? p : `${BASE}${p}`);
 
