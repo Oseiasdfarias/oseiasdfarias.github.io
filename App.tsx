@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useRef, CSSProperties } from 'react';
+import { Credentials, CertPlatforms } from './components/Credentials';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Sun, Moon, Menu, ArrowUpRight, ArrowRight, ArrowUp, ChevronLeft, ChevronRight, Download, ChevronDown } from 'lucide-react';
 import {
   translations, getProjects, getExperience,
-  getEducation, getCertifications, getResearch, getPublications,
+  getEducation, getCertifications, getCredentials, getResearch, getPublications,
 } from './content';
 import { Language } from './types';
 // Monta o filho só quando ele chega perto da tela (o 3D baixa o three.js, ~130 KB)
@@ -295,6 +296,7 @@ const App: React.FC = () => {
   const education  = getEducation(lang);
   const research   = getResearch(lang);
   const certs      = getCertifications(lang);
+  const credentials = getCredentials(lang);
   const pubs       = getPublications(lang);
 
   const socials = [
@@ -326,6 +328,7 @@ const App: React.FC = () => {
     { id: 'projects',     label: content.nav.projects },
     { id: 'capabilities', label: content.nav.focus },
     { id: 'research',     label: content.nav.research },
+    { id: 'credentials',  label: content.nav.credentials },
     { id: 'education',    label: content.nav.education },
     { id: 'about',        label: content.nav.about },
     { id: 'writing',      label: content.nav.writing },
@@ -1183,13 +1186,24 @@ const App: React.FC = () => {
           </div>
         </section>
 
-        {/* ── EDUCATION §05 ──────────────────────────────────── */}
+        {/* ── CERTIFICATIONS §05 ──────────────────────────────── */}
+        <section id="credentials" data-section="credentials" style={{
+          scrollMarginTop: 70,
+          padding: 'clamp(40px,6vw,72px) 0',
+          borderBottom: '1px solid var(--line)',
+        }}>
+          <SectionHeader num="§05" title={content.nav.credentials}
+            subtitle={pt ? 'AWS · ANTHROPIC · EXAMES DE FORNECEDOR' : 'AWS · ANTHROPIC · VENDOR EXAMS'} />
+          <Credentials items={credentials} lang={lang} />
+        </section>
+
+        {/* ── EDUCATION §06 ──────────────────────────────────── */}
         <section id="education" data-section="education" style={{
           scrollMarginTop: 70,
           padding: 'clamp(40px,6vw,72px) 0',
           borderBottom: '1px solid var(--line)',
         }}>
-          <SectionHeader num="§05" title={content.education.title}
+          <SectionHeader num="§06" title={content.education.title}
             subtitle={pt ? 'FORMAÇÃO' : 'DEGREES'} />
 
           {/* Degree cards */}
@@ -1229,17 +1243,18 @@ const App: React.FC = () => {
           <FadeIn>
             <SubLabel>{content.education.certifications}</SubLabel>
           </FadeIn>
+          <CertPlatforms lang={lang} />
           <Certifications certs={certs} lang={lang} />
         </section>
 
-        {/* ── ABOUT §06 ──────────────────────────────────────── */}
+        {/* ── ABOUT §07 ──────────────────────────────────────── */}
         <section id="about" data-section="about" style={{
           scrollMarginTop: 70,
           padding: 'clamp(40px,6vw,72px) 0',
           borderBottom: '1px solid var(--line)',
         }}>
           <SectionHeader
-            num="§06"
+            num="§07"
             title={content.about.title}
             subtitle={`[ 04 ${pt ? 'PILARES' : 'PILLARS'} ]`}
           />
@@ -1289,24 +1304,24 @@ const App: React.FC = () => {
           </div>
         </section>
 
-        {/* ── WRITING §07 ────────────────────────────────────── */}
+        {/* ── WRITING §08 ────────────────────────────────────── */}
         <section id="writing" data-section="writing" style={{
           scrollMarginTop: 70,
           padding: 'clamp(40px,6vw,72px) 0',
           borderBottom: '1px solid var(--line)',
         }}>
-          <SectionHeader num="§07" title={pt ? 'Artigos' : 'Writing'} subtitle={pt ? 'MEDIUM · SÉRIE IA NA PRÁTICA' : 'MEDIUM · AI IN PRACTICE SERIES'} />
+          <SectionHeader num="§08" title={pt ? 'Artigos' : 'Writing'} subtitle={pt ? 'MEDIUM · SÉRIE IA NA PRÁTICA' : 'MEDIUM · AI IN PRACTICE SERIES'} />
           <MediumPosts lang={lang} />
         </section>
 
-        {/* ── COMMUNITY §08 ─────────────────────────────────── */}
+        {/* ── COMMUNITY §09 ─────────────────────────────────── */}
         <section id="community" data-section="community" style={{
           scrollMarginTop: 70,
           padding: 'clamp(40px,6vw,72px) 0',
           borderBottom: '1px solid var(--line)',
         }}>
           <SectionHeader
-            num="§08"
+            num="§09"
             title={pt ? 'Onde estou online' : 'Find me online'}
             subtitle={pt ? '[ 04 CANAIS ]' : '[ 04 CHANNELS ]'}
           />
@@ -1391,7 +1406,7 @@ const App: React.FC = () => {
           </div>
         </section>
 
-        {/* ── CONTACT §09 ────────────────────────────────────── */}
+        {/* ── CONTACT §10 ────────────────────────────────────── */}
         <section id="contact" data-section="contact" style={{
           scrollMarginTop: 70,
           padding: 'clamp(40px,6vw,72px) 0 clamp(48px,7vw,80px)',

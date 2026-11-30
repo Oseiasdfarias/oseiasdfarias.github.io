@@ -1,0 +1,106 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight, BadgeCheck, FileText, Target } from 'lucide-react';
+import { CredentialData, Language } from '../types';
+import { CERT_PLATFORMS } from '../content';
+import { BrandMark } from './BrandMark';
+
+const MONO = "'JetBrains Mono', 'IBM Plex Mono', monospace";
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+const asset = (p: string) => (p.startsWith('http') ? p : `${BASE}${p}`);
+
+const linkStyle: React.CSSProperties = {
+  display: 'inline-flex', alignItems: 'center', gap: 6, fontFamily: MONO, fontSize: 11,
+  padding: '7px 12px', borderRadius: 6, border: '1px solid var(--line)', color: 'var(--fg)',
+  textDecoration: 'none', background: 'var(--bg)',
+};
+
+/** A conquered credential: badge, details, verification and the certificate itself. */
+const Earned: React.FC<{ c: CredentialData; pt: boolean }> = ({ c, pt }) => (
+  <div className="mod cred-earned" style={{
+    border: '1px solid var(--line)', borderRadius: 8, background: 'var(--panel)', padding: 22,
+    display: 'grid', gap: 22, alignItems: 'center',
+  }}>
+    <span className="modbar" />
+    {c.badge && <img src={asset(c.badge)} alt={`${c.title} badge`} width={150} height={150}
+      style={{ width: 150, height: 150, objectFit: 'contain', justifySelf: 'center' }} loading="lazy" />}
+    <div>
+      <div style={{ fontFamily: MONO, fontSize: 11, color: 'var(--accent)', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 6 }}>
+        <BadgeCheck size={14} /> {pt ? 'Conquistada' : 'Earned'} · {c.date} · {c.level}
+      </div>
+      <h3 style={{ margin: '0 0 4px', fontSize: 22, fontWeight: 500, letterSpacing: '-.02em', lineHeight: 1.2 }}>{c.title}</h3>
+      <div style={{ fontFamily: MONO, fontSize: 11, color: 'var(--fg-soft)', marginBottom: 12 }}>{c.issuer}</div>
+      <p style={{ margin: '0 0 16px', fontSize: 14, lineHeight: 1.55, color: 'var(--fg-muted)', maxWidth: 560 }}>{c.description}</p>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        {c.verify && <a href={c.verify} target="_blank" rel="noopener noreferrer" style={linkStyle}>
+          <BadgeCheck size={13} /> {pt ? 'Verificar na Credly' : 'Verify on Credly'} <ArrowUpRight size={12} /></a>}
+        {c.certificate && <a href={asset(c.certificate)} target="_blank" rel="noopener noreferrer" style={linkStyle}>
+          <FileText size={13} /> {pt ? 'Certificado (PDF)' : 'Certificate (PDF)'} <ArrowUpRight size={12} /></a>}
+      </div>
+    </div>
+    {c.certificateImage && (
+      <a href={asset(c.certificate ?? c.certificateImage)} target="_blank" rel="noopener noreferrer" className="cred-cert"
+        style={{ display: 'block', border: '1px solid var(--line)', borderRadius: 6, overflow: 'hidden', background: '#fff' }}>
+        <img src={asset(c.certificateImage)} alt={pt ? `Certificado ${c.title}` : `${c.title} certificate`}
+          style={{ display: 'block', width: '100%' }} loading="lazy" />
+      </a>
+    )}
+  </div>
+);
+
+/** A credential in preparation: a compact row with the exam code and the official page. */
+const Planned: React.FC<{ c: CredentialData; pt: boolean }> = ({ c }) => (
+  <a href={c.info} target="_blank" rel="noopener noreferrer" className="mod card-interactive brand-host" style={{
+    display: 'grid', gridTemplateColumns: '36px 1fr auto', gap: 14, alignItems: 'start', padding: '14px 16px',
+    border: '1px solid var(--line)', borderRadius: 8, background: 'var(--panel)', color: 'var(--fg)', textDecoration: 'none',
+  }}>
+    <span className="brand-host" style={{ marginTop: 2 }}><BrandMark id={c.logo} height={24} maxWidth={36} /></span>
+    <div>
+      <div style={{ fontSize: 14.5, fontWeight: 500, lineHeight: 1.3 }}>{c.title} <span style={{ color: 'var(--fg-soft)' }}>· {c.level}</span></div>
+      <div style={{ fontSize: 12.5, lineHeight: 1.5, color: 'var(--fg-muted)', marginTop: 4 }}>{c.description}</div>
+    </div>
+    <span style={{ fontFamily: MONO, fontSize: 10.5, color: 'var(--fg-soft)', whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+      {c.code} <ArrowUpRight size={12} />
+    </span>
+  </a>
+);
+
+export const Credentials: React.FC<{ items: CredentialData[]; lang: Language }> = ({ items, lang }) => {
+  const pt = lang === 'pt';
+  const earned = items.filter(c => c.status === 'earned');
+  const planned = items.filter(c => c.status === 'planned');
+  return (
+    <div>
+      {earned.map((c, i) => (
+        <motion.div key={c.title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.6, delay: i * 0.06, ease: [0.2, 0.7, 0.2, 1] }}
+          style={{ marginBottom: 14 }}>
+          <Earned c={c} pt={pt} />
+        </motion.div>
+      ))}
+      {planned.length > 0 && (
+        <>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, margin: '30px 0 12px', fontFamily: MONO, fontSize: 11,
+            letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--fg-muted)' }}>
+            <Target size={14} /> {pt ? 'Em preparação' : 'In preparation'}
+          </div>
+          <div className="cred-planned">
+            {planned.map(c => <Planned key={c.title} c={c} pt={pt} />)}
+          </div>
+        </>
+      )}
+    </div>
+  );
+};
+
+/** Logos of the vendors and platforms behind the certificates, shown above the list. */
+export const CertPlatforms: React.FC<{ lang: Language }> = ({ lang }) => (
+  <div className="cert-platforms" aria-label={lang === 'pt' ? 'Plataformas dos certificados' : 'Certificate platforms'}>
+    {CERT_PLATFORMS.map(p => (
+      <div key={p.id} className="cert-platform brand-host">
+        <BrandMark id={p.id} height={p.id === 'oracle-one' ? 26 : 30} maxWidth={110} />
+        <span>{p.name}</span>
+      </div>
+    ))}
+  </div>
+);

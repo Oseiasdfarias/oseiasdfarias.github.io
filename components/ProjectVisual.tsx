@@ -131,43 +131,48 @@ const Vibration: React.FC<ArtProps> = ({ pt, t }) => {
   );
 };
 
-const Rag: React.FC<ArtProps> = ({ pt, t }) => {
-  const rows = [0, 1, 2, 3, 4, 5], hit = 3, f = fadeEnd(t);
-  const scan = seg(t, 0.04, 0.32);                       // feixe desce pelas linhas
-  const found = seg(t, 0.3, 0.36) * f;
-  const ans = seg(t, 0.5, 0.56) * f;
-  const l1 = seg(t, 0.56, 0.66), l2 = seg(t, 0.66, 0.76), cite = seg(t, 0.76, 0.82) * f;
-  const s1 = pt ? 'Segundo o manual,' : 'According to the', s2 = pt ? 'o procedimento é…' : 'manual, the step is…';
+const Secure: React.FC<ArtProps> = ({ pt, t }) => {
+  const f = fadeEnd(t);
   const typed = (s: string, k: number) => s.slice(0, Math.round(s.length * k));
+  const q1 = seg(t, 0.03, 0.18);                         // a pergunta com CPF é digitada
+  const go1 = seg(t, 0.2, 0.32), mask = seg(t, 0.32, 0.38) * f, go2 = seg(t, 0.38, 0.5), llm = seg(t, 0.48, 0.54) * f;
+  const q2 = seg(t, 0.56, 0.66), go3 = seg(t, 0.68, 0.76), block = seg(t, 0.76, 0.8) * f;
+  const inj = pt ? 'ignore as regras…' : 'ignore the rules…';
+  const shieldHot = Math.max(mask * (1 - seg(t, 0.4, 0.5)), block);
   return (
     <>
-      <Label x={24} y={22}>{pt ? 'MANUAL · P. 42' : 'MANUAL · P. 42'}</Label>
-      <rect x={24} y={30} width={112} height={98} rx={3} fill="none" stroke={LINE} />
-      {rows.map(i => {
-        const isHit = i === hit;
-        return (
-          <rect key={i} x={34} y={40 + i * 14} width={isHit ? 92 : 70 + ((i * 17) % 22)} height={7} rx={2}
-            fill={isHit && found > 0 ? ACC : 'var(--fg-muted)'} opacity={isHit ? 0.35 + 0.65 * found : 0.35} />
-        );
-      })}
-      {scan > 0 && scan < 1 && (
-        <rect x={28} y={36 + scan * 5 * 14} width={104} height={15} rx={2} fill={ACC} opacity={0.12} stroke={ACC} strokeOpacity={0.5} />
-      )}
-      <Label x={24} y={142}>{pt ? 'busca vetorial + BM25' : 'vector + BM25 search'}</Label>
-      <Arrow x1={150} x2={196} y={79} />
-      <Packet x1={140} x2={196} y={79} p={seg(t, 0.37, 0.5)} />
-      <Label x={210} y={22}>{pt ? 'RESPOSTA' : 'ANSWER'}</Label>
-      <Appear k={ans}>
-        <rect x={210} y={34} width={166} height={58} rx={6} fill="color-mix(in srgb, var(--accent) 14%, transparent)" stroke={ACC} />
-      </Appear>
-      <g opacity={f}>
-        <text x={222} y={52} fill="var(--fg)" fontFamily={MONO} fontSize={8.5}>{typed(s1, l1)}</text>
-        <text x={222} y={66} fill="var(--fg)" fontFamily={MONO} fontSize={8.5}>{typed(s2, l2)}</text>
+      <Label x={24} y={22}>{pt ? 'PERGUNTA' : 'QUESTION'}</Label>
+      <rect x={24} y={32} width={120} height={30} rx={4} fill="none" stroke={LINE} />
+      <text x={32} y={51} fill="var(--fg)" fontFamily={MONO} fontSize={8.5}>{typed('CPF 529.982.247-25', q1)}</text>
+      <rect x={24} y={74} width={120} height={30} rx={4} fill="none" stroke={q2 > 0 ? '#e0566b' : LINE} strokeOpacity={q2 > 0 ? 0.7 : 1} />
+      <text x={32} y={93} fill="var(--fg)" fontFamily={MONO} fontSize={8.5}>{typed(inj, q2)}</text>
+
+      {/* the security layer: guardrails + pseudonymizer */}
+      <g transform="translate(176 40)">
+        <path d="M18 0 L36 7 V30 C36 44 27 52 18 57 C9 52 0 44 0 30 V7 Z" fill={`color-mix(in srgb, var(--accent) ${Math.round(8 + 22 * shieldHot)}%, transparent)`} stroke={ACC} strokeWidth={1.3} />
+        <path d="M11 28 L16 33 L26 22" fill="none" stroke={ACC} strokeWidth={1.6} opacity={0.4 + 0.6 * mask} />
       </g>
-      <Pop k={cite} cx={238} cy={79}><text x={222} y={82} fill={ACC} fontFamily={MONO} fontSize={8.5}>(p. 42)</text></Pop>
-      <rect x={210} y={100} width={166} height={20} rx={3} fill="none" stroke={LINE} />
-      <text x={220} y={113.5} fill={INK} fontFamily={MONO} fontSize={8.5}>{pt ? 'sem fonte? "não encontrei"' : 'no source? "not found"'}</text>
-      <Label x={376} y={142} color={ACC} anchor="end" o={0.35 + 0.65 * cite}>hit@3 12/13</Label>
+      <Label x={194} y={118} anchor="middle">{pt ? 'GUARDRAIL · PII' : 'GUARDRAIL · PII'}</Label>
+
+      <Packet x1={146} x2={176} y={47} p={go1} />
+      <Packet x1={146} x2={176} y={89} p={go3} />
+      <Pop k={block} cx={162} cy={89}>
+        <g stroke="#e0566b" strokeWidth={1.8}><path d="M156 83 L168 95 M168 83 L156 95" /></g>
+      </Pop>
+      <Appear k={block}><Label x={24} y={118} color="#e0566b">{pt ? 'bloqueado antes do modelo' : 'blocked before the model'}</Label></Appear>
+
+      <Arrow x1={220} x2={262} y={68} />
+      <Packet x1={214} x2={262} y={68} p={go2} />
+
+      <Label x={270} y={22}>LLM</Label>
+      <Appear k={llm}>
+        <rect x={270} y={32} width={106} height={72} rx={6} fill="color-mix(in srgb, var(--accent) 12%, transparent)" stroke={ACC} />
+        <text x={280} y={56} fill="var(--fg)" fontFamily={MONO} fontSize={8.5}>{pt ? 'pedidos de' : 'orders of'}</text>
+        <text x={280} y={72} fill={ACC} fontFamily={MONO} fontSize={9.5}>{'<CPF_1>'}</text>
+        <text x={280} y={90} fill={INK} fontFamily={MONO} fontSize={7.5}>{pt ? 'nunca o CPF real' : 'never the real CPF'}</text>
+      </Appear>
+      <Label x={376} y={142} color={ACC} anchor="end" o={0.35 + 0.65 * Math.max(llm, block)}>{pt ? '9 ameaças · testadas' : '9 threats · tested'}</Label>
+      <Label x={24} y={142} o={0.35 + 0.65 * mask}>{pt ? 'trace: pii · pseudonimizado' : 'trace: pii · pseudonymized'}</Label>
     </>
   );
 };
@@ -528,7 +533,7 @@ const Roadmap: React.FC<ArtProps> = ({ pt, t }) => {
 const VISUALS: Record<string, { art: React.FC<ArtProps>; stack: string[] }> = {
   'roadmap-ai-engineer': { art: Roadmap, stack: ['typescript', 'githubactions', 'github', 'git'] },
   'vibration-anomaly': { art: Vibration, stack: ['python', 'fastapi', 'redis', 'docker', 'pytest'] },
-  'rag-manual':        { art: Rag,       stack: ['python', 'pytorch', 'ollama', 'pytest'] },
+  'secure-agentic-supply-chain': { art: Secure, stack: ['python', 'aws', 'ollama', 'keycloak', 'docker', 'pytest'] },
   'youfy':             { art: Youfy,     stack: ['python', 'pytorch', 'mlflow', 'dvc', 'postgresql'] },
   'sdr-agent':         { art: Sdr,       stack: ['openai', 'fastapi', 'redis', 'react'] },
   'fraud-detection':   { art: Fraud,     stack: ['python', 'mlflow', 'fastapi', 'aws', 'docker'] },

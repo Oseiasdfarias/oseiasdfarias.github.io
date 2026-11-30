@@ -34,6 +34,7 @@ export interface Content {
     research: string;
     writing: string;
     community: string;
+    credentials: string;
     education: string;
     contact: string;
   };
@@ -157,6 +158,24 @@ export interface CertificationData {
   category?: CertCategory;
   /** Nome original (em português), quando o título exibido é a tradução */
   original?: string;
+}
+
+/** Certificações profissionais (exames de fornecedor), separadas dos certificados de curso */
+export interface CredentialData {
+  title: string;
+  issuer: string;
+  /** Logo do emissor (id em components/brands.ts) */
+  logo: string;
+  status: 'earned' | 'planned';
+  level?: string;
+  code?: string;
+  date?: string;
+  description: string;
+  badge?: string;
+  certificate?: string;
+  certificateImage?: string;
+  verify?: string;
+  info?: string;
 }
 
 export interface ResearchData {

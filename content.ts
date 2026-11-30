@@ -1,4 +1,4 @@
-import { Content, CertCategory, ProjectData, ExperienceData, EducationData, CertificationData, Language, ResearchData, PublicationData } from './types';
+import { Content, CertCategory, ProjectData, ExperienceData, EducationData, CertificationData, CredentialData, Language, ResearchData, PublicationData } from './types';
 
 export const translations: Record<Language, Content> = {
   pt: {
@@ -12,6 +12,7 @@ export const translations: Record<Language, Content> = {
       writing:    "Artigos",
       education:  "Formação",
       community:  "Comunidade",
+      credentials: "Certificações",
       contact:    "Contato",
     },
     hero: {
@@ -99,6 +100,7 @@ export const translations: Record<Language, Content> = {
       writing:    "Writing",
       education:  "Education",
       community:  "Community",
+      credentials: "Certifications",
       contact:    "Contact",
     },
     hero: {
@@ -267,32 +269,32 @@ export const getProjects = (lang: Language): ProjectData[] => {
       github: "https://github.com/Oseiasdfarias/roadmap-ai-engineer",
     },
     {
-      id:       "rag-manual",
+      id:       "secure-agentic-supply-chain",
       summary:  pt
-        ? "RAG sobre manual de motores elétricos: resposta com a página de origem, 35 configurações de busca comparadas e 47 testes."
-        : "RAG over an electric-motor manual: answers cite the source page, 35 retrieval setups compared and 47 tests in layered code.",
-      title:    pt ? "RAG sobre manual técnico, com avaliação" : "RAG over a technical manual, with evaluation",
+        ? "Os 6 desafios do laboratório AWS Agentic AI recriados localmente, com segurança de verdade: o modelo nunca vê dados pessoais (LGPD), e cada ameaça tem teste de ataque."
+        : "The six challenges of the AWS Agentic AI lab rebuilt locally, with real security: the model never sees personal data (LGPD), and every threat has an attack test.",
+      title:    pt ? "Secure Agentic Supply Chain: agentes de IA com segurança e LGPD" : "Secure Agentic Supply Chain: AI agents with security and LGPD",
       year:     "2026",
-      category: pt ? "LLM · RAG · Avaliação" : "LLM · RAG · Evaluation",
+      category: pt ? "AI Engineering · Agentes · Segurança" : "AI Engineering · Agents · Security",
       featured: true,
-      status:   "PoC",
+      status:   "open source",
       metrics: [
-        { label: "hit@3", value: "12/13" },
-        { label: "MRR", value: pt ? "0,87" : "0.87" },
-        { label: pt ? "Testes" : "Tests", value: "47" },
+        { label: pt ? "Desafios do lab AWS" : "AWS lab challenges", value: "6 / 6" },
+        { label: pt ? "Ameaças com teste" : "Threats with tests", value: "9" },
+        { label: pt ? "Testes" : "Tests", value: "~580" },
       ],
       problem:  pt
-        ? "Técnicos de manutenção perdem tempo procurando procedimentos e causas de falha em manuais longos, e um LLM sozinho responde de memória, sem mostrar a fonte."
-        : "Maintenance technicians lose time searching long manuals for procedures and failure causes, and an LLM alone answers from memory without showing its source.",
+        ? "Agentes de LLM recebem perguntas com CPF e nomes, leem documentos que podem conter injeção de prompt, lembram conversas e chamam ferramentas com permissão de escrita. Sem controles, os dados pessoais vão parar no provedor do modelo e um documento malicioso muda o comportamento do agente."
+        : "LLM agents receive questions with CPFs and names, read documents that may carry prompt injections, remember conversations and call tools with write access. Without controls, personal data ends up at the model provider and a malicious document changes the agent's behaviour.",
       solution: pt
-        ? "Trechos do manual da WEG guardam a página de origem; busca vetorial, BM25 e híbrida (RRF), com reranker opcional; um LLM local no Ollama cita a página ou diz que não encontrou. Código em camadas."
-        : "Chunks of WEG's manual keep their source page; vector, BM25 and hybrid (RRF) retrieval with an optional reranker; a local LLM on Ollama cites the page or says it found nothing. Layered code.",
+        ? "Orquestrador (Strands, contrato do AgentCore Runtime) com guardrails no padrão Bedrock e trace de segurança; CPF, CNPJ e CNH validados por dígito e trocados por pseudônimos num cofre cifrado (Valkey) antes do modelo; ferramentas por MCP com escopo OAuth2 por ferramenta (Keycloak); especialista de documentos por A2A que põe em quarentena trechos envenenados (OpenSearch k-NN); memória que só guarda pseudônimos; e rede sem saída para a internet, com um único proxy de saída."
+        : "An orchestrator (Strands, AgentCore Runtime contract) with Bedrock-style guardrails and a security trace; CPF, CNPJ and CNH validated by check digit and swapped for pseudonyms in an encrypted vault (Valkey) before the model; tools over MCP with an OAuth2 scope per tool (Keycloak); a document specialist over A2A that quarantines poisoned chunks (OpenSearch k-NN); memory that stores only pseudonyms; and a network with no route out except one egress proxy.",
       impact: pt
-        ? "Em 13 perguntas com resposta no manual, um embedding multilíngue levou a busca de 7 para 12 acertos (conjunto pequeno). O gargalo era o gerador, não a busca."
-        : "On 13 questions answerable from the manual, a multilingual embedding took retrieval from 7 to 12 hits (small set). The bottleneck was the generator, not retrieval.",
-      tags:  ["Python", "RAG", "ChromaDB", "BM25", "Ollama", "Pytest"],
-      link:  "",
-      github: "https://github.com/Oseiasdfarias/rag-manual-poc",
+        ? "Construído depois de conquistar a microcredencial AWS Agentic AI Demonstrated. Cada camada passou por revisão independente com as falhas corrigidas por teste, e a documentação explica como levar tudo para o Amazon Bedrock AgentCore."
+        : "Built after earning the AWS Agentic AI Demonstrated microcredential. Every layer went through an independent review with each finding fixed test-first, and the documentation explains how to take it all to Amazon Bedrock AgentCore.",
+      tags:  ["Python", "Strands Agents", "MCP", "A2A", "Bedrock AgentCore", "Presidio", "Keycloak", "OpenSearch", "Docker"],
+      link:  "https://oseiasdfarias.github.io/secure-agentic-supply-chain/",
+      github: "https://github.com/oseiasdfarias/secure-agentic-supply-chain",
     },
     {
       id:       "youfy",
@@ -644,6 +646,7 @@ export const getCertCategories = (lang: Language): { id: CertCategory; label: st
 
 // Nomes em inglês dos certificados (o original em português fica no tooltip do cartão)
 const CERT_TITLES_EN: Record<string, string> = {
+  "AWS Agentic AI Demonstrated (microcredencial)": "AWS Agentic AI Demonstrated (microcredential)",
   "AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents": "AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents",
   "Claude Academy: Model Context Protocol, tópicos avançados": "Claude Academy: Model Context Protocol, Advanced Topics",
   "Formação IA Generativa — ONE (ChatGPT, 25h)": "Generative AI Learning Path — ONE (ChatGPT, 25h)",
@@ -693,6 +696,7 @@ const CERT_TITLES_EN: Record<string, string> = {
 // Agrupados por categoria; dentro de cada uma, do mais recente para o mais antigo
 const CERTIFICATIONS: CertificationData[] = [
   // IA, ML & Deep Learning
+  { title: "AWS Agentic AI Demonstrated (microcredencial)", issuer: "Amazon Web Services", date: "nov 2026", category: "ai", link: "https://www.credly.com/badges/1cd036e5-8cf8-4c43-a3c3-11c70eb1bf9b" },
   { title: "AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents", issuer: "Udemy · Ligency, Ed Donner", date: "nov 2026", category: "ai", link: "https://udemy-certificate.s3.amazonaws.com/pdf/UC-2051246d-bb2a-497d-905f-8d73213149e3.pdf" },
   { title: "Claude Academy: Model Context Protocol, tópicos avançados",  issuer: "Anthropic",          date: "nov 2026", category: "ai", link: "https://academy.claude.com/verify/00adbaa8fd71630747a688befdb7a9a2" },
   { title: "Formação IA Generativa — ONE (ChatGPT, 25h)",             issuer: "Alura · Oracle ONE", date: "out 2024", category: "ai", link: alura("degree-ia-generativa-one-797632") },
@@ -744,6 +748,88 @@ const CERTIFICATIONS: CertificationData[] = [
   { title: "Formação Empreendedorismo, Agilidade e Protagonismo na Carreira — ONE (54h)", issuer: "Alura · Oracle ONE", date: "mai 2024", category: "career", link: alura("degree-empreendedorismo-e-agilidade-turma6-one-733647") },
   { title: "Propósito profissional: seja protagonista da sua carreira", issuer: "Alura",              date: "abr 2024", category: "career", link: ALURA + "a5a37bd9-9614-469c-86dc-9582c3d85e37" },
   { title: "Formação Desenvolvimento Pessoal — ONE (38h)",                    issuer: "Alura · Oracle ONE", date: "jan 2024", category: "career", link: alura("degree-desenvolvimento-pessoal-turma6-one-695707") },
+];
+
+// ─── Credentials ───────────────────────────────────────────────────────────
+// Certificações de fornecedor (exames), separadas dos certificados de curso.
+// 'earned' = conquistada; 'planned' = em preparação.
+export const getCredentials = (lang: Language): CredentialData[] => {
+  const pt = lang === 'pt';
+  return [
+    {
+      title: "AWS Agentic AI Demonstrated",
+      issuer: "Amazon Web Services",
+      logo: "aws",
+      status: "earned",
+      level: pt ? "Microcredencial" : "Microcredential",
+      date: pt ? "nov 2026" : "Nov 2026",
+      description: pt
+        ? "Exame prático em laboratório, com tempo: diagnosticar, consertar, integrar e melhorar agentes no Amazon Bedrock (AgentCore) e Bedrock Guardrails num ambiente AWS real."
+        : "A timed, hands-on exam lab: troubleshooting, repairing, integrating and enhancing Bedrock agents (AgentCore) and Bedrock Guardrails in a real AWS environment.",
+      badge: "/assets/certificados/aws-agentic-ai-badge.webp",
+      certificate: "/assets/certificados/aws-agentic-ai-demonstrated.pdf",
+      certificateImage: "/assets/certificados/aws-agentic-ai-demonstrated.webp",
+      verify: "https://www.credly.com/badges/1cd036e5-8cf8-4c43-a3c3-11c70eb1bf9b",
+    },
+    {
+      title: "AWS Certified Generative AI Developer",
+      issuer: "Amazon Web Services",
+      logo: "aws",
+      status: "planned",
+      level: "Professional",
+      code: "AIP-C01",
+      description: pt
+        ? "Aplicações e agentes de IA generativa em produção com o Amazon Bedrock: integração de modelos, RAG, segurança e governança, avaliação."
+        : "Production generative-AI applications and agents with Amazon Bedrock: model integration, RAG, safety and governance, evaluation.",
+      info: "https://aws.amazon.com/certification/certified-generative-ai-developer-professional/",
+    },
+    {
+      title: "AWS Certified Machine Learning Engineer",
+      issuer: "Amazon Web Services",
+      logo: "aws",
+      status: "planned",
+      level: "Associate",
+      code: "MLA-C01",
+      description: pt
+        ? "Preparar dados, treinar, implantar e monitorar modelos de ML na AWS, com SageMaker e MLOps."
+        : "Preparing data, training, deploying and monitoring ML models on AWS, with SageMaker and MLOps.",
+      info: "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/",
+    },
+    {
+      title: "AWS Certified AI Practitioner",
+      issuer: "Amazon Web Services",
+      logo: "aws",
+      status: "planned",
+      level: "Foundational",
+      code: "AIF-C01",
+      description: pt
+        ? "Fundamentos de IA, ML e IA generativa na AWS, uso responsável e segurança."
+        : "Foundations of AI, ML and generative AI on AWS, responsible use and security.",
+      info: "https://aws.amazon.com/certification/certified-ai-practitioner/",
+    },
+    {
+      title: "Claude Certified Architect",
+      issuer: "Anthropic",
+      logo: "anthropic",
+      status: "planned",
+      level: "Foundations",
+      code: "CCA-F",
+      description: pt
+        ? "Projetar e construir sistemas de agentes com Claude: ferramentas, MCP, contexto, avaliação e segurança."
+        : "Designing and building agent systems with Claude: tools, MCP, context, evaluation and safety.",
+      info: "https://www.claude.com/blog/four-role-based-claude-certifications",
+    },
+  ];
+};
+
+// Logos (ids de components/brands.ts) das plataformas e fornecedores com certificados, em destaque acima da lista
+export const CERT_PLATFORMS: { id: string; name: string }[] = [
+  { id: "aws",        name: "AWS" },
+  { id: "anthropic",  name: "Anthropic" },
+  { id: "udemy",      name: "Udemy" },
+  { id: "oracle-one", name: "Oracle ONE · Alura" },
+  { id: "coursera",   name: "Coursera" },
+  { id: "udacity",    name: "Udacity" },
 ];
 
 export const getCertifications = (lang: Language): CertificationData[] =>

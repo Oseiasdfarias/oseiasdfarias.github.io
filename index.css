@@ -117,3 +117,16 @@ body {
   .header-actions { gap: 4px !important; }
   .header-actions .btn-sm { padding: 0 10px; }
 }
+
+/* ── Certificações (credenciais de fornecedor) ─────────────────────── */
+.cred-earned { grid-template-columns: 150px minmax(0, 1fr) minmax(0, 300px); }
+.cred-planned { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 10px; }
+@media (max-width: 900px) {
+  .cred-earned { grid-template-columns: 1fr; text-align: left; }
+  .cred-earned .cred-cert { max-width: 420px; }
+}
+
+/* ── Plataformas dos certificados (faixa de logos) ─────────────────── */
+.cert-platforms { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 22px; }
+.cert-platform { display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid var(--line);
+  border-radius: 8px; background: var(--panel); font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--fg-muted); }
