@@ -239,3 +239,16 @@ body {
 [data-theme-root] .hdr-btn:hover { background: var(--inset); }
 [data-theme-root] .hdr-solid { background: var(--fg); color: var(--bg) !important; border-color: var(--fg); }
 [data-theme-root] .hdr-solid:hover { background: var(--accent-2); border-color: var(--accent-2); }
+
+/* ── Mobile menu: full width, large tap targets ── */
+[data-theme-root] .mobile-nav-drawer { width: 100%; align-self: stretch; background: var(--bg); }
+[data-theme-root] .mobile-nav-drawer > div { max-width: 1240px; margin: 0 auto; }
+[data-theme-root] .drawer-item { display: flex; align-items: baseline; gap: 14px; padding: 13px 4px !important; border-bottom: 1px solid var(--line);
+  font: 400 18px 'Source Serif 4', Georgia, serif !important; letter-spacing: -.01em; color: var(--fg-muted) !important; text-decoration: none;
+  text-transform: none !important; background: none !important; border-radius: 0 !important; }
+[data-theme-root] .drawer-item span:first-child { font: 400 12px 'Inter', sans-serif !important; color: var(--fg-soft) !important; }
+[data-theme-root] .drawer-item.is-active, [data-theme-root] .drawer-item:hover { color: var(--fg) !important; }
+@media (max-width: 480px) {
+  [data-theme-root] .hdr-btn { height: 36px; padding: 0 11px; font-size: 13.5px; }
+  [data-theme-root] .site-header > div { gap: 10px; }
+}

@@ -1351,7 +1351,7 @@ const App: React.FC = () => {
             <FadeIn>
               <div>
                 <div style={caps(10, { marginBottom: 18, display: 'flex', alignItems: 'center', gap: 14 })}>
-                  <span style={{ color: 'var(--accent)' }}>09</span>
+                  <span style={{ color: 'var(--accent)' }}>10</span>
                   <span aria-hidden="true" style={{ width: 'clamp(24px,6vw,64px)', height: 1, background: 'var(--line-2)' }} />
                   <span>{pt ? 'CONTATO' : 'CONTACT'}</span>
                 </div>
