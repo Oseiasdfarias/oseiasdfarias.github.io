@@ -131,43 +131,48 @@ const Vibration: React.FC<ArtProps> = ({ pt, t }) => {
   );
 };
 
-const Rag: React.FC<ArtProps> = ({ pt, t }) => {
-  const rows = [0, 1, 2, 3, 4, 5], hit = 3, f = fadeEnd(t);
-  const scan = seg(t, 0.04, 0.32);                       // feixe desce pelas linhas
-  const found = seg(t, 0.3, 0.36) * f;
-  const ans = seg(t, 0.5, 0.56) * f;
-  const l1 = seg(t, 0.56, 0.66), l2 = seg(t, 0.66, 0.76), cite = seg(t, 0.76, 0.82) * f;
-  const s1 = pt ? 'Segundo o manual,' : 'According to the', s2 = pt ? 'o procedimento é…' : 'manual, the step is…';
+const Secure: React.FC<ArtProps> = ({ pt, t }) => {
+  const f = fadeEnd(t);
   const typed = (s: string, k: number) => s.slice(0, Math.round(s.length * k));
+  const q1 = seg(t, 0.03, 0.18);                         // a pergunta com CPF é digitada
+  const go1 = seg(t, 0.2, 0.32), mask = seg(t, 0.32, 0.38) * f, go2 = seg(t, 0.38, 0.5), llm = seg(t, 0.48, 0.54) * f;
+  const q2 = seg(t, 0.56, 0.66), go3 = seg(t, 0.68, 0.76), block = seg(t, 0.76, 0.8) * f;
+  const inj = pt ? 'ignore as regras…' : 'ignore the rules…';
+  const shieldHot = Math.max(mask * (1 - seg(t, 0.4, 0.5)), block);
   return (
     <>
-      <Label x={24} y={22}>{pt ? 'MANUAL · P. 42' : 'MANUAL · P. 42'}</Label>
-      <rect x={24} y={30} width={112} height={98} rx={3} fill="none" stroke={LINE} />
-      {rows.map(i => {
-        const isHit = i === hit;
-        return (
-          <rect key={i} x={34} y={40 + i * 14} width={isHit ? 92 : 70 + ((i * 17) % 22)} height={7} rx={2}
-            fill={isHit && found > 0 ? ACC : 'var(--fg-muted)'} opacity={isHit ? 0.35 + 0.65 * found : 0.35} />
-        );
-      })}
-      {scan > 0 && scan < 1 && (
-        <rect x={28} y={36 + scan * 5 * 14} width={104} height={15} rx={2} fill={ACC} opacity={0.12} stroke={ACC} strokeOpacity={0.5} />
-      )}
-      <Label x={24} y={142}>{pt ? 'busca vetorial + BM25' : 'vector + BM25 search'}</Label>
-      <Arrow x1={150} x2={196} y={79} />
-      <Packet x1={140} x2={196} y={79} p={seg(t, 0.37, 0.5)} />
-      <Label x={210} y={22}>{pt ? 'RESPOSTA' : 'ANSWER'}</Label>
-      <Appear k={ans}>
-        <rect x={210} y={34} width={166} height={58} rx={6} fill="color-mix(in srgb, var(--accent) 14%, transparent)" stroke={ACC} />
-      </Appear>
-      <g opacity={f}>
-        <text x={222} y={52} fill="var(--fg)" fontFamily={MONO} fontSize={8.5}>{typed(s1, l1)}</text>
-        <text x={222} y={66} fill="var(--fg)" fontFamily={MONO} fontSize={8.5}>{typed(s2, l2)}</text>
+      <Label x={24} y={22}>{pt ? 'PERGUNTA' : 'QUESTION'}</Label>
+      <rect x={24} y={32} width={120} height={30} rx={4} fill="none" stroke={LINE} />
+      <text x={32} y={51} fill="var(--fg)" fontFamily={MONO} fontSize={8.5}>{typed('CPF 529.982.247-25', q1)}</text>
+      <rect x={24} y={74} width={120} height={30} rx={4} fill="none" stroke={q2 > 0 ? 'var(--fg)' : LINE} strokeOpacity={q2 > 0 ? 0.7 : 1} />
+      <text x={32} y={93} fill="var(--fg)" fontFamily={MONO} fontSize={8.5}>{typed(inj, q2)}</text>
+
+      {/* the security layer: guardrails + pseudonymizer */}
+      <g transform="translate(176 40)">
+        <path d="M18 0 L36 7 V30 C36 44 27 52 18 57 C9 52 0 44 0 30 V7 Z" fill={`color-mix(in srgb, var(--accent) ${Math.round(8 + 22 * shieldHot)}%, transparent)`} stroke={ACC} strokeWidth={1.3} />
+        <path d="M11 28 L16 33 L26 22" fill="none" stroke={ACC} strokeWidth={1.6} opacity={0.4 + 0.6 * mask} />
       </g>
-      <Pop k={cite} cx={238} cy={79}><text x={222} y={82} fill={ACC} fontFamily={MONO} fontSize={8.5}>(p. 42)</text></Pop>
-      <rect x={210} y={100} width={166} height={20} rx={3} fill="none" stroke={LINE} />
-      <text x={220} y={113.5} fill={INK} fontFamily={MONO} fontSize={8.5}>{pt ? 'sem fonte? "não encontrei"' : 'no source? "not found"'}</text>
-      <Label x={376} y={142} color={ACC} anchor="end" o={0.35 + 0.65 * cite}>hit@3 12/13</Label>
+      <Label x={194} y={118} anchor="middle">{pt ? 'GUARDRAIL · PII' : 'GUARDRAIL · PII'}</Label>
+
+      <Packet x1={146} x2={176} y={47} p={go1} />
+      <Packet x1={146} x2={176} y={89} p={go3} />
+      <Pop k={block} cx={162} cy={89}>
+        <g stroke="var(--fg)" strokeWidth={1.8}><path d="M156 83 L168 95 M168 83 L156 95" /></g>
+      </Pop>
+      <Appear k={block}><Label x={24} y={118} color="var(--fg)">{pt ? 'bloqueado antes do modelo' : 'blocked before the model'}</Label></Appear>
+
+      <Arrow x1={220} x2={262} y={68} />
+      <Packet x1={214} x2={262} y={68} p={go2} />
+
+      <Label x={270} y={22}>LLM</Label>
+      <Appear k={llm}>
+        <rect x={270} y={32} width={106} height={72} rx={6} fill="color-mix(in srgb, var(--accent) 12%, transparent)" stroke={ACC} />
+        <text x={280} y={56} fill="var(--fg)" fontFamily={MONO} fontSize={8.5}>{pt ? 'pedidos de' : 'orders of'}</text>
+        <text x={280} y={72} fill={ACC} fontFamily={MONO} fontSize={9.5}>{'<CPF_1>'}</text>
+        <text x={280} y={90} fill={INK} fontFamily={MONO} fontSize={7.5}>{pt ? 'nunca o CPF real' : 'never the real CPF'}</text>
+      </Appear>
+      <Label x={376} y={142} color={ACC} anchor="end" o={0.35 + 0.65 * Math.max(llm, block)}>{pt ? '9 ameaças · testadas' : '9 threats · tested'}</Label>
+      <Label x={24} y={142} o={0.35 + 0.65 * mask}>{pt ? 'trace: pii · pseudonimizado' : 'trace: pii · pseudonymized'}</Label>
     </>
   );
 };
@@ -217,219 +222,6 @@ const Youfy: React.FC<ArtProps> = ({ pt, t }) => {
       </g>
       <Label x={346} y={84} anchor="middle" color={ACC} o={0.4 + 0.6 * promote}>{pt ? 'PROMOVE' : 'PROMOTE'}</Label>
       <Label x={190} y={140}>{pt ? 'portão de promoção' : 'promotion gate'}</Label>
-    </>
-  );
-};
-
-const Sdr: React.FC<ArtProps> = ({ pt, t }) => {
-  const days = pt ? ['S', 'T', 'Q', 'Q', 'S'] : ['M', 'T', 'W', 'T', 'F'];
-  const f = fadeEnd(t);
-  const b1 = seg(t, 0.04, 0.12) * f, b2 = seg(t, 0.2, 0.28) * f, b3 = seg(t, 0.36, 0.44) * f;
-  const lead = seg(t, 0.52, 0.58) * f, book = seg(t, 0.64, 0.72) * f, done = seg(t, 0.74, 0.8) * f;
-  return (
-    <>
-      <Label x={24} y={22}>CHAT</Label>
-      <Appear k={b1}>
-        <rect x={24} y={34} width={118} height={22} rx={11} fill="none" stroke={LINE} />
-        <text x={36} y={48.5} fill={INK} fontFamily={MONO} fontSize={8.5}>{pt ? 'Quero uma demo' : 'I want a demo'}</text>
-      </Appear>
-      <Appear k={b2}>
-        <rect x={48} y={64} width={128} height={22} rx={11} fill="color-mix(in srgb, var(--accent) 14%, transparent)" stroke={ACC} />
-        <text x={60} y={78.5} fill="var(--fg)" fontFamily={MONO} fontSize={8.5}>{pt ? 'Quinta às 10h?' : 'Thursday 10am?'}</text>
-      </Appear>
-      {t > 0.12 && t < 0.2 && ( // "digitando…"
-        [0, 1, 2].map(i => <circle key={i} cx={152 + i * 7} cy={75} r={2} fill={ACC} opacity={0.3 + 0.7 * Math.abs(Math.sin(t * 60 + i))} />)
-      )}
-      <Appear k={b3}>
-        <rect x={24} y={94} width={70} height={22} rx={11} fill="none" stroke={LINE} />
-        <text x={36} y={108.5} fill={INK} fontFamily={MONO} fontSize={8.5}>{pt ? 'Fechado' : 'Deal'}</text>
-      </Appear>
-      <Label x={24} y={140}>{pt ? 'agente LLM' : 'LLM agent'}</Label>
-      <Arrow x1={188} x2={222} y={75} />
-      <Packet x1={182} x2={222} y={75} p={seg(t, 0.44, 0.52)} />
-      <Label x={234} y={22}>{pt ? 'CRM + AGENDA' : 'CRM + CALENDAR'}</Label>
-      <rect x={234} y={34} width={142} height={20} rx={3} fill="none" stroke={lead > 0.3 ? ACC : LINE} />
-      <text x={244} y={47.5} fill={lead > 0.3 ? 'var(--fg)' : INK} opacity={0.35 + 0.65 * lead} fontFamily={MONO} fontSize={8.5}>{pt ? 'lead registrado ✓' : 'lead recorded ✓'}</text>
-      {days.map((d, i) => (
-        <g key={i}>
-          <text x={248 + i * 28} y={70} fill={INK} fontFamily={MONO} fontSize={8} textAnchor="middle">{d}</text>
-          {[0, 1].map(r => {
-            const booked = i === 3 && r === 0, x = 236 + i * 28, y = 76 + r * 22;
-            return (
-              <g key={r}>
-                <rect x={x} y={y} width={24} height={18} rx={2} fill="none" stroke={LINE} />
-                {booked && <Pop k={book} cx={x + 12} cy={y + 9}><rect x={x} y={y} width={24} height={18} rx={2} fill={ACC} stroke={ACC} /></Pop>}
-              </g>
-            );
-          })}
-        </g>
-      ))}
-      <Label x={376} y={140} color={ACC} anchor="end" o={done}>{pt ? 'reunião marcada' : 'meeting booked'}</Label>
-    </>
-  );
-};
-
-const Otensor: React.FC<ArtProps> = ({ pt, t }) => {
-  const chip = (x: number, y: number, label: string, k: number) => (
-    <g transform={`translate(${x}, ${y})`}>
-      <rect width={58} height={26} rx={3} fill={ACC} fillOpacity={0.14 * k} stroke={k > 0.2 ? ACC : LINE} />
-      {[8, 18, 28, 38, 48].map(px => <line key={px} x1={px + 2} x2={px + 2} y1={-4} y2={0} stroke={LINE} />)}
-      <text x={29} y={16.5} fill={INK} fontFamily={MONO} fontSize={8} textAnchor="middle">{label}</text>
-    </g>
-  );
-  const N = 30, px = (i: number) => 262 + i * 3.8, py = (i: number) => 96 - (Math.sin(i * 0.5) * 9 + (i > 21 ? (i - 21) * 3.2 : 0));
-  const p = seg(t, 0.08, 0.8), f = fadeEnd(t), n = Math.max(2, Math.round(p * (N - 1)) + 1);
-  const spark = Array.from({ length: n }, (_, i) => `${px(i)},${py(i)}`).join(' ');
-  const ph1 = frac(t * 4), ph2 = frac(t * 4 + 0.5);                   // pacotes contínuos
-  const beat = Math.max(Math.sin(ph1 * Math.PI) * (ph1 > 0.75 ? 1 : 0), 0);
-  const over = n - 1 > 21;                                            // passou do limiar
-  return (
-    <>
-      <Label x={24} y={22}>{pt ? 'DISPOSITIVOS' : 'DEVICES'}</Label>
-      {chip(24, 40, 'ESP32', Math.sin(ph1 * Math.PI) * (ph1 < 0.3 ? 1 : 0))}
-      {chip(24, 88, 'RPi 5', Math.sin(ph2 * Math.PI) * (ph2 < 0.3 ? 1 : 0))}
-      <Arrow x1={90} x2={132} y={53} />
-      <Arrow x1={90} x2={132} y={101} />
-      <Packet x1={86} x2={138} y={53} p={ph1} />
-      <Packet x1={86} x2={138} y={101} p={ph2} />
-      {[0, 0.5].map(o => {
-        const r = frac(t * 2 + o);
-        return <circle key={o} cx={160} cy={77} r={22 + r * 16} fill="none" stroke={ACC} opacity={(1 - r) * 0.45} />;
-      })}
-      <circle cx={160} cy={77} r={22} fill={ACC} fillOpacity={0.08 + beat * 0.1} stroke={ACC} strokeWidth={1.4} />
-      <text x={160} y={80} fill={ACC} fontFamily={MONO} fontSize={8.5} textAnchor="middle" letterSpacing=".1em">MQTT</text>
-      <Arrow x1={188} x2={246} y={77} />
-      <Packet x1={184} x2={250} y={77} p={frac(t * 4 + 0.25)} />
-      <Label x={254} y={22}>{pt ? 'PAINEL AO VIVO' : 'LIVE DASHBOARD'}</Label>
-      <rect x={254} y={34} width={122} height={84} rx={3} fill="none" stroke={over ? ACC : LINE} strokeOpacity={over ? f : 1} />
-      <line x1={262} x2={368} y1={70} y2={70} stroke={ACC} strokeDasharray="3 3" opacity={0.7} />
-      <g opacity={f}>
-        <polyline points={spark} fill="none" stroke="var(--fg-muted)" strokeWidth={1.2} />
-        <circle cx={px(n - 1)} cy={py(n - 1)} r={3} fill={ACC} />
-        <circle cx={px(n - 1)} cy={py(n - 1)} r={6} fill={ACC} opacity={0.25} />
-      </g>
-      <text x={264} y={50} fill={INK} fontFamily={MONO} fontSize={8}>{pt ? 'temperatura' : 'temperature'}</text>
-      <Label x={376} y={140} color={ACC} anchor="end" o={over ? f : 0.4}>{pt ? 'limiar → automação' : 'threshold → automation'}</Label>
-      <Label x={24} y={140}>{pt ? 'borda' : 'edge'}</Label>
-    </>
-  );
-};
-
-// glassllm: do token ao próximo token, com a atenção causal à mostra
-const Glass: React.FC<ArtProps> = ({ pt, t }) => {
-  const toks = ['Alice', 'was', 'begin', 'ning', 'to'];
-  const N = toks.length, C = 17, X0 = 78, Y0 = 34, f = fadeEnd(t);
-  // pesos de atenção ilustrativos (a linha da última posição é a que prevê o próximo token)
-  const w = [[1], [.7, .3], [.2, .15, .65], [.1, .1, .6, .2], [.35, .08, .12, .15, .3]];
-  const rowK = (i: number) => seg(t, 0.05 + i * 0.08, 0.13 + i * 0.08) * f;
-  const sm = (i: number) => seg(t, 0.52 + i * 0.04, 0.64 + i * 0.04) * f;
-  return (
-    <>
-      <Label x={24} y={22}>{pt ? 'ATENÇÃO CAUSAL' : 'CAUSAL ATTENTION'}</Label>
-      {toks.map((tk, i) => (
-        <text key={tk} x={X0 - 8} y={Y0 + i * C + 11} fill={rowK(i) > 0.5 && i === N - 1 ? 'var(--fg)' : INK} fontFamily={MONO} fontSize={9} textAnchor="end">{tk}</text>
-      ))}
-      {Array.from({ length: N }).map((_, i) => Array.from({ length: N }).map((__, j) => (
-        <rect key={`g${i}-${j}`} x={X0 + j * C} y={Y0 + i * C} width={C - 3} height={C - 3} rx={2} fill="none" stroke={LINE} strokeDasharray={j > i ? '2 3' : undefined} strokeOpacity={j > i ? 1 : 0.5} />
-      )))}
-      {w.map((row, i) => row.map((v, j) => {
-        const k = seg(rowK(i), j / row.length * 0.6, j / row.length * 0.6 + 0.4);
-        return <rect key={`${i}-${j}`} x={X0 + j * C} y={Y0 + i * C} width={C - 3} height={C - 3} rx={2} fill={ACC} opacity={(0.12 + v * 0.8) * k} />;
-      }))}
-      <rect x={X0 - 4} y={Y0 + (N - 1) * C - 3} width={N * C + 2} height={C + 3} rx={3} fill="none" stroke={ACC} opacity={0.3 + 0.7 * rowK(N - 1)} />
-      <Arrow x1={X0 + N * C + 12} x2={X0 + N * C + 50} y={Y0 + (N - 1) * C + 9} />
-      <Packet x1={X0 + N * C + 8} x2={X0 + N * C + 54} y={Y0 + (N - 1) * C + 9} p={seg(t, 0.44, 0.54)} />
-      <Label x={290} y={22}>SOFTMAX</Label>
-      {[44, 26, 18, 10, 6].map((h, i) => {
-        const hh = h * ease(sm(i));
-        return <rect key={i} x={290 + i * 17} y={110 - hh} width={11} height={hh} rx={1.5} fill={i === 0 ? ACC : 'var(--fg-muted)'} opacity={i === 0 ? 1 : 0.55} />;
-      })}
-      <line x1={286} x2={376} y1={110.5} y2={110.5} stroke={LINE} />
-      <Label x={290} y={126}>{pt ? 'próximo token' : 'next token'}</Label>
-      <Label x={24} y={142}>{pt ? 'só NumPy · cada cálculo à mostra' : 'NumPy only · every step visible'}</Label>
-    </>
-  );
-};
-
-// ── Pesquisa ──────────────────────────────────────────────────────────────
-
-// Tensão de saída do Buck: falha → CUSUM detecta → troca PI → LQR → recupera
-const Buck: React.FC<ArtProps> = ({ pt, t }) => {
-  const X0 = 24, X1 = 376, REF = 62;
-  const tF = 0.3, tD = 0.42, tS = 0.5; // falha, detecção, troca
-  const pts: string[] = [];
-  for (let i = 0; i <= 220; i++) {
-    const u = i / 220;
-    let y = REF + Math.sin(u * 140) * 1.2;
-    if (u > tF && u <= tS) y += 26 * (1 - Math.exp(-(u - tF) * 30)) + Math.sin(u * 90) * 4;
-    if (u > tS) y += 26 * Math.exp(-(u - tS) * 28) * Math.cos((u - tS) * 60);
-    pts.push(`${(X0 + (X1 - X0) * u).toFixed(1)},${y.toFixed(1)}`);
-  }
-  const x = (u: number) => X0 + (X1 - X0) * u;
-  const cus = Array.from({ length: 60 }, (_, i) => {
-    const s = i / 59, tt = tF + (tD - tF) * 1.6 * s;
-    const v = tt < tF ? 0 : Math.min(1, (tt - tF) / (tD - tF));
-    return `${x(tt).toFixed(1)},${(128 - v * 18).toFixed(1)}`;
-  }).join(' ');
-  const p = seg(t, 0.04, 0.76), f = fadeEnd(t);
-  const fault = seg(p, tF, tF + 0.03) * f, swap = seg(p, tS, tS + 0.08) * f, ok = seg(p, 0.75, 0.85) * f;
-  return (
-    <>
-      <Label x={24} y={22}>{pt ? 'TENSÃO DE SAÍDA · BUCK' : 'OUTPUT VOLTAGE · BUCK'}</Label>
-      <line x1={X0} x2={X1} y1={REF} y2={REF} stroke={LINE} strokeDasharray="3 4" />
-      <Label x={X1} y={REF - 6} anchor="end">{pt ? 'referência' : 'reference'}</Label>
-      <rect x={x(tF)} y={30} width={x(tS) - x(tF)} height={74} fill={ACC} opacity={0.1 * fault} />
-      <g opacity={f}>
-        <Reveal id="pv-buck" x0={X0} x={p < 1 ? x(p) : 999}>
-          <polyline points={pts.join(' ')} fill="none" stroke="var(--fg-muted)" strokeWidth={1.2} strokeLinejoin="round" />
-          <polyline points={cus} fill="none" stroke={ACC} strokeWidth={1.4} />
-        </Reveal>
-      </g>
-      <line x1={x(tF)} x2={x(tF)} y1={30} y2={104} stroke={LINE} opacity={0.3 + 0.7 * fault} />
-      <Label x={x(tF) - 4} y={42} anchor="end" o={0.3 + 0.7 * fault}>{pt ? 'falha' : 'fault'}</Label>
-      <line x1={x(tS)} x2={x(tS)} y1={30} y2={132} stroke={ACC} strokeDasharray="2 3" opacity={0.3 + 0.7 * swap} />
-      <Pop k={swap} cx={x(tS) + 48} cy={44}>
-        <rect x={x(tS) + 6} y={36} width={84} height={16} rx={2} fill={ACC} />
-        <text x={x(tS) + 48} y={47} textAnchor="middle" fill="var(--bg)" fontFamily={MONO} fontSize={8.5} fontWeight={600} letterSpacing=".08em">PI → LQR</text>
-      </Pop>
-      <Label x={24} y={142}>{pt ? 'CUSUM detecta' : 'CUSUM detects'}</Label>
-      <Label x={X1} y={142} anchor="end" color={ACC} o={0.35 + 0.65 * ok}>{pt ? 'troca sem salto' : 'bumpless swap'}</Label>
-    </>
-  );
-};
-
-// Corrente do inversor seguindo a referência; variação paramétrica; RLS reidentifica
-const Inverter: React.FC<ArtProps> = ({ pt, t }) => {
-  const X0 = 24, X1 = 376, Y = 72, tP = 0.45, tR = 0.62;
-  const x = (u: number) => X0 + (X1 - X0) * u;
-  const ref: string[] = [], meas: string[] = [];
-  for (let i = 0; i <= 240; i++) {
-    const u = i / 240, w = u * Math.PI * 9;
-    ref.push(`${x(u).toFixed(1)},${(Y - Math.sin(w) * 28).toFixed(1)}`);
-    let err = 0;
-    if (u > tP && u < tR) err = 9 * Math.sin((u - tP) / (tR - tP) * Math.PI);
-    meas.push(`${x(u).toFixed(1)},${(Y - Math.sin(w - err * 0.03) * (28 - err)).toFixed(1)}`);
-  }
-  const p = seg(t, 0.04, 0.76), f = fadeEnd(t);
-  const drift = seg(p, tP, tP + 0.03) * f, rls = seg(p, tR, tR + 0.08) * f, ok = seg(p, 0.8, 0.9) * f;
-  return (
-    <>
-      <Label x={24} y={22}>{pt ? 'CORRENTE DE REDE · FCS-MPC' : 'GRID CURRENT · FCS-MPC'}</Label>
-      <rect x={x(tP)} y={30} width={x(tR) - x(tP)} height={84} fill={ACC} opacity={0.1 * drift} />
-      <polyline points={ref.join(' ')} fill="none" stroke={LINE} strokeWidth={1.2} strokeDasharray="3 3" />
-      <g opacity={f}>
-        <Reveal id="pv-inv" x0={X0} x={p < 1 ? x(p) : 999}>
-          <polyline points={meas.join(' ')} fill="none" stroke="var(--fg-muted)" strokeWidth={1.2} />
-        </Reveal>
-      </g>
-      <line x1={x(tP)} x2={x(tP)} y1={30} y2={132} stroke={LINE} opacity={0.3 + 0.7 * drift} />
-      <Label x={x(tP) - 4} y={40} anchor="end" o={0.3 + 0.7 * drift}>{pt ? 'parâmetros mudam' : 'parameters drift'}</Label>
-      <Pop k={rls} cx={x(tR) + 54} cy={38}>
-        <rect x={x(tR) + 6} y={30} width={96} height={16} rx={2} fill={ACC} />
-        <text x={x(tR) + 54} y={41} textAnchor="middle" fill="var(--bg)" fontFamily={MONO} fontSize={8.5} fontWeight={600} letterSpacing=".06em">ARX via RLS</text>
-      </Pop>
-      <Label x={24} y={142}>{pt ? '- - ref  — medida' : '- - ref  — measured'}</Label>
-      <Label x={X1} y={142} anchor="end" color={ACC} o={0.35 + 0.65 * ok}>{pt ? 'reidentifica online' : 're-identified online'}</Label>
     </>
   );
 };
@@ -534,14 +326,269 @@ const Rastro: React.FC<ArtProps> = ({ pt, t }) => {
   );
 };
 
+const Otensor: React.FC<ArtProps> = ({ pt, t }) => {
+  const chip = (x: number, y: number, label: string, k: number) => (
+    <g transform={`translate(${x}, ${y})`}>
+      <rect width={58} height={26} rx={3} fill={ACC} fillOpacity={0.14 * k} stroke={k > 0.2 ? ACC : LINE} />
+      {[8, 18, 28, 38, 48].map(px => <line key={px} x1={px + 2} x2={px + 2} y1={-4} y2={0} stroke={LINE} />)}
+      <text x={29} y={16.5} fill={INK} fontFamily={MONO} fontSize={8} textAnchor="middle">{label}</text>
+    </g>
+  );
+  const N = 30, px = (i: number) => 262 + i * 3.8, py = (i: number) => 96 - (Math.sin(i * 0.5) * 9 + (i > 21 ? (i - 21) * 3.2 : 0));
+  const p = seg(t, 0.08, 0.8), f = fadeEnd(t), n = Math.max(2, Math.round(p * (N - 1)) + 1);
+  const spark = Array.from({ length: n }, (_, i) => `${px(i)},${py(i)}`).join(' ');
+  const ph1 = frac(t * 4), ph2 = frac(t * 4 + 0.5);                   // pacotes contínuos
+  const beat = Math.max(Math.sin(ph1 * Math.PI) * (ph1 > 0.75 ? 1 : 0), 0);
+  const over = n - 1 > 21;                                            // passou do limiar
+  return (
+    <>
+      <Label x={24} y={22}>{pt ? 'DISPOSITIVOS' : 'DEVICES'}</Label>
+      {chip(24, 40, 'ESP32', Math.sin(ph1 * Math.PI) * (ph1 < 0.3 ? 1 : 0))}
+      {chip(24, 88, 'RPi 5', Math.sin(ph2 * Math.PI) * (ph2 < 0.3 ? 1 : 0))}
+      <Arrow x1={90} x2={132} y={53} />
+      <Arrow x1={90} x2={132} y={101} />
+      <Packet x1={86} x2={138} y={53} p={ph1} />
+      <Packet x1={86} x2={138} y={101} p={ph2} />
+      {[0, 0.5].map(o => {
+        const r = frac(t * 2 + o);
+        return <circle key={o} cx={160} cy={77} r={22 + r * 16} fill="none" stroke={ACC} opacity={(1 - r) * 0.45} />;
+      })}
+      <circle cx={160} cy={77} r={22} fill={ACC} fillOpacity={0.08 + beat * 0.1} stroke={ACC} strokeWidth={1.4} />
+      <text x={160} y={80} fill={ACC} fontFamily={MONO} fontSize={8.5} textAnchor="middle" letterSpacing=".1em">MQTT</text>
+      <Arrow x1={188} x2={246} y={77} />
+      <Packet x1={184} x2={250} y={77} p={frac(t * 4 + 0.25)} />
+      <Label x={254} y={22}>{pt ? 'PAINEL AO VIVO' : 'LIVE DASHBOARD'}</Label>
+      <rect x={254} y={34} width={122} height={84} rx={3} fill="none" stroke={over ? ACC : LINE} strokeOpacity={over ? f : 1} />
+      <line x1={262} x2={368} y1={70} y2={70} stroke={ACC} strokeDasharray="3 3" opacity={0.7} />
+      <g opacity={f}>
+        <polyline points={spark} fill="none" stroke="var(--fg-muted)" strokeWidth={1.2} />
+        <circle cx={px(n - 1)} cy={py(n - 1)} r={3} fill={ACC} />
+        <circle cx={px(n - 1)} cy={py(n - 1)} r={6} fill={ACC} opacity={0.25} />
+      </g>
+      <text x={264} y={50} fill={INK} fontFamily={MONO} fontSize={8}>{pt ? 'temperatura' : 'temperature'}</text>
+      <Label x={376} y={140} color={ACC} anchor="end" o={over ? f : 0.4}>{pt ? 'limiar → automação' : 'threshold → automation'}</Label>
+      <Label x={24} y={140}>{pt ? 'borda' : 'edge'}</Label>
+    </>
+  );
+};
+
+// glassllm: do token ao próximo token, com a atenção causal à mostra
+const Glass: React.FC<ArtProps> = ({ pt, t }) => {
+  const toks = ['Alice', 'was', 'begin', 'ning', 'to'];
+  const N = toks.length, C = 17, X0 = 78, Y0 = 34, f = fadeEnd(t);
+  // pesos de atenção ilustrativos (a linha da última posição é a que prevê o próximo token)
+  const w = [[1], [.7, .3], [.2, .15, .65], [.1, .1, .6, .2], [.35, .08, .12, .15, .3]];
+  const rowK = (i: number) => seg(t, 0.05 + i * 0.08, 0.13 + i * 0.08) * f;
+  const sm = (i: number) => seg(t, 0.52 + i * 0.04, 0.64 + i * 0.04) * f;
+  return (
+    <>
+      <Label x={24} y={22}>{pt ? 'ATENÇÃO CAUSAL' : 'CAUSAL ATTENTION'}</Label>
+      {toks.map((tk, i) => (
+        <text key={tk} x={X0 - 8} y={Y0 + i * C + 11} fill={rowK(i) > 0.5 && i === N - 1 ? 'var(--fg)' : INK} fontFamily={MONO} fontSize={9} textAnchor="end">{tk}</text>
+      ))}
+      {Array.from({ length: N }).map((_, i) => Array.from({ length: N }).map((__, j) => (
+        <rect key={`g${i}-${j}`} x={X0 + j * C} y={Y0 + i * C} width={C - 3} height={C - 3} rx={2} fill="none" stroke={LINE} strokeDasharray={j > i ? '2 3' : undefined} strokeOpacity={j > i ? 1 : 0.5} />
+      )))}
+      {w.map((row, i) => row.map((v, j) => {
+        const k = seg(rowK(i), j / row.length * 0.6, j / row.length * 0.6 + 0.4);
+        return <rect key={`${i}-${j}`} x={X0 + j * C} y={Y0 + i * C} width={C - 3} height={C - 3} rx={2} fill={ACC} opacity={(0.12 + v * 0.8) * k} />;
+      }))}
+      <rect x={X0 - 4} y={Y0 + (N - 1) * C - 3} width={N * C + 2} height={C + 3} rx={3} fill="none" stroke={ACC} opacity={0.3 + 0.7 * rowK(N - 1)} />
+      <Arrow x1={X0 + N * C + 12} x2={X0 + N * C + 50} y={Y0 + (N - 1) * C + 9} />
+      <Packet x1={X0 + N * C + 8} x2={X0 + N * C + 54} y={Y0 + (N - 1) * C + 9} p={seg(t, 0.44, 0.54)} />
+      <Label x={290} y={22}>SOFTMAX</Label>
+      {[44, 26, 18, 10, 6].map((h, i) => {
+        const hh = h * ease(sm(i));
+        return <rect key={i} x={290 + i * 17} y={110 - hh} width={11} height={hh} rx={1.5} fill={i === 0 ? ACC : 'var(--fg-muted)'} opacity={i === 0 ? 1 : 0.55} />;
+      })}
+      <line x1={286} x2={376} y1={110.5} y2={110.5} stroke={LINE} />
+      <Label x={290} y={126}>{pt ? 'próximo token' : 'next token'}</Label>
+      <Label x={24} y={142}>{pt ? 'só NumPy · cada cálculo à mostra' : 'NumPy only · every step visible'}</Label>
+    </>
+  );
+};
+
+// realtime-fraud-detection: transações entram, o score decide em ms, três faixas; o feedback volta para o retreino
+const Fraud: React.FC<ArtProps> = ({ pt, t }) => {
+  const f = fadeEnd(t);
+  const lanes = [
+    { y: 44, label: pt ? 'aprovar' : 'approve', color: 'var(--fg-muted)', dash: undefined as string | undefined },
+    { y: 76, label: pt ? 'revisar' : 'review',  color: ACC, dash: '3 3' },
+    { y: 108, label: pt ? 'bloquear' : 'block', color: ACC, dash: undefined },
+  ];
+  // cada transação: instante de chegada e faixa de destino (a maioria aprovada)
+  const txs = [[0.02, 0], [0.12, 0], [0.22, 1], [0.32, 0], [0.42, 2], [0.52, 0], [0.62, 1], [0.70, 0]] as const;
+  const gate = seg(t, 0.0, 0.08) * f, loop = seg(t, 0.74, 0.86) * f;
+  return (
+    <>
+      <Label x={24} y={22}>{pt ? 'TRANSAÇÕES' : 'TRANSACTIONS'}</Label>
+      <line x1={24} x2={150} y1={76} y2={76} stroke={LINE} />
+      <rect x={150} y={58} width={64} height={36} rx={3} fill="none" stroke={ACC} opacity={0.4 + 0.6 * gate} />
+      <text x={182} y={74} textAnchor="middle" fill="var(--fg)" fontFamily={MONO} fontSize={9} letterSpacing=".08em">SCORE</text>
+      <text x={182} y={86} textAnchor="middle" fill={INK} fontFamily={MONO} fontSize={8}>22 ms p95</text>
+      {lanes.map(l => (
+        <g key={l.y}>
+          <path d={`M214 76 C236 76 236 ${l.y} 258 ${l.y} H318`} fill="none" stroke={l.color} strokeDasharray={l.dash} strokeWidth={1.2} opacity={0.55} />
+          <text x={324} y={l.y + 3} fill={l.color} fontFamily={MONO} fontSize={9} letterSpacing=".06em">{l.label}</text>
+        </g>
+      ))}
+      {txs.map(([t0, lane], i) => {
+        const a = seg(t, t0, t0 + 0.08), b = seg(t, t0 + 0.08, t0 + 0.16);
+        if (a <= 0 || b >= 1) return null;
+        const y = lanes[lane].y;
+        const x = a < 1 ? 24 + 126 * ease(a) : 214 + 104 * ease(b);
+        const yy = a < 1 ? 76 : 76 + (y - 76) * ease(Math.min(1, b * 1.6));
+        return <circle key={i} cx={x} cy={yy} r={3} fill={lane === 0 ? 'var(--fg-muted)' : ACC} opacity={f} />;
+      })}
+      <path d="M318 116 C318 136 182 140 182 98" fill="none" stroke={ACC} strokeDasharray="2 3" strokeWidth={1.2} opacity={0.25 + 0.75 * loop} />
+      <path d="M178 104 L182 96 L186 104" fill="none" stroke={ACC} strokeWidth={1.2} opacity={0.25 + 0.75 * loop} />
+      <Label x={24} y={142}>{pt ? 'EventBridge · SQS · Lambda' : 'EventBridge · SQS · Lambda'}</Label>
+      <Label x={376} y={142} anchor="end" color={ACC} o={0.35 + 0.65 * loop}>{pt ? 'rótulos → retreino' : 'labels → retrain'}</Label>
+    </>
+  );
+};
+
+// ── Pesquisa ──────────────────────────────────────────────────────────────
+
+// Tensão de saída do Buck: falha → detecção → agentes LLM especificam a receita → troca sem salto → recupera
+const Buck: React.FC<ArtProps> = ({ pt, t }) => {
+  const X0 = 24, X1 = 376, REF = 62;
+  const tF = 0.3, tD = 0.42, tS = 0.5; // falha, detecção, troca
+  const pts: string[] = [];
+  for (let i = 0; i <= 220; i++) {
+    const u = i / 220;
+    let y = REF + Math.sin(u * 140) * 1.2;
+    if (u > tF && u <= tS) y += 26 * (1 - Math.exp(-(u - tF) * 30)) + Math.sin(u * 90) * 4;
+    if (u > tS) y += 26 * Math.exp(-(u - tS) * 28) * Math.cos((u - tS) * 60);
+    pts.push(`${(X0 + (X1 - X0) * u).toFixed(1)},${y.toFixed(1)}`);
+  }
+  const x = (u: number) => X0 + (X1 - X0) * u;
+  const cus = Array.from({ length: 60 }, (_, i) => {
+    const s = i / 59, tt = tF + (tD - tF) * 1.6 * s;
+    const v = tt < tF ? 0 : Math.min(1, (tt - tF) / (tD - tF));
+    return `${x(tt).toFixed(1)},${(128 - v * 18).toFixed(1)}`;
+  }).join(' ');
+  const p = seg(t, 0.04, 0.76), f = fadeEnd(t);
+  const fault = seg(p, tF, tF + 0.03) * f, swap = seg(p, tS, tS + 0.08) * f, ok = seg(p, 0.75, 0.85) * f;
+  return (
+    <>
+      <Label x={24} y={22}>{pt ? 'TENSÃO DE SAÍDA · BUCK' : 'OUTPUT VOLTAGE · BUCK'}</Label>
+      <line x1={X0} x2={X1} y1={REF} y2={REF} stroke={LINE} strokeDasharray="3 4" />
+      <Label x={X1} y={REF - 6} anchor="end">{pt ? 'referência' : 'reference'}</Label>
+      <rect x={x(tF)} y={30} width={x(tS) - x(tF)} height={74} fill={ACC} opacity={0.1 * fault} />
+      <g opacity={f}>
+        <Reveal id="pv-buck" x0={X0} x={p < 1 ? x(p) : 999}>
+          <polyline points={pts.join(' ')} fill="none" stroke="var(--fg-muted)" strokeWidth={1.2} strokeLinejoin="round" />
+          <polyline points={cus} fill="none" stroke={ACC} strokeWidth={1.4} />
+        </Reveal>
+      </g>
+      <line x1={x(tF)} x2={x(tF)} y1={30} y2={104} stroke={LINE} opacity={0.3 + 0.7 * fault} />
+      <Label x={x(tF) - 4} y={42} anchor="end" o={0.3 + 0.7 * fault}>{pt ? 'falha' : 'fault'}</Label>
+      <line x1={x(tS)} x2={x(tS)} y1={30} y2={132} stroke={ACC} strokeDasharray="2 3" opacity={0.3 + 0.7 * swap} />
+      <Pop k={swap} cx={x(tS) + 48} cy={44}>
+        <rect x={x(tS) + 6} y={36} width={84} height={16} rx={2} fill={ACC} />
+        <text x={x(tS) + 48} y={47} textAnchor="middle" fill="var(--bg)" fontFamily={MONO} fontSize={8.5} fontWeight={600} letterSpacing=".08em">{pt ? 'receita LLM' : 'LLM recipe'}</text>
+      </Pop>
+      <Label x={24} y={142}>{pt ? 'detecção → agentes LLM' : 'detection → LLM agents'}</Label>
+      <Label x={X1} y={142} anchor="end" color={ACC} o={0.35 + 0.65 * ok}>{pt ? 'troca sem salto' : 'bumpless swap'}</Label>
+    </>
+  );
+};
+
+// Corrente do inversor seguindo a referência; variação paramétrica; RLS reidentifica
+const Inverter: React.FC<ArtProps> = ({ pt, t }) => {
+  const X0 = 24, X1 = 376, Y = 72, tP = 0.45, tR = 0.62;
+  const x = (u: number) => X0 + (X1 - X0) * u;
+  const ref: string[] = [], meas: string[] = [];
+  for (let i = 0; i <= 240; i++) {
+    const u = i / 240, w = u * Math.PI * 9;
+    ref.push(`${x(u).toFixed(1)},${(Y - Math.sin(w) * 28).toFixed(1)}`);
+    let err = 0;
+    if (u > tP && u < tR) err = 9 * Math.sin((u - tP) / (tR - tP) * Math.PI);
+    meas.push(`${x(u).toFixed(1)},${(Y - Math.sin(w - err * 0.03) * (28 - err)).toFixed(1)}`);
+  }
+  const p = seg(t, 0.04, 0.76), f = fadeEnd(t);
+  const drift = seg(p, tP, tP + 0.03) * f, rls = seg(p, tR, tR + 0.08) * f, ok = seg(p, 0.8, 0.9) * f;
+  return (
+    <>
+      <Label x={24} y={22}>{pt ? 'CORRENTE DE REDE · FCS-MPC' : 'GRID CURRENT · FCS-MPC'}</Label>
+      <rect x={x(tP)} y={30} width={x(tR) - x(tP)} height={84} fill={ACC} opacity={0.1 * drift} />
+      <polyline points={ref.join(' ')} fill="none" stroke={LINE} strokeWidth={1.2} strokeDasharray="3 3" />
+      <g opacity={f}>
+        <Reveal id="pv-inv" x0={X0} x={p < 1 ? x(p) : 999}>
+          <polyline points={meas.join(' ')} fill="none" stroke="var(--fg-muted)" strokeWidth={1.2} />
+        </Reveal>
+      </g>
+      <line x1={x(tP)} x2={x(tP)} y1={30} y2={132} stroke={LINE} opacity={0.3 + 0.7 * drift} />
+      <Label x={x(tP) - 4} y={40} anchor="end" o={0.3 + 0.7 * drift}>{pt ? 'parâmetros mudam' : 'parameters drift'}</Label>
+      <Pop k={rls} cx={x(tR) + 54} cy={38}>
+        <rect x={x(tR) + 6} y={30} width={96} height={16} rx={2} fill={ACC} />
+        <text x={x(tR) + 54} y={41} textAnchor="middle" fill="var(--bg)" fontFamily={MONO} fontSize={8.5} fontWeight={600} letterSpacing=".06em">ARX via RLS</text>
+      </Pop>
+      <Label x={24} y={142}>{pt ? '- - ref  — medida' : '- - ref  — measured'}</Label>
+      <Label x={X1} y={142} anchor="end" color={ACC} o={0.35 + 0.65 * ok}>{pt ? 'reidentifica online' : 're-identified online'}</Label>
+    </>
+  );
+};
+
+
+// Duas pistas, estudo e carreira: o progresso percorre os níveis e acende a fase de carreira do mesmo período
+const Roadmap: React.FC<ArtProps> = ({ pt, t }) => {
+  const YS = 62, YC = 112, XA = 34, XB = 372;
+  const niveis = [92, 158, 224, 290];
+  const fases = [72, 140, 208, 276, 344];
+  const fasePorNivel = [0, 1, 1, 2];
+  const p = seg(t, 0.06, 0.78), f = fadeEnd(t);
+  const xp = XA + (XB - XA) * p;
+  const nomes = pt ? ['BASE', 'CONCEITOS', 'CONSTRUÇÃO', 'PRODUÇÃO'] : ['BASE', 'CONCEPTS', 'BUILD', 'PRODUCTION'];
+  const alcancou = (x: number) => seg(xp, x - 2, x + 10) * f;
+  const fim = seg(p, 0.97, 1) * f;
+  return (
+    <>
+      <Label x={24} y={20}>{pt ? 'RAI.E · ESTUDO E CARREIRA' : 'RAI.E · STUDY AND CAREER'}</Label>
+      <Label x={XA} y={YS - 16} o={0.75}>{pt ? 'ESTUDO' : 'STUDY'}</Label>
+      <Label x={XA} y={YC - 12} o={0.75}>{pt ? 'CARREIRA' : 'CAREER'}</Label>
+      <line x1={XA} x2={XB} y1={YS} y2={YS} stroke={LINE} strokeWidth={1.2} />
+      <line x1={XA} x2={XB} y1={YC} y2={YC} stroke={LINE} strokeWidth={1.2} strokeDasharray="3 4" />
+      <line x1={XA} x2={xp} y1={YS} y2={YS} stroke={ACC} strokeWidth={1.8} opacity={f} />
+      <circle cx={XA} cy={YS} r={4} fill={ACC} opacity={0.4 + 0.6 * f} />
+      {niveis.map((x, i) => {
+        const k = alcancou(x), fx = fases[fasePorNivel[i]];
+        return (
+          <g key={x}>
+            <path d={`M${x} ${YS + 7} C${x} ${YS + 28}, ${fx} ${YC - 28}, ${fx} ${YC - 7}`} fill="none" stroke={ACC} strokeWidth={1} strokeDasharray="2 3" opacity={0.15 + 0.6 * k} />
+            <circle cx={x} cy={YS} r={6} fill="var(--bg)" stroke={k > 0 ? ACC : LINE} strokeWidth={1.4} />
+            <Pop k={k} cx={x} cy={YS}><circle cx={x} cy={YS} r={3} fill={ACC} /></Pop>
+            <text x={x} y={YS - 12} textAnchor="middle" fill={k > 0 ? ACC : INK} fontFamily={MONO} fontSize={8.5} letterSpacing=".08em">{`0${i + 1}`}</text>
+            <text x={x} y={YS + 20} textAnchor="middle" fill={INK} fontFamily={MONO} fontSize={7.5} letterSpacing=".06em" opacity={0.55 + 0.45 * k}>{nomes[i]}</text>
+          </g>
+        );
+      })}
+      {fases.map((x, i) => {
+        const k = Math.max(...niveis.map((nx, j) => (fasePorNivel[j] === i ? alcancou(nx) : 0)), i === 4 ? fim : 0, i === 3 ? seg(p, 0.9, 0.97) * f : 0);
+        return (
+          <g key={x}>
+            <circle cx={x} cy={YC} r={4.5} fill={k > 0 ? ACC : 'var(--bg)'} stroke={k > 0 ? ACC : LINE} strokeWidth={1.2} opacity={0.5 + 0.5 * Math.min(1, k * 2)} />
+            <text x={x} y={YC + 17} textAnchor="middle" fill={INK} fontFamily={MONO} fontSize={7.5} letterSpacing=".06em" opacity={0.55 + 0.45 * k}>{`F${i + 1}`}</text>
+          </g>
+        );
+      })}
+      <g opacity={0.35 + 0.65 * fim}>
+        <line x1={XB} x2={XB} y1={YS} y2={YS - 22} stroke={ACC} strokeWidth={1.4} />
+        <path d={`M${XB} ${YS - 22} L${XB + 14} ${YS - 17} L${XB} ${YS - 12} Z`} fill={ACC} />
+      </g>
+      <Label x={XB + 14} y={20} anchor="end" color={ACC} o={0.3 + 0.7 * fim}>{pt ? 'AGENTE NO AR' : 'AGENT LIVE'}</Label>
+    </>
+  );
+};
+
 const VISUALS: Record<string, { art: React.FC<ArtProps>; stack: string[] }> = {
+  'roadmap-ai-engineer': { art: Roadmap, stack: ['typescript', 'githubactions', 'github', 'git'] },
   'vibration-anomaly': { art: Vibration, stack: ['python', 'fastapi', 'redis', 'docker', 'pytest'] },
-  'rag-manual':        { art: Rag,       stack: ['python', 'pytorch', 'ollama', 'pytest'] },
-  'rastro':            { art: Rastro,    stack: ['python', 'fastapi', 'postgresql', 'redis', 'docker', 'googlegemini'] },
+  'secure-agentic-supply-chain': { art: Secure, stack: ['python', 'aws', 'ollama', 'keycloak', 'docker', 'pytest'] },
   'youfy':             { art: Youfy,     stack: ['python', 'pytorch', 'mlflow', 'dvc', 'postgresql'] },
-  'sdr-agent':         { art: Sdr,       stack: ['openai', 'fastapi', 'redis', 'react'] },
-  'glassllm':          { art: Glass,     stack: ['python', 'numpy', 'pytorch', 'pypi'] },
-  'otensor':           { art: Otensor,   stack: ['espressif', 'raspberrypi', 'mqtt', 'docker', 'aws'] },
+  'rastro':            { art: Rastro,    stack: ['python', 'fastapi', 'postgresql', 'redis', 'docker', 'googlegemini'] },
+  'fraud-detection':   { art: Fraud,     stack: ['python', 'mlflow', 'fastapi', 'aws', 'docker'] },
   'research:ufabc':    { art: Buck,      stack: ['ufabc', 'afosr', 'python', 'crewai', 'matlab'] },
   'research:ufpa':     { art: Inverter,  stack: ['ufpa', 'python', 'pytorch', 'matlab', 'scipy'] },
 };
@@ -561,8 +608,8 @@ export const ProjectVisual: React.FC<{ id: string; lang: Language }> = ({ id, la
       </svg>
       <div className="pv-stack">
         {v.stack.map(b => (
-          <span key={b} className="brand-host" style={{ display: 'inline-flex' }}>
-            <BrandMark id={b} height={({ aws: 24, ufabc: 30, ufpa: 30, afosr: 24 } as Record<string, number>)[b] ?? 20} maxWidth={64} />
+          <span key={b} className="logo-box pv-logo brand-host">
+            <BrandMark id={b} height={({ aws: 16, ufabc: 22, ufpa: 22, afosr: 16 } as Record<string, number>)[b] ?? 18} maxWidth={24} />
           </span>
         ))}
       </div>

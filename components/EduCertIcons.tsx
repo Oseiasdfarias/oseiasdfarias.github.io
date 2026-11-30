@@ -74,7 +74,7 @@ export const EduLogo: React.FC<EduLogoProps> = ({ id, size = 68 }) => {
         justifyContent: 'center',
         padding: '8px 16px',
         background: 'var(--inset)',
-        borderRadius: 8,
+        borderRadius: 0,
         border: '1px solid var(--line)',
         boxShadow: '0 2px 10px var(--line)',
       }}>
@@ -96,7 +96,7 @@ export const EduLogo: React.FC<EduLogoProps> = ({ id, size = 68 }) => {
   if (item) {
     return (
       <div style={{
-        width: size, height: size * 0.75, borderRadius: 6,
+        width: size, height: size * 0.75, borderRadius: 0,
         background: item.bg,
         border: `1px solid ${item.border}`,
         display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -110,7 +110,7 @@ export const EduLogo: React.FC<EduLogoProps> = ({ id, size = 68 }) => {
 
   return (
     <div style={{
-      width: size, height: size * 0.75, borderRadius: 6,
+      width: size, height: size * 0.75, borderRadius: 0,
       background: 'var(--inset)', border: '1px solid var(--line)',
       display: 'flex', alignItems: 'center', justifyContent: 'center',
       color: 'var(--fg-muted)', flexShrink: 0

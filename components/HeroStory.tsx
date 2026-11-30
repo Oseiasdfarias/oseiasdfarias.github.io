@@ -40,7 +40,7 @@ const TEXT = {
       { t: 'A equipe age', d: 'A manutenção é feita no momento certo e a máquina volta a funcionar normalmente.' },
     ],
     proj: 'projeto',
-    stepProject: ['detecção de vibração', 'detecção de vibração', 'RAG sobre manual', 'supervisor multiagente'],
+    stepProject: ['detecção de vibração', 'detecção de vibração', 'RAG sobre manual', 'supervisor agêntico com LLM'],
     stepLabel: (i: number) => `Ir para o passo ${i + 1}`,
   },
   en: {
@@ -67,7 +67,7 @@ const TEXT = {
       { t: 'The team acts', d: 'Maintenance happens at the right time and the machine goes back to normal.' },
     ],
     proj: 'project',
-    stepProject: ['vibration detection', 'vibration detection', 'RAG over a manual', 'multi-agent supervisor'],
+    stepProject: ['vibration detection', 'vibration detection', 'RAG over a manual', 'agentic LLM supervisor'],
     stepLabel: (i: number) => `Go to step ${i + 1}`,
   },
 } as const;
