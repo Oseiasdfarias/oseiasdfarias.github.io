@@ -17,6 +17,7 @@ export const STACK_NOTES: Record<string, [string, string]> = {
   apachespark: ['Processamento distribuído de grandes volumes de dados.', 'Distributed processing of large datasets.'],
   streamlit: ['Apps web de dados em Python, rápidos de montar.', 'Quick data web apps in Python.'],
   plotly: ['Gráficos interativos para análises e dashboards.', 'Interactive charts for analyses and dashboards.'],
+  spacy: ['NLP em produção; base do Presidio para achar dados pessoais.', 'Production NLP; the base of Presidio for finding personal data.'],
   // IA, agentes & APIs
   fastapi: ['Framework para APIs Python rápidas e tipadas.', 'Fast, typed Python API framework.'],
   pydantic: ['Validação de dados e saída estruturada com tipos.', 'Typed data validation and structured output.'],
@@ -33,6 +34,8 @@ export const STACK_NOTES: Record<string, [string, string]> = {
   flask: ['Microframework web minimalista em Python.', 'Minimal Python web microframework.'],
   ollama: ['Roda LLMs abertos localmente.', 'Runs open LLMs locally.'],
   postman: ['Testa e documenta APIs HTTP.', 'Tests and documents HTTP APIs.'],
+  mcp: ['Protocolo aberto para dar ferramentas e dados aos agentes de IA.', 'Open protocol that gives AI agents tools and data.'],
+  opensearch: ['Busca vetorial (k-NN) e textual para RAG.', 'Vector (k-NN) and text search for RAG.'],
   // Cloud, back-end & DevOps
   aws: ['Nuvem: Lambda, SQS, EventBridge, DynamoDB, S3, ECS.', 'Cloud: Lambda, SQS, EventBridge, DynamoDB, S3, ECS.'],
   docker: ['Empacota apps em containers reprodutíveis.', 'Packages apps into reproducible containers.'],
@@ -49,6 +52,10 @@ export const STACK_NOTES: Record<string, [string, string]> = {
   typescript: ['JavaScript com tipos estáticos.', 'JavaScript with static types.'],
   ubuntu: ['Distribuição Linux para desktop e servidor.', 'Linux distribution for desktop and server.'],
   supabase: ['Postgres gerenciado com autenticação e APIs prontas.', 'Managed Postgres with auth and ready APIs.'],
+  keycloak: ['Identidade e OAuth2: tokens e escopos por serviço.', 'Identity and OAuth2: tokens and scopes per service.'],
+  terraform: ['Infraestrutura como código na AWS.', 'Infrastructure as code on AWS.'],
+  uv: ['Gerenciador de pacotes e workspaces Python, muito rápido.', 'Very fast Python package and workspace manager.'],
+  astro: ['Sites estáticos rápidos, como o Roadmap AI Engineer.', 'Fast static sites, like the Roadmap AI Engineer.'],
   // Sistemas físicos & pesquisa
   matlab: ['Simulink, controle e simulação de sistemas dinâmicos.', 'Simulink, control and dynamic system simulation.'],
   px4: ['Piloto automático open source para drones.', 'Open-source autopilot for drones.'],

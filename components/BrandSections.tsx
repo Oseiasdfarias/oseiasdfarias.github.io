@@ -57,9 +57,9 @@ export const TrustBand: React.FC<{ lang: Language }> = ({ lang }) => {
 
 const STACK: { k: [string, string]; ids: string[] }[] = [
   // Cada grupo vai do que mais uso e tenho mais familiaridade (pelos projetos e pela experiência) ao mais ocasional
-  { k: ['ML & MLOps', 'ML & MLOps'], ids: ['python', 'pytorch', 'mlflow', 'dvc', 'scikitlearn', 'numpy', 'pandas', 'scipy', 'jupyter', 'tensorflow', 'opencv', 'keras', 'apachespark', 'streamlit', 'plotly'] },
-  { k: ['IA, agentes & APIs', 'AI, agents & APIs'], ids: ['fastapi', 'pydantic', 'pytest', 'claude', 'openai', 'langchain', 'crewai', 'elevenlabs', 'vapi', 'googlegemini', 'cursor', 'react', 'flask', 'ollama', 'postman'] },
-  { k: ['Cloud, back-end & DevOps', 'Cloud, back end & DevOps'], ids: ['aws', 'docker', 'linux', 'githubactions', 'git', 'bitbucket', 'postgresql', 'redis', 'nginx', 'java', 'quarkus', 'graphql', 'typescript', 'ubuntu', 'supabase'] },
+  { k: ['ML & MLOps', 'ML & MLOps'], ids: ['python', 'pytorch', 'mlflow', 'dvc', 'scikitlearn', 'numpy', 'pandas', 'scipy', 'jupyter', 'tensorflow', 'opencv', 'spacy', 'keras', 'apachespark', 'streamlit'] },
+  { k: ['IA, agentes & APIs', 'AI, agents & APIs'], ids: ['fastapi', 'pydantic', 'pytest', 'claude', 'mcp', 'openai', 'ollama', 'langchain', 'crewai', 'opensearch', 'elevenlabs', 'vapi', 'googlegemini', 'cursor', 'react'] },
+  { k: ['Cloud, back-end & DevOps', 'Cloud, back end & DevOps'], ids: ['aws', 'docker', 'linux', 'githubactions', 'git', 'terraform', 'uv', 'postgresql', 'redis', 'keycloak', 'nginx', 'typescript', 'astro', 'java', 'bitbucket'] },
   { k: ['Sistemas físicos & pesquisa', 'Physical systems & research'], ids: ['matlab', 'px4', 'espressif', 'aeropendulo', 'raspberrypi', 'mqtt', 'arduino', 'latex', 'c', 'cplusplus', 'platformio', 'eclipsemosquitto', 'sqlite', 'notebooklm', 'threedotjs'] },
 ];
 
