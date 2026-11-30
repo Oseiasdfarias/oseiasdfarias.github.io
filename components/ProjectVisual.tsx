@@ -144,7 +144,7 @@ const Secure: React.FC<ArtProps> = ({ pt, t }) => {
       <Label x={24} y={22}>{pt ? 'PERGUNTA' : 'QUESTION'}</Label>
       <rect x={24} y={32} width={120} height={30} rx={4} fill="none" stroke={LINE} />
       <text x={32} y={51} fill="var(--fg)" fontFamily={MONO} fontSize={8.5}>{typed('CPF 529.982.247-25', q1)}</text>
-      <rect x={24} y={74} width={120} height={30} rx={4} fill="none" stroke={q2 > 0 ? '#e0566b' : LINE} strokeOpacity={q2 > 0 ? 0.7 : 1} />
+      <rect x={24} y={74} width={120} height={30} rx={4} fill="none" stroke={q2 > 0 ? 'var(--fg)' : LINE} strokeOpacity={q2 > 0 ? 0.7 : 1} />
       <text x={32} y={93} fill="var(--fg)" fontFamily={MONO} fontSize={8.5}>{typed(inj, q2)}</text>
 
       {/* the security layer: guardrails + pseudonymizer */}
@@ -157,9 +157,9 @@ const Secure: React.FC<ArtProps> = ({ pt, t }) => {
       <Packet x1={146} x2={176} y={47} p={go1} />
       <Packet x1={146} x2={176} y={89} p={go3} />
       <Pop k={block} cx={162} cy={89}>
-        <g stroke="#e0566b" strokeWidth={1.8}><path d="M156 83 L168 95 M168 83 L156 95" /></g>
+        <g stroke="var(--fg)" strokeWidth={1.8}><path d="M156 83 L168 95 M168 83 L156 95" /></g>
       </Pop>
-      <Appear k={block}><Label x={24} y={118} color="#e0566b">{pt ? 'bloqueado antes do modelo' : 'blocked before the model'}</Label></Appear>
+      <Appear k={block}><Label x={24} y={118} color="var(--fg)">{pt ? 'bloqueado antes do modelo' : 'blocked before the model'}</Label></Appear>
 
       <Arrow x1={220} x2={262} y={68} />
       <Packet x1={214} x2={262} y={68} p={go2} />

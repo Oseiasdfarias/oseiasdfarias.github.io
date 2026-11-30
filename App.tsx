@@ -25,7 +25,6 @@ import { ProjectDiagram } from './components/ProjectDiagram';
 import { Certifications } from './components/Certifications';
 import { HeroNeural } from './components/HeroNeural';
 import { GithubActivity } from './components/GithubActivity';
-import { AuroraBackground } from './components/AuroraBackground';
 import { MediumPosts } from './components/MediumPosts';
 import { TrustBand, StackGrid } from './components/BrandSections';
 import { LogoPlate } from './components/BrandMark';
@@ -35,36 +34,36 @@ import { Highlights } from './components/Highlights';
 import { TAG_NOTES } from './components/tagNotes';
 import { ProjectVisual, hasProjectVisual } from './components/ProjectVisual';
 
-// ─── Theme tokens: warm editorial (cream paper, ink, terracotta) ─────────────
-// Light (default): cream paper, warm ink and a terracotta accent, close to the copper of before
-// Dark: warm charcoal with the same accent
+// ─── Theme tokens: black & white editorial ──────────────────────────────────
+// Light (default): off-white paper and ink. Dark: true black and white. No accent colour:
+// emphasis comes from weight, size and contrast, not hue.
 
 const DARK: CSSProperties = {
-  '--bg':           '#1f1e1d',
-  '--bg2':          '#262624',
-  '--panel':        '#262624',
-  '--line':         'rgba(250,249,245,.10)',
-  '--line-2':       'rgba(250,249,245,.20)',
-  '--grid':         'rgba(250,249,245,.025)',
-  '--fg':           '#faf9f5',
-  '--fg-muted':     '#c2c0b6',
-  '--fg-soft':      '#9c9a92',
-  '--accent':       '#d97757',
-  '--accent-2':     '#e59a7f',
-  '--glow':         'rgba(217,119,87,.18)',
-  '--c-teal':       '#5fb3a8',
-  '--c-sky':        '#7aa7d6',
-  '--c-red':        '#e07a6e',
-  '--c-amber':      '#d9a457',
-  '--c-violet':     '#a99bd8',
-  '--hud-bg':       'rgba(38,38,36,.92)',
-  '--stage-bg':     'rgba(0,0,0,.18)',
+  '--bg':           '#0b0b0b',
+  '--bg2':          '#141413',
+  '--panel':        '#141413',
+  '--line':         'rgba(255,255,255,.10)',
+  '--line-2':       'rgba(255,255,255,.22)',
+  '--grid':         'rgba(255,255,255,.025)',
+  '--fg':           '#f5f4ef',
+  '--fg-muted':     '#b9b8b2',
+  '--fg-soft':      '#8b8a85',
+  '--accent':       '#f5f4ef',
+  '--accent-2':     '#d6d5cf',
+  '--glow':         'rgba(255,255,255,.10)',
+  '--c-teal':       '#d6d5cf',
+  '--c-sky':        '#8b8a85',
+  '--c-red':        '#b9b8b2',
+  '--c-amber':      '#d6d5cf',
+  '--c-violet':     '#b9b8b2',
+  '--hud-bg':       'rgba(20,20,19,.94)',
+  '--stage-bg':     'rgba(255,255,255,.03)',
   '--mtn-opacity':  '0',
-  '--hero-panel':   '#262624',
-  '--inset':        '#2b2a28',
-  '--series':       '#d97757',
-  '--node':         '#2b2a28',
-  '--menu':         'rgba(31,30,29,.92)',
+  '--hero-panel':   '#141413',
+  '--inset':        '#1a1a19',
+  '--series':       '#f5f4ef',
+  '--node':         '#1a1a19',
+  '--menu':         'rgba(11,11,11,.92)',
 } as CSSProperties;
 
 const LIGHT: CSSProperties = {
@@ -77,20 +76,20 @@ const LIGHT: CSSProperties = {
   '--fg':           '#141413',
   '--fg-muted':     '#5e5d59',
   '--fg-soft':      '#87867f',
-  '--accent':       '#c15f3c',
-  '--accent-2':     '#a9512f',
-  '--glow':         'rgba(193,95,60,.12)',
-  '--c-teal':       '#2f7d72',
-  '--c-sky':        '#3a6ea5',
-  '--c-red':        '#b5473a',
-  '--c-amber':      '#a86b1f',
-  '--c-violet':     '#6a5aa8',
+  '--accent':       '#141413',
+  '--accent-2':     '#3d3d3a',
+  '--glow':         'rgba(20,20,19,.07)',
+  '--c-teal':       '#3d3d3a',
+  '--c-sky':        '#87867f',
+  '--c-red':        '#5e5d59',
+  '--c-amber':      '#3d3d3a',
+  '--c-violet':     '#5e5d59',
   '--hud-bg':       'rgba(255,255,255,.94)',
   '--stage-bg':     '#f0eee6',
   '--mtn-opacity':  '0',
   '--hero-panel':   '#ffffff',
   '--inset':        '#f0eee6',
-  '--series':       '#c15f3c',
+  '--series':       '#141413',
   '--node':         '#ffffff',
   '--menu':         'rgba(250,249,245,.92)',
 } as CSSProperties;
@@ -726,7 +725,6 @@ const App: React.FC = () => {
           borderBottom: '1px solid var(--line)',
         }}>
           <div aria-hidden="true" className="hero-atmosphere">
-            <AuroraBackground key={darkMode ? 'dark' : 'light'} light={!darkMode} intensity={darkMode ? 1.15 : 1.0} />
             <div className={`hero-vignette${darkMode ? '' : ' is-light'}`} />
           </div>
           <div aria-hidden="true" className="hero-coordinate">

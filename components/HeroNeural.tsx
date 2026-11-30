@@ -38,8 +38,8 @@ export const HeroNeural: React.FC<{ dark: boolean; label: string; height?: strin
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const root = (host.closest('[data-theme-root]') as HTMLElement) ?? document.documentElement;
     const read = (n: string, f: string) => getComputedStyle(root).getPropertyValue(n).trim() || f;
-    const POS = read('--accent', dark ? '#d4885a' : '#9a4a24');
-    const NEG = read('--c-sky', dark ? '#38bdf8' : '#0369a1');
+    const POS = read('--accent', dark ? '#f5f4ef' : '#141413');
+    const NEG = read('--c-sky', dark ? '#8b8a85' : '#87867f');
     const INK = read('--fg', dark ? '#f4f4f3' : '#111');
     const SOFT = read('--fg-soft', dark ? '#8a8a86' : '#6b6b66');
     const BG = read('--bg', dark ? '#050505' : '#f5f5f4');

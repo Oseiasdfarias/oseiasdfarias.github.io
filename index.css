@@ -166,7 +166,7 @@ body {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   Warm editorial layer: cream paper, serif titles, soft cards.
+   Editorial layer (black & white): paper, serif titles, soft cards.
    Every selector starts at [data-theme-root] so it wins over the base rules.
    ═══════════════════════════════════════════════════════════════════════ */
 [data-theme-root] { font-family: 'Inter', -apple-system, sans-serif; }
@@ -203,7 +203,7 @@ body {
 [data-theme-root] .btn { border-radius: 10px !important; box-shadow: none !important; font-family: 'Inter', sans-serif !important; }
 [data-theme-root] .btn-primary { background: var(--fg) !important; color: var(--bg) !important; border-color: var(--fg) !important; }
 [data-theme-root] .btn-primary svg { color: var(--bg) !important; }
-[data-theme-root] .btn-primary:hover { background: var(--accent) !important; border-color: var(--accent) !important; color: #fff !important; }
+[data-theme-root] .btn-primary:hover { background: var(--accent-2) !important; border-color: var(--accent-2) !important; color: var(--bg) !important; }
 
 /* navigation: sans, sentence-like, quieter */
 [data-theme-root] .nav-item, [data-theme-root] .side-index-item {
