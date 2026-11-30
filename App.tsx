@@ -6,7 +6,7 @@ import {
   translations, getProjects, getExperience,
   getEducation, getCertifications, getCredentials, getResearch, getPublications,
 } from './content';
-import { Language } from './types';
+import { Language, ProjectData } from './types';
 // Monta o filho só quando ele chega perto da tela (o 3D baixa o three.js, ~130 KB)
 const WhenVisible: React.FC<{ children: React.ReactNode; minHeight?: number }> = ({ children, minHeight = 220 }) => {
   const ref = useRef<HTMLDivElement>(null);
@@ -194,6 +194,108 @@ const SectionHeader: React.FC<{
 
 interface ModalState { src: string; caption: string; index: number; total: number }
 
+// ── Projeto em detalhe: o card mostra só a ideia; o resto mora aqui ───────────
+const ProjectModal: React.FC<{
+  proj: ProjectData; pt: boolean; status: string; visual: React.ReactNode;
+  pos: string; onClose: () => void; onPrev: () => void; onNext: () => void;
+}> = ({ proj, pt, status, visual, pos, onClose, onPrev, onNext }) => {
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const fn = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowLeft') onPrev();
+      if (e.key === 'ArrowRight') onNext();
+    };
+    window.addEventListener('keydown', fn);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';            // a página não rola por trás
+    closeRef.current?.focus();
+    return () => { window.removeEventListener('keydown', fn); document.body.style.overflow = overflow; };
+  }, [onClose, onPrev, onNext]);
+
+  const section = (label: string, text: string, strong = false) => (
+    <div className="pm-block">
+      <div style={caps(9.5, { color: 'var(--accent)', marginBottom: 8 })}>{label}</div>
+      <p style={{ margin: 0, fontSize: 15, lineHeight: 1.65, color: strong ? 'var(--fg)' : 'var(--fg-muted)' }}>{text}</p>
+    </div>
+  );
+
+  return (
+    <motion.div className="pm-overlay" role="dialog" aria-modal="true" aria-labelledby="pm-title"
+      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}
+      onClick={onClose}>
+      <motion.div className="pm-panel" onClick={e => e.stopPropagation()}
+        initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 24, opacity: 0 }}
+        transition={{ duration: 0.28, ease: [0.2, 0.7, 0.2, 1] }}>
+        <div className="pm-head">
+          <span style={mono(11, { color: 'var(--fg-soft)' })}>{pos} · {proj.category} · {proj.year}</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+            <button type="button" className="pm-icon" onClick={onPrev} aria-label={pt ? 'Projeto anterior' : 'Previous project'}><ChevronLeft size={16} /></button>
+            <button type="button" className="pm-icon" onClick={onNext} aria-label={pt ? 'Próximo projeto' : 'Next project'}><ChevronRight size={16} /></button>
+            <button type="button" ref={closeRef} className="pm-icon pm-close" onClick={onClose} aria-label={pt ? 'Fechar' : 'Close'}>
+              <X size={15} /><span style={mono(10)}>ESC</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="pm-body">
+          <div style={mono(11, { color: 'var(--accent)', marginBottom: 10, display: 'flex', alignItems: 'center', gap: 6 })}>
+            <span style={{ width: 6, height: 6, borderRadius: 999, background: 'currentColor' }} />{status}
+          </div>
+          <h3 id="pm-title" style={serif('clamp(26px,3.4vw,38px)' as unknown as number, 500, { margin: '0 0 12px', letterSpacing: '-.025em', lineHeight: 1.08 })}>
+            {proj.title}
+          </h3>
+          {proj.summary && <p style={{ margin: '0 0 22px', fontSize: 16.5, lineHeight: 1.6, color: 'var(--fg)', maxWidth: 680 }}>{proj.summary}</p>}
+
+          <div className="visual-panel pm-visual">{visual}</div>
+
+          {proj.metrics && proj.metrics.length > 0 && (
+            <div className="pm-metrics">
+              {proj.metrics.map(m => (
+                <div key={m.label}>
+                  <div style={mono(20, { color: 'var(--fg)', fontWeight: 500 })}>{m.value}</div>
+                  <div style={caps(8.5, { letterSpacing: '.14em', marginTop: 4 })}>{m.label}</div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div className="pm-grid">
+            {section(pt ? 'Problema' : 'Problem', proj.problem)}
+            {section(pt ? 'Solução' : 'Solution', proj.solution)}
+          </div>
+          {section(pt ? 'Impacto' : 'Impact', proj.impact, true)}
+
+          <div style={{ marginTop: 26 }}>
+            <div style={caps(9.5, { marginBottom: 10 })}>Stack</div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+              {proj.tags.map(tag => (
+                <NoteHost key={tag} id={tag} className="tech-tag" note={TAG_NOTES[tag]?.[pt ? 0 : 1]}>{tag}</NoteHost>
+              ))}
+            </div>
+          </div>
+
+          {(proj.link || proj.github) && (
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 28 }}>
+              {proj.link && (
+                <a className="btn" href={proj.link} target="_blank" rel="noreferrer">
+                  {proj.link.includes('github.com') ? (pt ? 'Abrir repositório' : 'Open repository') : (pt ? 'Abrir documentação' : 'Open documentation')}
+                  <ArrowUpRight size={14} />
+                </a>
+              )}
+              {proj.github && proj.github !== proj.link && (
+                <a className="btn" href={proj.github} target="_blank" rel="noreferrer">
+                  {pt ? 'Código fonte' : 'Source code'} <ArrowUpRight size={14} />
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+};
+
 const MediaModal: React.FC<{
   modal: ModalState; onClose: () => void; onPrev: () => void; onNext: () => void;
 }> = ({ modal, onClose, onPrev, onNext }) => {
@@ -272,7 +374,7 @@ const App: React.FC = () => {
   const [formStatus,     setFormStatus]     = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [modal,          setModal]          = useState<ModalState | null>(null);
   const [modalMedia,     setModalMedia]     = useState<{ src: string; caption: string }[]>([]);
-  const [openProj,       setOpenProj]       = useState<Record<string, boolean>>({});
+  const [activeProj,     setActiveProj]     = useState<number | null>(null);
   const [showTopBtn,     setShowTopBtn]     = useState(false);
   const [scrolled,       setScrolled]       = useState(false);
   const [copyStatus,     setCopyStatus]     = useState(false);
@@ -321,6 +423,31 @@ const App: React.FC = () => {
     document.addEventListener('keydown', onKey);
     return () => { document.removeEventListener('mousedown', close); document.removeEventListener('keydown', onKey); };
   }, [cvMenuOpen]);
+
+  // Ilustração do projeto (a mesma no card e no modal)
+  const projectVisual = (proj: ProjectData) =>
+    proj.id === 'lab-virtual' ? (
+      <WhenVisible><React.Suspense fallback={null}><Aeropendulo3D /></React.Suspense></WhenVisible>
+    ) : hasProjectVisual(proj.id) ? (
+      <ProjectVisual id={proj.id!} lang={lang} />
+    ) : proj.image ? (
+      <img src={proj.image} alt={proj.title} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+    ) : proj.id ? (
+      <ProjectDiagram type={proj.id} lang={lang} />
+    ) : null;
+  const projectStatus = (proj: ProjectData, i: number) =>
+    proj.status || ((pt ? STATUS_LABELS_PT : STATUS_LABELS_EN)[i] ?? (pt ? 'concluído' : 'done'));
+  const closeProject = React.useCallback(() => {
+    setActiveProj(cur => {
+      if (cur !== null) {   // o foco volta para o card de onde o modal abriu
+        const key = projects[cur]?.id ?? String(cur);
+        requestAnimationFrame(() => (document.querySelector(`[data-proj-key="${key}"]`) as HTMLElement | null)?.focus());
+      }
+      return null;
+    });
+  }, [projects]);
+  const stepProject = React.useCallback((d: number) =>
+    setActiveProj(cur => (cur === null ? cur : (cur + d + projects.length) % projects.length)), [projects.length]);
 
   // Ordem idêntica à das seções na página
   const NAV_ITEMS: { id: string; label: string; drawerOnly?: boolean }[] = [
@@ -830,195 +957,29 @@ const App: React.FC = () => {
           <SectionHeader num="§02" title={content.projects.title} subtitle={content.projects.subtitle} />
 
           <div className="projects-grid">
-            {projects.map((proj, i) => {
-              const statusLabel = proj.status || ((pt ? STATUS_LABELS_PT : STATUS_LABELS_EN)[i] ?? 'concluído');
-              const statusColor = proj.status?.includes('produção') || proj.status?.includes('production')
-                ? 'var(--accent)'
-                : proj.status?.includes('construção') || proj.status?.includes('building')
-                  ? 'var(--accent-2)'
-                  : 'var(--fg-muted)';
-              return (
-                <motion.article key={i} data-proj-key={proj.id ?? String(i)} className="mod card-interactive"
-                  initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-30px' }}
-                  transition={{ duration: 0.6, ease: [0.2, 0.7, 0.2, 1] }}
-                  style={{
-                    border: '1px solid var(--line)', borderRadius: 0,
-                    background: 'var(--panel)', padding: '24px 22px',
-                    display: 'flex', flexDirection: 'column',
-                  }}
-                >
-                  <span className="modbar" />
-                  <div style={{
-                    display: 'flex', alignItems: 'center',
-                    justifyContent: 'space-between', marginBottom: 14,
-                    ...mono(11, { color: 'var(--fg-soft)' }),
-                  }}>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                      <span>REC.0{i + 1}</span>
-                      {proj.featured && (
-                        <span style={{
-                          background: 'var(--glow)',
-                          color: 'var(--accent)',
-                          padding: '1px 6px',
-                          borderRadius: 0,
-                          fontSize: 9.5,
-                          letterSpacing: '.05em',
-                          fontWeight: 500,
-                        }}>
-                          {pt ? 'DESTAQUE' : 'FLAGSHIP'}
-                        </span>
-                      )}
-                    </span>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: statusColor }}>
-                      <span style={{ width: 6, height: 6, borderRadius: 999, background: statusColor }} />
-                      {statusLabel}
-                    </span>
-                  </div>
-
-                  {/* Visual preview padronizado (220px de altura para todos os cards) */}
-                  <div className="visual-panel" style={{
-                    marginBottom: 16,
-                    border: '1px solid var(--line)',
-                    overflow: 'hidden',
-                    background: 'var(--inset)',
-                    height: 220,
-                    position: 'relative',
-                  }}>
-                    {proj.id === 'lab-virtual' ? (
-                      <WhenVisible><React.Suspense fallback={null}><Aeropendulo3D /></React.Suspense></WhenVisible>
-                    ) : hasProjectVisual(proj.id) ? (
-                      <ProjectVisual id={proj.id!} lang={lang} />
-                    ) : proj.image ? (
-                      <img
-                        src={proj.image}
-                        alt={proj.title}
-                        loading="lazy"
-                        style={{
-                          width: '100%',
-                          height: '100%',
-                          objectFit: 'cover',
-                          display: 'block',
-                          filter: 'brightness(0.95)',
-                          transition: 'transform 0.4s ease',
-                        }}
-                        onMouseEnter={e => { (e.currentTarget as HTMLElement).style.transform = 'scale(1.03)'; }}
-                        onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = 'scale(1)'; }}
-                      />
-                    ) : proj.id ? (
-                      <ProjectDiagram type={proj.id} lang={lang} />
-                    ) : null}
-                  </div>
-
-                  <h3 style={serif(22, 500, { margin: '0 0 5px', letterSpacing: '-.015em', lineHeight: 1.1 })}>
-                    {proj.title}
-                  </h3>
-                  <div style={mono(11, { color: 'var(--fg-soft)', marginBottom: 14 })}>
-                    {proj.category} · {proj.year}
-                  </div>
-
-                  {/* Métricas rápidas de impacto do projeto */}
-                  {proj.metrics && proj.metrics.length > 0 && (
-                    <div style={{
-                      display: 'grid', gridTemplateColumns: `repeat(${proj.metrics.length}, 1fr)`,
-                      gap: 8, padding: '10px 12px', background: 'var(--inset)', borderRadius: 0,
-                      border: '1px solid var(--line)', marginBottom: 16,
-                    }}>
-                      {proj.metrics.map(m => (
-                        <div key={m.label}>
-                          <div style={caps(8.5, { letterSpacing: '.16em' })}>{m.label}</div>
-                          <div style={mono(11, { color: 'var(--accent)', fontWeight: 600, marginTop: 2 })}>{m.value}</div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                  {(() => {
-                    const key = proj.id ?? String(i);
-                    const open = !!openProj[key];
-                    const panelId = `proj-psi-${key}`;
-                    return (
-                      <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
-                        {proj.summary && (
-                          <p style={{ margin: '0 0 12px', fontSize: 14, lineHeight: 1.6, color: 'var(--fg)' }}>
-                            {proj.summary}
-                          </p>
-                        )}
-                        <button type="button" className="psi-toggle"
-                          aria-expanded={open} aria-controls={panelId}
-                          onClick={e => {
-                            // abre ou fecha junto todos os cards da mesma linha da grade (3, 2 ou 1 coluna)
-                            const card = e.currentTarget.closest('article') as HTMLElement | null;
-                            const row = card?.parentElement
-                              ? [...card.parentElement.children].filter(el => (el as HTMLElement).offsetTop === card.offsetTop)
-                              : [];
-                            const keys = row.map(el => (el as HTMLElement).dataset.projKey).filter(Boolean) as string[];
-                            setOpenProj(o => {
-                              const next = { ...o };
-                              for (const k of keys.length ? keys : [key]) next[k] = !open;
-                              return next;
-                            });
-                          }}>
-                          <span>{pt ? 'Problema · solução · impacto' : 'Problem · solution · impact'}</span>
-                          <ChevronDown size={13} style={{ transform: open ? 'rotate(180deg)' : 'none', transition: 'transform .3s' }} />
-                        </button>
-                        <AnimatePresence initial={false}>
-                          {open && (
-                            <motion.div id={panelId} key="psi"
-                              initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }}
-                              exit={{ height: 0, opacity: 0 }}
-                              transition={{ duration: 0.35, ease: [0.2, 0.7, 0.2, 1] }}
-                              style={{ overflow: 'hidden' }}>
-                              <div style={{ display: 'flex', flexDirection: 'column', gap: 12, paddingTop: 14 }}>
-                                {([
-                                  { k: 'P', text: proj.problem,  accent: false },
-                                  { k: 'S', text: proj.solution,  accent: false },
-                                  { k: 'I', text: proj.impact,    accent: true  },
-                                ]).map(({ k, text, accent }) => (
-                                  <div key={k} style={{ display: 'grid', gridTemplateColumns: '14px 1fr', gap: 10 }}>
-                                    <span style={mono(11, { color: 'var(--accent)' })}>{k}</span>
-                                    <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.55, color: accent ? 'var(--fg)' : 'var(--fg-muted)' }}>
-                                      {text}
-                                    </p>
-                                  </div>
-                                ))}
-                              </div>
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
-                      </div>
-                    );
-                  })()}
-                  <div style={{
-                    display: 'flex', flexWrap: 'wrap', gap: 5,
-                    margin: '18px 0 0', paddingTop: 16, borderTop: '1px solid var(--line)',
-                  }}>
-                    {proj.tags.map(tag => (
-                      <NoteHost key={tag} id={tag} className="tech-tag" note={TAG_NOTES[tag]?.[pt ? 0 : 1]}>{tag}</NoteHost>
-                    ))}
-                  </div>
-
-                  <div style={{ display: 'flex', gap: 14, alignItems: 'center', marginTop: 16, flexWrap: 'wrap' }}>
-                    {proj.link && (
-                      <a className="reglink" href={proj.link} target="_blank" rel="noreferrer"
-                        style={{ fontSize: 13, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                        {proj.link.includes('github.com')
-                          ? (pt ? 'abrir repositório' : 'open repository')
-                          : (pt ? 'abrir documentação' : 'open documentation')}
-                        <ArrowUpRight size={13} />
-                      </a>
-                    )}
-                    {proj.github && proj.github !== proj.link && (
-                      <a className="reglink" href={proj.github} target="_blank" rel="noreferrer"
-                        style={{ fontSize: 13, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                        {pt ? 'código fonte' : 'source code'}
-                        <ArrowUpRight size={13} />
-                      </a>
-                    )}
-                  </div>
-                </motion.article>
-              );
-            })}
+            {projects.map((proj, i) => (
+              <motion.article key={i} data-proj-key={proj.id ?? String(i)} className="mod card-interactive proj-card"
+                role="button" tabIndex={0} aria-haspopup="dialog"
+                aria-label={`${proj.title} — ${pt ? 'ver detalhes' : 'view details'}`}
+                onClick={() => setActiveProj(i)}
+                onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActiveProj(i); } }}
+                initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-30px' }}
+                transition={{ duration: 0.6, ease: [0.2, 0.7, 0.2, 1] }}>
+                <span className="modbar" />
+                <div className="visual-panel proj-visual">{projectVisual(proj)}</div>
+                <div style={mono(11, { color: 'var(--fg-soft)', margin: '18px 0 8px' })}>
+                  {proj.category} · {proj.year}
+                </div>
+                <h3 style={serif(22, 500, { margin: '0 0 10px', letterSpacing: '-.015em', lineHeight: 1.15 })}>
+                  {proj.title}
+                </h3>
+                {proj.summary && <p className="proj-summary">{proj.summary}</p>}
+                <span className="proj-more">
+                  {pt ? 'Ver projeto' : 'View project'} <ArrowRight size={14} />
+                </span>
+              </motion.article>
+            ))}
           </div>
 
           <FadeIn>
@@ -1507,6 +1468,23 @@ const App: React.FC = () => {
         </section>
 
       </main>{/* end main container */}
+
+      {/* ── Project modal ─────────────────────────────────────── */}
+      <AnimatePresence>
+        {activeProj !== null && projects[activeProj] && (
+          <ProjectModal
+            key="project-modal"
+            proj={projects[activeProj]}
+            pt={pt}
+            status={projectStatus(projects[activeProj], activeProj)}
+            visual={projectVisual(projects[activeProj])}
+            pos={`${String(activeProj + 1).padStart(2, '0')} / ${String(projects.length).padStart(2, '0')}`}
+            onClose={closeProject}
+            onPrev={() => stepProject(-1)}
+            onNext={() => stepProject(1)}
+          />
+        )}
+      </AnimatePresence>
 
       {/* ── Media modal ──────────────────────────────────────── */}
       <AnimatePresence>
