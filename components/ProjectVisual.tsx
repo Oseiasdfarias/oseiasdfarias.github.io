@@ -1,6 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Language } from '../types';
 import { BrandMark } from './BrandMark';
+import { FlowGraph } from './FlowGraph';
+import { PROJECT_FLOWS } from './projectFlows';
+import { SignalScene } from './SignalScene';
+import { RESEARCH_SIGNALS } from './researchSignals';
 
 // ─── Visual dos cards de projeto ─────────────────────────────────────────────
 // Em cima, uma ilustração simples do problema resolvido (traço fino, cores do tema),
@@ -600,12 +604,22 @@ export const ProjectVisual: React.FC<{ id: string; lang: Language }> = ({ id, la
   const [ref, t] = useCycle();
   if (!v) return null;
   const Art = v.art;
+  const flow = PROJECT_FLOWS[id];
+  const signal = RESEARCH_SIGNALS[id];
   return (
     <div ref={ref} style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-      <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true"
-        style={{ flex: 1, minHeight: 0, width: '100%', display: 'block' }}>
-        <Art pt={lang === 'pt'} t={t} />
-      </svg>
+      {flow ? (
+        // fluxo animado no mesmo desenho da FIG.02
+        <FlowGraph spec={flow} lang={lang} variant="card" style={{ flex: 1, minHeight: 140 }} />
+      ) : signal ? (
+        // sinal da pesquisa no mesmo desenho
+        <SignalScene spec={signal} lang={lang} style={{ flex: 1, minHeight: 160 }} />
+      ) : (
+        <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true"
+          style={{ flex: 1, minHeight: 0, width: '100%', display: 'block' }}>
+          <Art pt={lang === 'pt'} t={t} />
+        </svg>
+      )}
       <div className="pv-stack">
         {v.stack.map(b => (
           <span key={b} className="logo-box pv-logo brand-host">
