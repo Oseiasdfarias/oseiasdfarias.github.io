@@ -527,8 +527,18 @@ const App: React.FC = () => {
   };
 
   const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-    setMobileMenuOpen(false);
+    const go = () => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      // desconta o cabeçalho fixo (o menu do celular já fechou quando isto roda)
+      const head = (document.querySelector('.site-header') as HTMLElement | null)?.offsetHeight ?? 64;
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - head, behavior: 'smooth' });
+    };
+    if (mobileMenuOpen) {
+      // fecha o menu primeiro: se a página rolar enquanto ele encolhe, a rolagem é cancelada
+      setMobileMenuOpen(false);
+      window.setTimeout(go, 220);
+    } else go();
   };
 
   const theme = darkMode ? DARK : LIGHT;
