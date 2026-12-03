@@ -84,9 +84,11 @@ export const GithubActivity: React.FC<{ lang: Language }> = ({ lang }) => {
           GitHub <ArrowUpRight size={13} />
         </a>
       }>
-        <span style={{ color: 'var(--accent)' }}>{pt ? 'Ritmo' : 'Cadence'}</span>
-        <span style={{ margin: '0 10px', opacity: 0.5 }}>—</span>
-        {pt ? 'contribuições por semana · 12 meses' : 'weekly contributions · 12 months'}
+        <span style={{ fontWeight: 700 }}>{pt ? 'Ritmo' : 'Cadence'}</span>
+        <span className="sub-label-desc">
+          <span style={{ margin: '0 10px', opacity: 0.5 }}>—</span>
+          {pt ? 'contribuições por semana · 12 meses' : 'weekly contributions · 12 months'}
+        </span>
       </SubLabel>
 
       <div className="pulse-grid" style={{ display: 'grid', gridTemplateColumns: 'auto minmax(0,1fr)', gap: 'clamp(20px,4vw,56px)', alignItems: 'end' }}>

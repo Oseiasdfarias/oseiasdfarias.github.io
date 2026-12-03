@@ -117,7 +117,7 @@ body {
 
 /* ── Certificações (credenciais de fornecedor) ─────────────────────── */
 .cred-earned { grid-template-columns: 150px minmax(0, 1fr) minmax(0, 300px); }
-.cred-planned { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 10px; }
+.cred-planned { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 10px; }
 @media (max-width: 900px) {
   .cred-earned { grid-template-columns: 1fr; text-align: left; }
   .cred-earned .cred-cert { max-width: 420px; }

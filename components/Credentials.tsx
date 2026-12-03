@@ -60,7 +60,7 @@ const Earned: React.FC<{ c: CredentialData; pt: boolean }> = ({ c, pt }) => (
 /** A credential in preparation: a compact row with the exam code and the official page. */
 const Planned: React.FC<{ c: CredentialData; pt: boolean }> = ({ c }) => (
   <a href={c.info} target="_blank" rel="noopener noreferrer" className="mod card-interactive brand-host" style={{
-    display: 'grid', gridTemplateColumns: '36px 1fr auto', gap: 14, alignItems: 'start', padding: '14px 16px',
+    display: 'grid', gridTemplateColumns: '36px minmax(0,1fr) auto', gap: 14, alignItems: 'start', padding: '14px 16px',
     border: '1px solid var(--line)', borderRadius: 8, background: 'var(--panel)', color: 'var(--fg)', textDecoration: 'none',
   }}>
     <span className="brand-host" style={{ marginTop: 2 }}><BrandMark id={c.logo} height={24} maxWidth={36} /></span>
