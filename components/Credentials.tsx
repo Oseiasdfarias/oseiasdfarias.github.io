@@ -15,6 +15,15 @@ const linkStyle: React.CSSProperties = {
   textDecoration: 'none', background: 'var(--bg)',
 };
 
+// Nome do site de verificação a partir do link (Credly para a AWS, Databricks para os badges da Databricks Academy)
+const verifierName = (url: string) => {
+  const host = new URL(url).hostname;
+  if (host.includes('credly')) return 'Credly';
+  if (host.includes('databricks')) return 'Databricks';
+  if (host.includes('claude') || host.includes('anthropic')) return 'Anthropic';
+  return host.replace(/^www\./, '');
+};
+
 /** A conquered credential: badge, details, verification and the certificate itself. */
 const Earned: React.FC<{ c: CredentialData; pt: boolean }> = ({ c, pt }) => (
   <div className="mod cred-earned" style={{
@@ -24,16 +33,16 @@ const Earned: React.FC<{ c: CredentialData; pt: boolean }> = ({ c, pt }) => (
     <span className="modbar" />
     {c.badge && <img src={asset(c.badge)} alt={`${c.title} badge`} width={150} height={150}
       style={{ width: 150, height: 150, objectFit: 'contain', justifySelf: 'center' }} loading="lazy" />}
-    <div>
-      <div style={{ fontFamily: MONO, fontSize: 11, color: 'var(--accent)', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 6 }}>
+    <div className="cred-body">
+      <div className="cred-meta" style={{ fontFamily: MONO, fontSize: 11, color: 'var(--accent)', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 6 }}>
         <BadgeCheck size={14} /> {pt ? 'Conquistada' : 'Earned'} · {c.date} · {c.level}
       </div>
       <h3 style={{ margin: '0 0 4px', fontSize: 22, fontWeight: 500, letterSpacing: '-.02em', lineHeight: 1.2 }}>{c.title}</h3>
       <div style={{ fontFamily: MONO, fontSize: 11, color: 'var(--fg-soft)', marginBottom: 12 }}>{c.issuer}</div>
       <p style={{ margin: '0 0 16px', fontSize: 14, lineHeight: 1.55, color: 'var(--fg-muted)', maxWidth: 560 }}>{c.description}</p>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+      <div className="cred-actions" style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
         {c.verify && <a href={c.verify} target="_blank" rel="noopener noreferrer" style={linkStyle}>
-          <BadgeCheck size={13} /> {pt ? 'Verificar na Credly' : 'Verify on Credly'} <ArrowUpRight size={12} /></a>}
+          <BadgeCheck size={13} /> {pt ? `Verificar na ${verifierName(c.verify)}` : `Verify on ${verifierName(c.verify)}`} <ArrowUpRight size={12} /></a>}
         {c.certificate && <a href={asset(c.certificate)} target="_blank" rel="noopener noreferrer" style={linkStyle}>
           <FileText size={13} /> {pt ? 'Certificado (PDF)' : 'Certificate (PDF)'} <ArrowUpRight size={12} /></a>}
       </div>
@@ -51,7 +60,7 @@ const Earned: React.FC<{ c: CredentialData; pt: boolean }> = ({ c, pt }) => (
 /** A credential in preparation: a compact row with the exam code and the official page. */
 const Planned: React.FC<{ c: CredentialData; pt: boolean }> = ({ c }) => (
   <a href={c.info} target="_blank" rel="noopener noreferrer" className="mod card-interactive brand-host" style={{
-    display: 'grid', gridTemplateColumns: '36px 1fr auto', gap: 14, alignItems: 'start', padding: '14px 16px',
+    display: 'grid', gridTemplateColumns: '36px minmax(0,1fr) auto', gap: 14, alignItems: 'start', padding: '14px 16px',
     border: '1px solid var(--line)', borderRadius: 8, background: 'var(--panel)', color: 'var(--fg)', textDecoration: 'none',
   }}>
     <span className="brand-host" style={{ marginTop: 2 }}><BrandMark id={c.logo} height={24} maxWidth={36} /></span>

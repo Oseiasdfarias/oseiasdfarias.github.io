@@ -44,7 +44,7 @@ export const translations: Record<Language, Content> = {
         { k: "IA agêntica", t: "Agentes que usam ferramentas e conhecimento", d: "Agentes LLM com ferramentas reais por MCP, delegação entre agentes por A2A, RAG com memória de casos e memória de longo prazo no padrão do AgentCore. Orquestração com Strands, LangGraph, CrewAI e LangChain, e agentes de voz multi-tenant em produção.", tags: ["Strands Agents", "MCP", "A2A", "LangGraph", "RAG", "CrewAI", "LangChain"] },
         { k: "Arquitetura de IA", t: "Segura, testada e pronta para a AWS", d: "Guardrails no padrão Bedrock com trilha de segurança, dados pessoais pseudonimizados antes do modelo (LGPD), OAuth2 com escopo por ferramenta, rede isolada e Clean Architecture. Serverless e orientada a eventos na AWS (Lambda, SQS, DynamoDB), seguindo os contratos do Bedrock AgentCore.", tags: ["Bedrock AgentCore", "Guardrails", "OAuth2", "LGPD", "AWS Lambda", "Terraform", "Docker"] },
         { k: "ML Engineering & MLOps", t: "A base que sustenta os agentes", d: "Dados versionados (DVC), treino reprodutível rastreado no MLflow, registro de modelos com portão de promoção e serving que recusa entradas fora da especificação. Serviço de inferência em réplicas atrás de nginx, com modelos no S3 e estado no Redis. Testes automatizados e CI.", tags: ["Python", "PyTorch", "MLflow", "DVC", "Pytest", "Redis", "nginx"] },
-        { k: "Sistemas físicos", t: "Do sensor à nuvem", d: "Controle e detecção de falhas (LQR, H∞, Kalman, CUSUM), Simulink com software-in-the-loop e hardware-in-the-loop, firmware em ESP32 e telemetria MQTT. Montei um quadricóptero completo com PX4, telemetria e rádio, testado em voo.", tags: ["Simulink", "HIL", "PX4", "ESP32", "MQTT", "FPGA/FPAA"] },
+        { k: "Avaliação & confiabilidade", t: "Medir antes de confiar no agente", d: "Conjuntos de casos com resposta conhecida para comparar agente e pipeline fixo, observabilidade com Langfuse, troca de provedor com LiteLLM, limite de passos e revisão humana. Testes de ataque para cada ameaça e uma porta de segurança determinística antes de qualquer ação do agente.", tags: ["Langfuse", "LiteLLM", "Avaliação", "Testes de ataque", "Pytest", "Hypothesis"] },
       ],
     },
     research: {
@@ -133,7 +133,7 @@ export const translations: Record<Language, Content> = {
         { k: "Agentic AI", t: "Agents that use tools and knowledge", d: "LLM agents with real tools over MCP, agent-to-agent delegation over A2A, RAG with case memory and long-term memory shaped like AgentCore. Orchestration with Strands, LangGraph, CrewAI and LangChain, and multi-tenant voice agents in production.", tags: ["Strands Agents", "MCP", "A2A", "LangGraph", "RAG", "CrewAI", "LangChain"] },
         { k: "AI architecture", t: "Secure, tested and AWS-ready", d: "Bedrock-style guardrails with a security trace, personal data pseudonymized before the model (LGPD), an OAuth2 scope per tool, network isolation and Clean Architecture. Serverless and event-driven on AWS (Lambda, SQS, DynamoDB), following the Bedrock AgentCore contracts.", tags: ["Bedrock AgentCore", "Guardrails", "OAuth2", "LGPD", "AWS Lambda", "Terraform", "Docker"] },
         { k: "ML Engineering & MLOps", t: "The foundation under the agents", d: "Versioned data (DVC), reproducible training tracked in MLflow, a model registry with a promotion gate and serving that rejects inputs outside the spec. Inference service on replicas behind nginx, with models in S3 and state in Redis. Automated tests and CI.", tags: ["Python", "PyTorch", "MLflow", "DVC", "Pytest", "Redis", "nginx"] },
-        { k: "Physical systems", t: "From sensor to cloud", d: "Control and fault detection (LQR, H∞, Kalman, CUSUM), Simulink with software-in-the-loop and hardware-in-the-loop, ESP32 firmware and MQTT telemetry. I built a full PX4 quadcopter with telemetry and radio, and flew it.", tags: ["Simulink", "HIL", "PX4", "ESP32", "MQTT", "FPGA/FPAA"] },
+        { k: "Evaluation & reliability", t: "Measure before trusting the agent", d: "Case sets with known answers to compare an agent against a fixed pipeline, observability with Langfuse, provider fallback with LiteLLM, step limits and human review. Attack tests for every threat and a deterministic safety gate before any agent action.", tags: ["Langfuse", "LiteLLM", "Evals", "Attack tests", "Pytest", "Hypothesis"] },
       ],
     },
     research: {
@@ -204,8 +204,8 @@ export const getResearch = (lang: Language): ResearchData[] => [
     period:      lang === 'pt' ? "2025 — presente" : "2025 — Present",
     ongoing:     true,
     description: lang === 'pt'
-      ? "Controle preditivo e aprendizado por reforço profundo (DQN) para conversores de eletrônica de potência, com identificação de sistemas online (ARX via RLS). A dissertação compara três preditores do FCS-MPC no controle de potência ativa e reativa de um inversor trifásico conectado à rede: o modelo físico, um ARX fixo e um ARX atualizado online por RLS, sob variações paramétricas. Artigo apresentado no CBA 2026. Os ensaios são reprodutíveis: modelo do Simulink gerado por script, protocolo único com cenários casados, mais de 1.700 execuções conferidas por hash e análise pré-registrada em Python; uma nova simulação em Simscape está em andamento."
-      : "Predictive control and deep reinforcement learning (DQN) for power electronics converters, with online system identification (ARX via RLS). The thesis compares three FCS-MPC predictors for active and reactive power control of a grid-connected three-phase inverter: the physical model, a fixed ARX and an ARX updated online by RLS, under parameter variations. Paper presented at CBA 2026. The trials are reproducible: Simulink model generated by script, a single protocol with matched scenarios, 1,700+ runs verified by hash and a pre-registered analysis in Python; a new Simscape simulation is in progress.",
+      ? "Controle preditivo (FCS-MPC) com modelo identificado online (ARX via RLS) e aprendizado por reforço profundo (DQN) para inversores conectados à rede. Ensaios reprodutíveis: modelo gerado por script, mais de 1.700 execuções conferidas por hash e análise pré-registrada em Python. Artigo no CBA 2026."
+      : "Predictive control (FCS-MPC) with an online-identified model (ARX via RLS) and deep reinforcement learning (DQN) for grid-connected inverters. Reproducible trials: script-generated model, 1,700+ runs verified by hash and a pre-registered analysis in Python. Paper at CBA 2026.",
     tags: ["PyTorch", "Deep RL", "DQN", "MATLAB", "SciPy", lang === 'pt' ? "Reprodutibilidade" : "Reproducibility"],
   },
 ];
@@ -214,62 +214,6 @@ export const getResearch = (lang: Language): ResearchData[] => [
 export const getProjects = (lang: Language): ProjectData[] => {
   const pt = lang === 'pt';
   return [
-    {
-      id:       "vibration-anomaly",
-      summary:  pt
-        ? "Detector de anomalias em vibração em 3 réplicas, com modelos no S3 e estado no Redis. Top 5% no desafio de ML Engineering da Tractian."
-        : "A vibration anomaly detector across 3 replicas, with models in S3 and state in Redis. Top 5% in Tractian's ML Engineering challenge.",
-      title:    pt ? "Detecção de anomalias em vibração, em produção" : "Vibration anomaly detection in production",
-      year:     "2026",
-      category: pt ? "ML Engineering · Manutenção preditiva" : "ML Engineering · Predictive maintenance",
-      featured: true,
-      status:   "open source",
-      metrics: [
-        { label: "F1", value: "0,864" },
-        { label: pt ? "Precisão / recall" : "Precision / recall", value: "82,6% / 86,4%" },
-        { label: "/predict p50", value: "1,2 ms" },
-      ],
-      problem:  pt
-        ? "Um detector num processo só perde os modelos ao reiniciar, não escala com a frota de sensores e, com várias réplicas, cada uma vê um estado diferente."
-        : "A single-process detector loses its models on restart, cannot scale with the sensor fleet and, with several replicas, each one sees a different state.",
-      solution: pt
-        ? "API FastAPI em 3 réplicas atrás de nginx, modelos versionados no S3 e estado dos alertas no Redis. Detector z-score bivariado (velocidade e aceleração) e alertas que rearmam e escalam quando a falha piora."
-        : "A FastAPI service in 3 replicas behind nginx, versioned models in S3 and alert state in Redis. A bivariate z-score detector (velocity and acceleration) and alerts that re-arm and escalate as the fault worsens.",
-      impact: pt
-        ? "Top 5% dos candidatos no Tech Fast Track 2026 da Tractian e etapa final com o time de ML. F1 de 0,864 nos dados reais (de 10 para 32 de 39 cenários)."
-        : "Top 5% of candidates in Tractian's Tech Fast Track 2026 and a final round with the ML team. F1 of 0.864 on real data (from 10 to 32 of 39 scenarios).",
-      tags:  ["Python", "FastAPI", "Redis", "S3", "nginx", "Docker", "Pytest"],
-      link:  "",
-      github: "https://github.com/Oseiasdfarias/vibration-anomaly-detection",
-    },
-    {
-      id:       "roadmap-ai-engineer",
-      summary:  pt
-        ? "Roadmap aberto de AI Engineer em português: estudo e carreira lado a lado, com 55 tópicos e dicas, cada um com resumo completo e fontes."
-        : "An open AI Engineer roadmap in Portuguese: study and career side by side, with 55 topics and tips, each with a full summary and sources.",
-      title:    pt ? "Roadmap AI Engineer (RAI.E)" : "Roadmap AI Engineer (RAI.E)",
-      year:     "2026",
-      category: pt ? "Conteúdo aberto · Carreira · Astro" : "Open content · Career · Astro",
-      featured: true,
-      status:   pt ? "No ar" : "Live",
-      metrics: [
-        { label: pt ? "Níveis" : "Levels", value: "4" },
-        { label: pt ? "Fases de carreira" : "Career phases", value: "5" },
-        { label: pt ? "Tópicos e dicas" : "Topics and tips", value: "55" },
-      ],
-      problem:  pt
-        ? "A maioria dos roadmaps de IA diz o que estudar, mas não como chegar à vaga: onde buscar estágio, como montar currículo e LinkedIn, como se preparar para entrevistas."
-        : "Most AI roadmaps say what to study but not how to land the job: where to find internships, how to build a résumé and LinkedIn, how to prepare for interviews.",
-      solution: pt
-        ? "Site estático em Astro com mapa de duas pistas (estudo e carreira), linha do tempo em meses, 5 projetos de portfólio em camadas, progresso salvo no navegador, busca e PDF para baixar."
-        : "A static Astro site with a two-track map (study and career), a timeline in months, 5 layered portfolio projects, progress saved in the browser, search and a downloadable PDF.",
-      impact: pt
-        ? "69 textos revisados com referências verificadas, temas claro e escuro acessíveis (AA) e deploy contínuo no GitHub Pages."
-        : "69 reviewed texts with verified references, accessible (AA) light and dark themes and continuous deployment to GitHub Pages.",
-      tags:  ["Astro", "TypeScript", "Pagefind", "Playwright", "GitHub Actions"],
-      link:  "https://oseiasdfarias.github.io/roadmap-ai-engineer/",
-      github: "https://github.com/Oseiasdfarias/roadmap-ai-engineer",
-    },
     {
       id:       "secure-agentic-supply-chain",
       summary:  pt
@@ -297,34 +241,6 @@ export const getProjects = (lang: Language): ProjectData[] => {
       tags:  ["Python", "Strands Agents", "MCP", "A2A", "Bedrock AgentCore", "Presidio", "Keycloak", "OpenSearch", "Docker"],
       link:  "https://oseiasdfarias.github.io/secure-agentic-supply-chain/",
       github: "https://github.com/oseiasdfarias/secure-agentic-supply-chain",
-    },
-    {
-      id:       "youfy",
-      summary:  pt
-        ? "Laboratório de MLOps num app de música: dados versionados, treino rastreado no MLflow e portão de promoção de modelos, com 109 testes no CI."
-        : "An MLOps lab inside a music app: versioned data, training tracked in MLflow and a model promotion gate, with 109 tests in CI.",
-      title:    pt ? "Youfy: laboratório de MLOps" : "Youfy: MLOps lab",
-      year:     "2026",
-      category: pt ? "MLOps · ML · Áudio" : "MLOps · ML · Audio",
-      featured: true,
-      status:   pt ? "em andamento" : "in progress",
-      metrics: [
-        { label: pt ? "Testes" : "Tests", value: pt ? "109 no CI" : "109 in CI" },
-        { label: pt ? "Rastreamento" : "Tracking", value: "MLflow + DVC" },
-        { label: pt ? "Promoção" : "Promotion", value: pt ? "Portão automático" : "Automated gate" },
-      ],
-      problem:  pt
-        ? "Modelos de ML funcionam no notebook e falham em produção: vazamento entre treino e teste, diferença entre treino e serving e modelo novo trocando o bom por acaso."
-        : "ML models work in a notebook and fail in production: leakage between train and test, training/serving skew, and a new model replacing a good one by chance.",
-      solution: pt
-        ? "App de música que dá trabalho real aos modelos: dados no DVC, divisão por artista checada por testes de propriedade, treino no MLflow, portão de promoção e serving que valida as features."
-        : "A music app that gives models a real job: DVC-versioned data, artist-disjoint splits checked by property tests, training tracked in MLflow, a promotion gate and serving that validates the features.",
-      impact: pt
-        ? "Ciclo de dados e treino fechado, com DVC, MLflow e 109 testes no CI. Próximos passos: uma API de inferência e o monitoramento de drift em produção."
-        : "Data and training loop closed, with DVC, MLflow and 109 tests in CI. Next steps: an inference API and drift monitoring in production.",
-      tags:  ["Python", "PyTorch", "MLflow", "DVC", "Hypothesis", "PostgreSQL"],
-      link:  "https://oseiasdfarias.github.io/youfy/",
-      github: "https://github.com/Oseiasdfarias/youfy",
     },
     {
       id:       "rastro",
@@ -355,6 +271,34 @@ export const getProjects = (lang: Language): ProjectData[] => {
       github: "https://github.com/Oseiasdfarias/rastro-agent",
     },
     {
+      id:       "vibration-anomaly",
+      summary:  pt
+        ? "Detector de anomalias em vibração em 3 réplicas, com modelos no S3 e estado no Redis. Top 5% no desafio de ML Engineering da Tractian."
+        : "A vibration anomaly detector across 3 replicas, with models in S3 and state in Redis. Top 5% in Tractian's ML Engineering challenge.",
+      title:    pt ? "Detecção de anomalias em vibração, em produção" : "Vibration anomaly detection in production",
+      year:     "2026",
+      category: pt ? "ML Engineering · Manutenção preditiva" : "ML Engineering · Predictive maintenance",
+      featured: true,
+      status:   "open source",
+      metrics: [
+        { label: "F1", value: "0,864" },
+        { label: pt ? "Precisão / recall" : "Precision / recall", value: "82,6% / 86,4%" },
+        { label: "/predict p50", value: "1,2 ms" },
+      ],
+      problem:  pt
+        ? "Um detector num processo só perde os modelos ao reiniciar, não escala com a frota de sensores e, com várias réplicas, cada uma vê um estado diferente."
+        : "A single-process detector loses its models on restart, cannot scale with the sensor fleet and, with several replicas, each one sees a different state.",
+      solution: pt
+        ? "API FastAPI em 3 réplicas atrás de nginx, modelos versionados no S3 e estado dos alertas no Redis. Detector z-score bivariado (velocidade e aceleração) e alertas que rearmam e escalam quando a falha piora."
+        : "A FastAPI service in 3 replicas behind nginx, versioned models in S3 and alert state in Redis. A bivariate z-score detector (velocity and acceleration) and alerts that re-arm and escalate as the fault worsens.",
+      impact: pt
+        ? "Top 5% dos candidatos no Tech Fast Track 2026 da Tractian e etapa final com o time de ML. F1 de 0,864 nos dados reais (de 10 para 32 de 39 cenários)."
+        : "Top 5% of candidates in Tractian's Tech Fast Track 2026 and a final round with the ML team. F1 of 0.864 on real data (from 10 to 32 of 39 scenarios).",
+      tags:  ["Python", "FastAPI", "Redis", "S3", "nginx", "Docker", "Pytest"],
+      link:  "",
+      github: "https://github.com/Oseiasdfarias/vibration-anomaly-detection",
+    },
+    {
       id:       "fraud-detection",
       summary:  pt
         ? "Detecção de fraude em cartão de ponta a ponta: decisão em milissegundos, back office por eventos na AWS e retreino com o feedback dos analistas, rodando local no LocalStack."
@@ -362,7 +306,7 @@ export const getProjects = (lang: Language): ProjectData[] => {
       title:    pt ? "Detecção de fraude em tempo real, orientada a eventos" : "Real-time, event-driven fraud detection",
       year:     "2026",
       category: pt ? "MLOps · Sistemas orientados a eventos" : "MLOps · Event-driven systems",
-      featured: false,
+      featured: true,
       status:   "open source",
       metrics: [
         { label: "PR AUC", value: pt ? "0,77" : "0.77" },
@@ -462,52 +406,16 @@ export const getExperience = (lang: Language): ExperienceData[] => {
       tags: ["Python", "Pandas", "Root cause analysis"],
     },
     {
-      title:       pt ? "Bolsista de Iniciação Científica"               : "Undergraduate Research Scholar",
-      company:     "LACUT · UFPA",
-      brand:       "ufpa",
-      period:      pt ? "set 2022 a ago 2023"                            : "Sep 2022 to Aug 2023",
-      type:        "research",
-      current:     false,
-      description: pt
-        ? "Radiotelescópio amador para estudar sinais de corpos celestes, em Tucuruí: pesquisa bibliográfica sobre as ferramentas computacionais, levantamento de hardware e software e orçamento dos dispositivos para a compra. Apresentado no simpósio de divulgação científica do LACUT para a comunidade do campus."
-        : "An amateur radio telescope to study signals from celestial bodies, in Tucuruí: literature review on the computational tools, hardware and software survey and a component budget for procurement. Presented at the LACUT science outreach symposium to the campus community.",
-      tags: ["Hardware", pt ? "Radioastronomia" : "Radio astronomy"],
-    },
-    {
-      title:       pt ? "Agente de Pesquisa"                              : "Field Research Agent",
-      company:     pt ? "IBGE · Tucuruí e região"                       : "IBGE (Brazilian Institute of Geography and Statistics) · Tucuruí region",
-      brand:       "ibge",
-      period:      "2017 — 2018",
-      type:        "industry",
-      current:     false,
-      description: pt
-        ? "Coleta de dados em campo para a PNAD Contínua e outras pesquisas por amostragem do IBGE em Tucuruí e região."
-        : "Field data collection for PNAD Contínua (Brazil's continuous household survey) and other IBGE sample surveys in the Tucuruí region.",
-      tags: [pt ? "Pesquisa amostral" : "Sample surveys", "PNAD", pt ? "Coleta de dados" : "Data collection"],
-    },
-    {
-      title:       pt ? "Estagiário Técnico em Manutenção Elétrica"       : "Electrical Maintenance Technical Intern",
-      company:     pt ? "Dow Corning (hoje Dow) · Breu Branco, PA"      : "Dow Corning (now Dow) · Breu Branco, Brazil",
+      title:       pt ? "Início na indústria e na energia"              : "Early career in industry and energy",
+      company:     pt ? "Dow Corning · Eletrobras (UHE Tucuruí) · IBGE"  : "Dow Corning · Eletrobras (Tucuruí plant) · IBGE",
       brand:       "dow",
-      period:      pt ? "mai 2015 a fev 2016"                            : "May 2015 to Feb 2016",
+      period:      "2014 — 2018",
       type:        "industry",
       current:     false,
       description: pt
-        ? "Manutenção elétrica da planta: apoio aos eletricistas e contratação de empresas para a manutenção corretiva dos motores de produção e da infraestrutura elétrica. No projeto de modernização dos painéis do sistema de despoeiramento, levantei os parâmetros de todos os relés para a troca por dispositivos mais eficientes."
-        : "Electrical maintenance at the plant: supporting the electricians and contracting vendors for corrective maintenance of production motors and site electrical infrastructure. In the upgrade of the dust collection system panels, I surveyed the parameters of every relay so they could be replaced with more efficient devices.",
-      tags: [pt ? "Manutenção corretiva" : "Corrective maintenance", pt ? "Painéis elétricos" : "Electrical panels", pt ? "Relés" : "Relays"],
-    },
-    {
-      title:       pt ? "Estagiário · Almoxarifado"                       : "Intern · Warehouse",
-      company:     pt ? "Eletrobras · UHE Tucuruí"                       : "Eletrobras · Tucuruí Hydroelectric Plant",
-      brand:       "eletrobras",
-      period:      pt ? "mar 2014 a jan 2015"                            : "Mar 2014 to Jan 2015",
-      type:        "industry",
-      current:     false,
-      description: pt
-        ? "Almoxarifado da Usina Hidrelétrica de Tucuruí: inventário dos ativos com a equipe e apoio aos processos internos."
-        : "Warehouse at the Tucuruí Hydroelectric Plant: asset inventories with the team and support for internal processes.",
-      tags: [pt ? "Inventário" : "Inventory", pt ? "Gestão de ativos" : "Asset management"],
+        ? "Estágios em manutenção elétrica industrial e numa usina hidrelétrica, e coleta de dados em campo para o IBGE. É de onde vem meu hábito de olhar o sistema inteiro, do equipamento ao dado, e não só o modelo."
+        : "Internships in industrial electrical maintenance and at a hydroelectric plant, and field data collection for IBGE. That is where my habit of looking at the whole system, from the equipment to the data, not only the model, comes from.",
+      tags: [pt ? "Indústria" : "Industry", pt ? "Energia" : "Energy", pt ? "Dados de campo" : "Field data"],
     },
   ];
 };
@@ -542,29 +450,6 @@ export const getEducation = (lang: Language): EducationData[] => {
       description: pt
         ? "TCC: gêmeo digital para laboratório virtual de controle de sistemas dinâmicos"
         : "Thesis: digital twin for a virtual control lab for dynamic systems",
-    },
-    {
-      id:          "ifpa",
-      title:       pt ? "Técnico em Eletrotécnica integrado ao Ensino Médio" : "Electrotechnical Technician (integrated high school)",
-      institution: "IFPA",
-      period:      "2012 — 2016",
-      description: pt
-        ? "Instituto Federal do Pará · curso técnico integrado ao ensino médio · base para a engenharia elétrica"
-        : "Federal Institute of Pará · technical course integrated with high school · groundwork for electrical engineering",
-    },
-    {
-      id:          "ifma",
-      title:       pt ? "Capacitação em Sistemas Embarcados e IoT (160 h)" : "Professional Training in Embedded Systems and IoT (160 h)",
-      institution: "IFMA · SOFTEX",
-      period:      "2024 — 2025",
-      description: pt ? "Microcontroladores · C/C++ · IoT" : "Microcontrollers · C/C++ · IoT",
-    },
-    {
-      id:          "oracle",
-      title:       pt ? "Programa de formação Back-end Java"            : "Back-end Java Training Program",
-      institution: "Oracle Next Education",
-      period:      "2023 — 2024",
-      description: "Java · Spring Boot · MySQL · REST API",
     },
   ];
 };
@@ -601,23 +486,6 @@ export const getPublications = (lang: Language): PublicationData[] => {
       description: pt ? "Laboratório virtual combinando protótipo físico do Aeropêndulo, simulador 3D e interface interativa, validado com PID em malha fechada."
                       : "A virtual lab combining a physical Aeropendulum prototype, a 3D simulator and an interactive interface, validated with closed-loop PID.",
     },
-    {
-      title:       pt ? "Explorando o potencial do Laboratório Virtual de Controle de Sistemas com VPython no ensino de Engenharia: análise e perspectivas para o futuro"
-                       : "Exploring the Potential of a Virtual Control Systems Laboratory with VPython in Engineering Education: Analysis and Future Perspectives",
-      venue:       "COBENGE 2023 · Abenge",
-      date:        "2023",
-      link:        "https://admin.abenge.org.br/public/conteudo/artigo?cod_trab=4253",
-      description: pt ? "Simulações de MAGLEV e Aeropêndulo demonstrando a efetividade do VPython no ensino de engenharia."
-                      : "MAGLEV and Aeropendulum simulations showing how effective VPython is for engineering education.",
-    },
-    {
-      title:       pt ? "SMART HOUSE — Automação Residencial com Arduino" : "SMART HOUSE: Home Automation with Arduino",
-      venue:       "XIII ENEEL · Even3",
-      date:        "2018",
-      link:        "https://www.even3.com.br/anais/xiiieneeel/101679-smart-house---automacao-residencial-com-arduino/",
-      description: pt ? "Automação residencial com Arduino, app Android e sensores de luminosidade, temperatura e gás."
-                      : "Home automation with Arduino, an Android app and light, temperature and gas sensors.",
-    },
   ];
 };
 
@@ -638,17 +506,17 @@ export const getCertCategories = (lang: Language): { id: CertCategory; label: st
     { id: 'ai',       label: pt ? "IA, ML & Deep Learning"        : "AI, ML & Deep Learning" },
     { id: 'data',     label: pt ? "Dados & Estatística"           : "Data & Statistics" },
     { id: 'backend',  label: pt ? "Back-end & APIs"               : "Back end & APIs" },
-    { id: 'frontend', label: pt ? "Front-end & Web"               : "Front end & Web" },
     { id: 'cloud',    label: pt ? "Cloud & DevOps"                : "Cloud & DevOps" },
     { id: 'embedded', label: pt ? "Embarcados, IoT & Robótica"    : "Embedded, IoT & Robotics" },
-    { id: 'dev',      label: pt ? "Fundamentos de programação"    : "Programming fundamentals" },
-    { id: 'career',   label: pt ? "Carreira & desenvolvimento pessoal" : "Career & personal development" },
   ];
 };
 
 // Nomes em inglês dos certificados (o original em português fica no tooltip do cartão)
 const CERT_TITLES_EN: Record<string, string> = {
   "AWS Agentic AI Demonstrated (microcredencial)": "AWS Agentic AI Demonstrated (microcredential)",
+  "Building RAG Agents with Agent Bricks (Knowledge Badge)": "Building RAG Agents with Agent Bricks (Knowledge Badge)",
+  "Building Agentic Applications on Databricks (Knowledge Badge)": "Building Agentic Applications on Databricks (Knowledge Badge)",
+  "Generative AI Fundamentals (Academy Accreditation)": "Generative AI Fundamentals (Academy Accreditation)",
   "AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents": "AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents",
   "Claude Academy: Model Context Protocol, tópicos avançados": "Claude Academy: Model Context Protocol, Advanced Topics",
   "Formação IA Generativa — ONE (ChatGPT, 25h)": "Generative AI Learning Path — ONE (ChatGPT, 25h)",
@@ -699,6 +567,9 @@ const CERT_TITLES_EN: Record<string, string> = {
 const CERTIFICATIONS: CertificationData[] = [
   // IA, ML & Deep Learning
   { title: "AWS Agentic AI Demonstrated (microcredencial)", issuer: "Amazon Web Services", date: "nov 2026", category: "ai", link: "https://www.credly.com/badges/1cd036e5-8cf8-4c43-a3c3-11c70eb1bf9b" },
+  { title: "Generative AI Fundamentals (Academy Accreditation)", issuer: "Databricks Academy", date: "dez 2026", category: "ai", link: "https://credentials.databricks.com/8169389b-7a73-4b42-9301-a2d0968cd522" },
+  { title: "Building RAG Agents with Agent Bricks (Knowledge Badge)", issuer: "Databricks Academy", date: "dez 2026", category: "ai", link: "https://credentials.databricks.com/c04e71ea-4067-405d-a83a-8bd4e86df782" },
+  { title: "Building Agentic Applications on Databricks (Knowledge Badge)", issuer: "Databricks Academy", date: "dez 2026", category: "ai", link: "https://credentials.databricks.com/102f0907-9c71-48eb-8bd3-abba04145fad" },
   { title: "AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents", issuer: "Udemy · Ligency, Ed Donner", date: "nov 2026", category: "ai", link: "https://udemy-certificate.s3.amazonaws.com/pdf/UC-2051246d-bb2a-497d-905f-8d73213149e3.pdf" },
   { title: "Claude Academy: Model Context Protocol, tópicos avançados",  issuer: "Anthropic",          date: "nov 2026", category: "ai", link: "https://academy.claude.com/verify/00adbaa8fd71630747a688befdb7a9a2" },
   { title: "Formação IA Generativa — ONE (ChatGPT, 25h)",             issuer: "Alura · Oracle ONE", date: "out 2024", category: "ai", link: alura("degree-ia-generativa-one-797632") },
@@ -719,37 +590,14 @@ const CERTIFICATIONS: CertificationData[] = [
   // Back-end & APIs
   { title: "REST APIs com Python e Flask",                              issuer: "Udemy",              date: "out 2025", category: "backend", link: UDEMY + "UC-563dd22a-5969-472b-903f-810314964a90" },
   { title: "Arquitetura Java: descomplicando a Clean Architecture",     issuer: "Alura · Oracle ONE", date: "set 2024", category: "backend", link: ALURA_FULL },
-  { title: "Formação Java e Spring Framework T6 — ONE (108h)",          issuer: "Alura · Oracle ONE", date: "jul 2024", category: "backend", link: alura("degree-spring-framework-turma6-one-733547") },
-  { title: "Formação Java e Spring Boot (34h)",                         issuer: "Alura",              date: "jul 2024", category: "backend", link: alura("degree-spring-boot-3-475714") },
   { title: "Programa Oracle Next Education F2 T6 — Back-end (303h, 6 formações)", issuer: "Alura · Oracle ONE", date: "jul 2024", category: "backend", link: ALURA_PROGRAM + "deb0e367-c4ec-486d-9572-9eeb41e2bb63" },
-  { title: "Formação Java Web: Spring Boot (40h)",                            issuer: "Alura",              date: "jun 2024", category: "backend", link: alura("degree-java-web-spring-boot-596328") },
-  { title: "Formação Java e Orientação a Objetos — ONE (49h)",                issuer: "Alura · Oracle ONE", date: "abr 2024", category: "backend", link: alura("degree-java-turma6-one-733558") },
-  { title: "Formação Aprenda a programar em Java com Orientação a Objetos (39h)", issuer: "Alura",          date: "abr 2024", category: "backend", link: alura("degree-java-568827") },
-  // Front-end & Web
-  { title: "Formação Iniciante em Programação — ONE (HTML, CSS e JS, 54h)",  issuer: "Alura · Oracle ONE", date: "jan 2024", category: "frontend", link: alura("degree-logica-de-programacao-turma-6-oracle-one-695775") },
-  { title: "Lógica de programação: explore funções e listas",           issuer: "Alura",              date: "jan 2024", category: "frontend", link: ALURA + "12c3d19a-9bff-4631-9f24-7c3b2d32586f" },
-  { title: "Lógica de programação: mergulhe em programação com JavaScript", issuer: "Alura",          date: "jan 2024", category: "frontend", link: ALURA + "b15ab008-646e-4be8-a576-85364f54ec68" },
   // Cloud & DevOps
   { title: "AWS Lambda com Python e Serverless Framework",              issuer: "Udemy",              date: "abr 2024", category: "cloud", link: UDEMY + "UC-e9b6a86d-443f-47a8-81b9-9f4f46a20ef8" },
-  { title: "Formação Oracle Cloud Infrastructure — ONE (21h)",                issuer: "Alura · Oracle ONE", date: "nov 2024", category: "cloud", link: alura("degree-oracle-cloud-infraestructure-one-416381") },
-  { title: "AWS para Iniciantes (curso preparatório)",                   issuer: "Udemy",              date: "dez 2023", category: "cloud", link: UDEMY + "UC-e5431d02-ba73-4cde-ab87-ce987e558d55" },
   { title: "Git e GitHub: compartilhando e colaborando em projetos",    issuer: "Alura",              date: "jan 2024", category: "cloud", link: ALURA + "95e10d93-4b98-4e9a-8d99-6e8b524c91f4" },
   { title: "Curso de Shell Script do Iniciante ao Avançado",            issuer: "Udemy",              date: "2021", category: "cloud", link: UDEMY + "UC-f7ab28e8-928a-4b9f-a672-bf722c0c5493" },
   // Embarcados, IoT & Robótica
   { title: "Capacitação Profissional em Sistemas Embarcados (160h)",    issuer: "IFMA · SOFTEX",      date: "nov 2024", category: "embedded" },
   { title: "Robotics: Aerial Robotics",                                 issuer: "Univ. of Pennsylvania", date: "fev 2022", category: "embedded", link: "https://coursera.org/verify/AFGKYGDN62AD" },
-  // Fundamentos de programação
-  { title: "Python 3 do Básico ao Avançado (com projetos reais)",       issuer: "Udemy",              date: "jan 2021", category: "dev", link: UDEMY + "UC-a3b4a8cd-1d0d-4238-ba05-b92c0558d1e8" },
-  { title: "Aprendendo C++ — Básico ao Avançado",                       issuer: "Udemy",              date: "2021", category: "dev", link: UDEMY + "UC-54fbb592-d496-45ef-879f-55530fa29b96" },
-  { title: "Programação Orientada a Objetos em C++",                    issuer: "Udemy",              date: "2021", category: "dev", link: UDEMY + "UC-a926438a-7437-4633-8339-75bb7d7c7f0b" },
-  { title: "Introdução à Ciência da Computação com Python — Parte 2",   issuer: "Coursera · IME USP", date: "nov 2020", category: "dev", link: "https://coursera.org/verify/H6MVL62HNL2M" },
-  { title: "Introdução à Ciência da Computação com Python — Parte 1",   issuer: "Coursera · IME USP", date: "abr 2020", category: "dev", link: "https://coursera.org/verify/HYE73UXFY7G4" },
-  // Carreira & desenvolvimento pessoal
-  { title: "Trilha Minha carreira (40h)",                             issuer: "Alura",              date: "abr 2024", category: "career", link: alura("degree-minha-carreira-v349835-349835") },
-  { title: "Trilha Minha carreira (32h)",                             issuer: "Alura",              date: "abr 2024", category: "career", link: alura("degree-minha-carreira-v131189-131189") },
-  { title: "Formação Empreendedorismo, Agilidade e Protagonismo na Carreira — ONE (54h)", issuer: "Alura · Oracle ONE", date: "mai 2024", category: "career", link: alura("degree-empreendedorismo-e-agilidade-turma6-one-733647") },
-  { title: "Propósito profissional: seja protagonista da sua carreira", issuer: "Alura",              date: "abr 2024", category: "career", link: ALURA + "a5a37bd9-9614-469c-86dc-9582c3d85e37" },
-  { title: "Formação Desenvolvimento Pessoal — ONE (38h)",                    issuer: "Alura · Oracle ONE", date: "jan 2024", category: "career", link: alura("degree-desenvolvimento-pessoal-turma6-one-695707") },
 ];
 
 // ─── Credentials ───────────────────────────────────────────────────────────
@@ -772,6 +620,47 @@ export const getCredentials = (lang: Language): CredentialData[] => {
       certificate: "/assets/certificados/aws-agentic-ai-demonstrated.pdf",
       certificateImage: "/assets/certificados/aws-agentic-ai-demonstrated.webp",
       verify: "https://www.credly.com/badges/1cd036e5-8cf8-4c43-a3c3-11c70eb1bf9b",
+    },
+    {
+      title: "Generative AI Fundamentals",
+      issuer: "Databricks Academy",
+      logo: "databricks",
+      status: "earned",
+      level: pt ? "Acreditação" : "Accreditation",
+      date: pt ? "dez 2026" : "Dec 2026",
+      description: pt
+        ? "Acreditação da Databricks Academy em fundamentos de IA generativa, com aprovação de 70% ou mais. Não expira."
+        : "Databricks Academy accreditation in generative AI fundamentals, passed with a score of 70% or higher. Does not expire.",
+      badge: "/assets/certificados/databricks-genai-fundamentals-badge.webp",
+      certificate: "/assets/certificados/databricks-genai-fundamentals.pdf",
+      certificateImage: "/assets/certificados/databricks-genai-fundamentals.webp",
+      verify: "https://credentials.databricks.com/8169389b-7a73-4b42-9301-a2d0968cd522",
+    },
+    {
+      title: "Building RAG Agents with Agent Bricks",
+      issuer: "Databricks Academy",
+      logo: "databricks",
+      status: "earned",
+      level: "Knowledge Badge",
+      date: pt ? "dez 2026" : "Dec 2026",
+      description: pt
+        ? "Agentes de recuperação com o Agent Bricks: documentos não estruturados convertidos em dados com AI Functions, chunking para busca semântica, índices no Vector Search e Knowledge Assistants em produção com várias fontes de conhecimento. Aprovação com 80% ou mais."
+        : "Retrieval agents with Agent Bricks: unstructured documents parsed into data with AI Functions, chunking for semantic retrieval, Vector Search indexes and production Knowledge Assistants backed by multiple knowledge sources. Passed with a score of 80% or higher.",
+      badge: "/assets/certificados/databricks-rag-agents-badge.webp",
+      verify: "https://credentials.databricks.com/c04e71ea-4067-405d-a83a-8bd4e86df782",
+    },
+    {
+      title: "Building Agentic Applications on Databricks",
+      issuer: "Databricks Academy",
+      logo: "databricks",
+      status: "earned",
+      level: "Knowledge Badge",
+      date: pt ? "dez 2026" : "Dec 2026",
+      description: pt
+        ? "Aplicações agênticas de nível de produção: ferramentas governadas com Unity Catalog e MCP, sistemas de um e de vários agentes com o OpenAI Agents SDK, Agent Bricks e Genie orquestrados por um agente supervisor, e tracing com MLflow para observar a execução, do protótipo ao deploy. Aprovação com 80% ou mais."
+        : "Production-grade agentic applications: governed tools with Unity Catalog and MCP, single and multi-agent systems with the OpenAI Agents SDK, Agent Bricks and Genie orchestrated by a supervisor agent, and MLflow tracing to observe execution, from prototype to deployment. Passed with a score of 80% or higher.",
+      badge: "/assets/certificados/databricks-agentic-apps-badge.webp",
+      verify: "https://credentials.databricks.com/102f0907-9c71-48eb-8bd3-abba04145fad",
     },
     {
       title: "AWS Certified Generative AI Developer",
@@ -828,6 +717,7 @@ export const getCredentials = (lang: Language): CredentialData[] => {
 export const CERT_PLATFORMS: { id: string; name: string }[] = [
   { id: "aws",        name: "AWS" },
   { id: "anthropic",  name: "Anthropic" },
+  { id: "databricks", name: "Databricks" },
   { id: "udemy",      name: "Udemy" },
   { id: "oracle-one", name: "Oracle ONE · Alura" },
   { id: "coursera",   name: "Coursera" },

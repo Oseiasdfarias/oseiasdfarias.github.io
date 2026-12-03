@@ -83,7 +83,7 @@ body {
 
 
 
-/* Grades responsivas: no desktop, Formação e Comunidade numa linha; Projetos com a última linha centralizada */
+/* Grades responsivas: no desktop, Formação e Comunidade numa linha; Projetos em 2 colunas */
 .edu-grid, .community-grid {
   display: grid;
   gap: 20px;
@@ -105,9 +105,6 @@ body {
 @media (min-width: 760px) {
   .projects-grid > * { flex-basis: calc((100% - 20px) / 2); }
 }
-@media (min-width: 1100px) {
-  .projects-grid > * { flex-basis: calc((100% - 40px) / 3); }
-}
 
 /* Botão do LinkedIn no cabeçalho: compacto em celulares estreitos */
 .li-short { display: none; }
@@ -120,10 +117,13 @@ body {
 
 /* ── Certificações (credenciais de fornecedor) ─────────────────────── */
 .cred-earned { grid-template-columns: 150px minmax(0, 1fr) minmax(0, 300px); }
-.cred-planned { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 10px; }
+.cred-planned { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 10px; }
 @media (max-width: 900px) {
-  .cred-earned { grid-template-columns: 1fr; text-align: left; }
-  .cred-earned .cred-cert { max-width: 420px; }
+  .cred-earned { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .cred-earned .cred-body { width: 100%; max-width: 560px; }
+  .cred-earned .cred-meta, .cred-earned .cred-actions { justify-content: center; }
+  .cred-earned .cred-body p { margin-left: auto !important; margin-right: auto !important; }
+  .cred-earned .cred-cert { width: 100%; max-width: 420px; }
 }
 
 /* ── Plataformas dos certificados (faixa de logos) ─────────────────── */
@@ -186,6 +186,12 @@ body {
   border-color: var(--line) !important; background: var(--panel) !important; box-shadow: none !important;
 }
 [data-theme-root] .mod:hover { border-color: var(--line-2) !important; }
+/* Artigos: o card virou caixa com borda; texto precisa de folga interna (antes encostava na borda) */
+[data-theme-root] .writing-card { padding: 12px 12px 20px; }
+[data-theme-root] .writing-card > :not(.writing-cover):not(.modbar) { margin-left: 10px !important; margin-right: 10px !important; }
+/* o resumo não estica (senão o corte em 3 linhas mostra uma 4ª pela metade); o link desce para a base */
+[data-theme-root] .writing-excerpt { flex: none; }
+[data-theme-root] .writing-read { margin-top: auto; }
 [data-theme-root] .modbar { display: none; }
 [data-theme-root] .visual-panel, [data-theme-root] .proj-visual, [data-theme-root] .pm-visual,
 [data-theme-root] .writing-cover, [data-theme-root] .exp-plate {
@@ -252,3 +258,14 @@ body {
   [data-theme-root] .hdr-btn { height: 36px; padding: 0 11px; font-size: 13.5px; }
   [data-theme-root] .site-header > div { gap: 10px; }
 }
+
+/* Destaque do Roadmap AI Engineer: ilustração à esquerda, texto à direita; empilha no celular */
+.roadmap-feature {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px);
+  align-items: center; margin-top: 20px; padding: clamp(18px, 2.4vw, 28px);
+  border: 1px solid var(--line-2); background: var(--panel); position: relative;
+}
+.roadmap-feature-visual { height: clamp(220px, 24vw, 300px); border: 1px solid var(--line); background: var(--inset); overflow: hidden; position: relative; }
+@media (max-width: 860px) { .roadmap-feature { grid-template-columns: 1fr; } }
+.roadmap-feature-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 520px) { .roadmap-feature-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

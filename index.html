@@ -560,8 +560,22 @@
         font: 400 10px/1.4 'JetBrains Mono', monospace; letter-spacing: .24em; text-transform: uppercase; color: var(--fg-soft);
       }
       .sub-label.is-first { margin-top: 0; }
+      /* Texto do rótulo em destaque pela cor e pelo peso, sem caixa de fundo */
+      .sub-label-text {
+        display: inline-flex; align-items: center; min-width: 0;
+        font-weight: 600; font-size: 10.5px; color: var(--fg); white-space: nowrap;
+      }
+      .sub-label-rule { background: var(--line-2); }
       .sub-label-rule { flex: 1; height: 1px; background: var(--line); min-width: 24px; }
       @media (max-width: 720px) { .sub-label { margin-top: 40px; } .sub-label.is-first { margin-top: 0; } }
+      /* Celular: o rótulo longo quebra linha em vez de passar da largura da tela */
+      @media (max-width: 560px) {
+        .sub-label-text { white-space: normal; line-height: 1.5; }
+        .sub-label > a { flex-shrink: 0; }
+        .sub-label-desc { display: none; }
+      }
+      .agent-flow { height: clamp(300px, 34vw, 400px); }
+      @media (max-width: 620px) { .agent-flow { height: 560px; } }
       .stack-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; }
       .stack-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
       .stack-tile {
