@@ -1,6 +1,12 @@
 // Resumo curto de cada tecnologia da "Stack do dia a dia", mostrado no balão ao passar o mouse.
 // [pt, en]
 export const STACK_NOTES: Record<string, [string, string]> = {
+  // IA agêntica (ferramentas usadas no Secure Agentic Supply Chain e no rastro)
+  langgraph: ['Agentes como grafos de estado, com ferramentas, limite de passos e revisão humana (rastro).', 'Agents as state graphs, with tools, step limits and human review (rastro).'],
+  strands: ['SDK de agentes da AWS: orquestrador e especialista no contrato do AgentCore Runtime.', 'AWS agent SDK: orchestrator and specialist on the AgentCore Runtime contract.'],
+  bedrock: ['Modelos, AgentCore e Guardrails da AWS; microcredencial Agentic AI Demonstrated.', 'AWS models, AgentCore and Guardrails; Agentic AI Demonstrated microcredential.'],
+  a2a: ['Protocolo Agent2Agent: um agente delega tarefas a outro especialista.', 'Agent2Agent protocol: one agent delegates tasks to a specialist agent.'],
+  langfuse: ['Observabilidade de LLM: traces, custo e avaliação das execuções do agente.', 'LLM observability: traces, cost and evaluation of agent runs.'],
   // ML & MLOps
   python: ['Linguagem principal para dados, ML e back-end.', 'Main language for data, ML and back end.'],
   pytorch: ['Framework de deep learning com tensores e gradiente automático.', 'Deep learning framework with tensors and automatic gradients.'],

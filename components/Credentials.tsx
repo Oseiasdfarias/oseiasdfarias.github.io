@@ -15,6 +15,15 @@ const linkStyle: React.CSSProperties = {
   textDecoration: 'none', background: 'var(--bg)',
 };
 
+// Nome do site de verificação a partir do link (Credly para a AWS, Databricks para os badges da Databricks Academy)
+const verifierName = (url: string) => {
+  const host = new URL(url).hostname;
+  if (host.includes('credly')) return 'Credly';
+  if (host.includes('databricks')) return 'Databricks';
+  if (host.includes('claude') || host.includes('anthropic')) return 'Anthropic';
+  return host.replace(/^www\./, '');
+};
+
 /** A conquered credential: badge, details, verification and the certificate itself. */
 const Earned: React.FC<{ c: CredentialData; pt: boolean }> = ({ c, pt }) => (
   <div className="mod cred-earned" style={{
@@ -33,7 +42,7 @@ const Earned: React.FC<{ c: CredentialData; pt: boolean }> = ({ c, pt }) => (
       <p style={{ margin: '0 0 16px', fontSize: 14, lineHeight: 1.55, color: 'var(--fg-muted)', maxWidth: 560 }}>{c.description}</p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
         {c.verify && <a href={c.verify} target="_blank" rel="noopener noreferrer" style={linkStyle}>
-          <BadgeCheck size={13} /> {pt ? 'Verificar na Credly' : 'Verify on Credly'} <ArrowUpRight size={12} /></a>}
+          <BadgeCheck size={13} /> {pt ? `Verificar na ${verifierName(c.verify)}` : `Verify on ${verifierName(c.verify)}`} <ArrowUpRight size={12} /></a>}
         {c.certificate && <a href={asset(c.certificate)} target="_blank" rel="noopener noreferrer" style={linkStyle}>
           <FileText size={13} /> {pt ? 'Certificado (PDF)' : 'Certificate (PDF)'} <ArrowUpRight size={12} /></a>}
       </div>
