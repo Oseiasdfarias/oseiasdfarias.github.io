@@ -22,8 +22,6 @@ const TRUST: TrustItem[] = [
   { id: 'otensor', h: 30, word: 'Otensor', cap: ['Fundador', 'Founder'], about: ['Minha plataforma de automação IoT, com ESP32, Raspberry Pi e AWS.', 'My IoT automation platform, with ESP32, Raspberry Pi and AWS.'] },
   { id: 'piracanjuba', h: 34, cap: ['Engenharia', 'Engineering'], about: ['Indústria brasileira de laticínios.', 'Brazilian dairy company.'] },
   { id: 'dow', h: 30, cap: ['Manutenção elétrica', 'Electrical maintenance'], about: ['Multinacional química e de materiais.', 'Multinational chemicals and materials company.'] },
-  { id: 'eletrobras', h: 24, cap: ['Estágio · UHE Tucuruí', 'Intern · Tucuruí plant'], about: ['Grande empresa de energia elétrica do Brasil; estágio na usina hidrelétrica de Tucuruí.', 'A major Brazilian power utility; internship at the Tucuruí hydroelectric plant.'] },
-  { id: 'ibge', h: 28, cap: ['Pesquisa de campo', 'Field research'], about: ['Instituto Brasileiro de Geografia e Estatística, órgão oficial de estatística do país.', 'Brazilian Institute of Geography and Statistics, the official statistics agency.'] },
   { id: 'udemy', h: 26, word: 'Udemy', cap: ['Instrutor', 'Instructor'], about: ['Plataforma de cursos online, onde publiquei cursos.', 'Online course platform, where I publish courses.'] },
   { id: 'oracle-one', h: 34, cap: ['Formação · alumni', 'Training · alumni'], about: ['Oracle Next Education, programa de formação em tecnologia da Oracle com a Alura.', 'Oracle Next Education, Oracle’s tech training program with Alura.'] },
 ];
@@ -53,14 +51,15 @@ export const TrustBand: React.FC<{ lang: Language }> = ({ lang }) => {
 };
 
 // ─── Stack ────────────────────────────────────────────────────────────────────
-// As mesmas quatro frentes do Foco. Só ferramentas com logo; conceitos ficam nos chips.
+// Quatro grupos, agentes primeiro. Só ferramentas com logo; conceitos ficam nos chips.
 
 const STACK: { k: [string, string]; ids: string[] }[] = [
-  // Cada grupo vai do que mais uso e tenho mais familiaridade (pelos projetos e pela experiência) ao mais ocasional
-  { k: ['ML & MLOps', 'ML & MLOps'], ids: ['python', 'pytorch', 'mlflow', 'dvc', 'scikitlearn', 'numpy', 'pandas', 'scipy', 'jupyter', 'tensorflow', 'opencv', 'spacy', 'keras', 'apachespark', 'streamlit'] },
-  { k: ['IA, agentes & APIs', 'AI, agents & APIs'], ids: ['fastapi', 'pydantic', 'pytest', 'claude', 'mcp', 'openai', 'ollama', 'langchain', 'crewai', 'opensearch', 'elevenlabs', 'vapi', 'googlegemini', 'cursor', 'react'] },
-  { k: ['Cloud, back-end & DevOps', 'Cloud, back end & DevOps'], ids: ['aws', 'docker', 'linux', 'githubactions', 'git', 'terraform', 'uv', 'postgresql', 'redis', 'keycloak', 'nginx', 'typescript', 'astro', 'java', 'bitbucket'] },
-  { k: ['Sistemas físicos & pesquisa', 'Physical systems & research'], ids: ['matlab', 'px4', 'espressif', 'aeropendulo', 'raspberrypi', 'mqtt', 'arduino', 'latex', 'c', 'cplusplus', 'platformio', 'eclipsemosquitto', 'sqlite', 'notebooklm', 'threedotjs'] },
+  // Agentes primeiro (foco de carreira); 15 itens por grupo (três linhas de 5 no desktop),
+  // em cada grupo do que mais uso ao mais ocasional
+  { k: ['IA agêntica & LLMs', 'Agentic AI & LLMs'], ids: ['claude', 'mcp', 'a2a', 'langgraph', 'strands', 'bedrock', 'langchain', 'crewai', 'langfuse', 'opensearch', 'openai', 'ollama', 'googlegemini', 'elevenlabs', 'vapi'] },
+  { k: ['APIs, cloud & DevOps', 'APIs, cloud & DevOps'], ids: ['aws', 'fastapi', 'pydantic', 'pytest', 'docker', 'postgresql', 'redis', 'keycloak', 'terraform', 'githubactions', 'nginx', 'linux', 'git', 'uv', 'java'] },
+  { k: ['ML & MLOps (base)', 'ML & MLOps (foundation)'], ids: ['python', 'pytorch', 'mlflow', 'dvc', 'scikitlearn', 'numpy', 'pandas', 'scipy', 'jupyter', 'tensorflow', 'spacy', 'opencv', 'keras', 'apachespark', 'streamlit'] },
+  { k: ['Pesquisa & IoT', 'Research & IoT'], ids: ['matlab', 'latex', 'notebooklm', 'mqtt', 'espressif', 'raspberrypi', 'arduino', 'platformio', 'c', 'cplusplus', 'eclipsemosquitto', 'sqlite', 'px4', 'threedotjs', 'aeropendulo'] },
 ];
 
 

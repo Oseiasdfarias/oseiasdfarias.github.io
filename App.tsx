@@ -24,6 +24,7 @@ const Aeropendulo3D = React.lazy(() => import('./components/Aeropendulo3D').then
 import { ProjectDiagram } from './components/ProjectDiagram';
 import { Certifications } from './components/Certifications';
 import { HeroNeural } from './components/HeroNeural';
+import { AgentFlow } from './components/AgentFlow';
 import { GithubActivity } from './components/GithubActivity';
 import { MediumPosts } from './components/MediumPosts';
 import { TrustBand, StackGrid } from './components/BrandSections';
@@ -143,20 +144,6 @@ const LiveDot: React.FC<{ color?: string }> = ({ color = 'var(--accent)' }) => (
     background: color, display: 'inline-block',
     animation: 'livedot 2s ease-out infinite',
   }} />
-);
-
-// ─── Otensor mark ─────────────────────────────────────────────────────────────
-
-const OtensorMark: React.FC<{ size?: number }> = ({ size = 22 }) => (
-  <svg width={size} height={size} viewBox="0 0 380 380" style={{ flexShrink: 0 }} aria-hidden="true">
-    <circle cx="190" cy="190" r="181" fill="none" stroke="var(--accent-2)" strokeWidth="18" />
-    <rect x="182" y="122" width="16" height="30" rx="4" fill="var(--accent-2)" />
-    <rect x="182" y="226" width="16" height="30" rx="4" fill="var(--accent-2)" />
-    <rect x="226" y="182" width="30" height="16" rx="4" fill="var(--accent-2)" />
-    <rect x="122" y="182" width="30" height="16" rx="4" fill="var(--accent-2)" />
-    <rect x="159" y="159" width="62" height="62" rx="9" fill="none" stroke="var(--accent-2)" strokeWidth="10" />
-    <circle cx="190" cy="190" r="11" fill="var(--accent-2)" />
-  </svg>
 );
 
 // ─── Section header ───────────────────────────────────────────────────────────
@@ -394,6 +381,11 @@ const App: React.FC = () => {
 
   const content    = translations[lang];
   const projects   = getProjects(lang);
+  // A animação do topo ilustra o Secure Agentic Supply Chain: o clique abre o projeto
+  const openAgenticProject = () => {
+    const i = projects.findIndex(p => p.id === 'secure-agentic-supply-chain');
+    if (i >= 0) setActiveProj(i);
+  };
   const experience = getExperience(lang);
   const education  = getEducation(lang);
   const research   = getResearch(lang);
@@ -776,7 +768,7 @@ const App: React.FC = () => {
                 </div>
                 <div style={{ display: 'grid', gap: 3, ...mono(11.5, { color: 'var(--fg-soft)' }) }}>
                   <div><span>ROLE&nbsp;/ </span><span style={{ color: 'var(--fg-muted)' }}>{pt ? 'AGENTIC AI · ARQUITETURA DE IA · ML' : 'AGENTIC AI · AI ARCHITECTURE · ML'}</span></div>
-                  <div><span>STACK/ </span><span style={{ color: 'var(--fg-muted)' }}>PYTHON · AWS · PYTORCH · FASTAPI</span></div>
+                  <div><span>STACK/ </span><span style={{ color: 'var(--fg-muted)' }}>PYTHON · BEDROCK · MCP · LANGGRAPH</span></div>
                   <div><span>LOC&nbsp;&nbsp;/ </span><span style={{ color: 'var(--fg-muted)' }}>{content.hero.location}</span></div>
                 </div>
               </div>
@@ -792,26 +784,6 @@ const App: React.FC = () => {
               }}>
               {content.hero.lede}
             </motion.p>
-
-            {/* Building — projeto atual em destaque */}
-            <motion.a
-              href="https://docs.otensor.com.br"
-              target="_blank"
-              rel="noreferrer"
-              initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.24, ease: [0.2, 0.7, 0.2, 1] }}
-              style={{
-                display: 'inline-flex', alignItems: 'center', gap: 10,
-                textDecoration: 'none', width: 'fit-content',
-                borderTop: '1px solid var(--line)', paddingTop: 12,
-                marginBottom: 'clamp(12px,2.5vh,26px)',
-                ...mono(12, { letterSpacing: '.04em' }),
-              }}>
-              <OtensorMark />
-              <span style={{ color: 'var(--fg-soft)', letterSpacing: '.14em' }}>{pt ? 'CONSTRUINDO' : 'BUILDING'}</span>
-              <span style={{ color: 'var(--accent-2)', fontWeight: 600 }}>Otensor IoT</span>
-              <span className="building-url" style={{ color: 'var(--fg-soft)' }}>— docs.otensor.com.br</span>
-            </motion.a>
 
             {/* CTAs */}
             <motion.div
@@ -925,6 +897,25 @@ const App: React.FC = () => {
           borderBottom: '1px solid var(--line)',
         }}>
           <SectionHeader num="§02" title={content.projects.title} subtitle={content.projects.subtitle} />
+
+          {/* Fluxograma animado do projeto principal, no estilo da rede neural do topo */}
+          <FadeIn>
+            <figure className="agent-flow-fig" style={{ margin: '0 0 clamp(28px,4vw,44px)' }}>
+              <AgentFlow dark={darkMode} lang={lang} />
+              <figcaption style={{
+                display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12,
+                borderTop: '1px solid var(--line)', paddingTop: 12, marginTop: 8,
+              }}>
+                <span style={mono(11.5, { color: 'var(--fg-soft)', letterSpacing: '.04em' })}>
+                  {pt ? 'FIG.02 — COMO MEUS AGENTES TRABALHAM · SEGURANÇA NA ARQUITETURA, NÃO NO PROMPT'
+                      : 'FIG.02 — HOW MY AGENTS WORK · SECURITY IN THE ARCHITECTURE, NOT IN THE PROMPT'}
+                </span>
+                <button type="button" className="btn" onClick={openAgenticProject}>
+                  Secure Agentic Supply Chain <ArrowRight size={14} />
+                </button>
+              </figcaption>
+            </figure>
+          </FadeIn>
 
           <div className="projects-grid">
             {projects.map((proj, i) => (
@@ -1124,7 +1115,7 @@ const App: React.FC = () => {
           borderBottom: '1px solid var(--line)',
         }}>
           <SectionHeader num="§05" title={content.nav.credentials}
-            subtitle={pt ? 'AWS · ANTHROPIC · EXAMES DE FORNECEDOR' : 'AWS · ANTHROPIC · VENDOR EXAMS'} />
+            subtitle={pt ? 'AWS · DATABRICKS · ANTHROPIC' : 'AWS · DATABRICKS · ANTHROPIC'} />
           <Credentials items={credentials} lang={lang} />
         </section>
 
@@ -1254,10 +1245,20 @@ const App: React.FC = () => {
           <SectionHeader
             num="§09"
             title={pt ? 'Onde estou online' : 'Find me online'}
-            subtitle={pt ? '[ 04 CANAIS ]' : '[ 04 CHANNELS ]'}
+            subtitle={pt ? '[ 05 CANAIS ]' : '[ 05 CHANNELS ]'}
           />
           <div className="community-grid">
             {([
+              {
+                platform: 'Roadmap AI Engineer',
+                handle:   pt ? '55 tópicos' : '55 topics',
+                href:     'https://oseiasdfarias.github.io/roadmap-ai-engineer/',
+                tag:      pt ? 'GUIA' : 'GUIDE',
+                desc: pt
+                  ? 'Roadmap aberto de AI Engineer em português, com estudo e carreira lado a lado: 4 níveis, 5 fases e 55 tópicos com resumo e fontes verificadas.'
+                  : 'An open AI Engineer roadmap in Portuguese, with study and career side by side: 4 levels, 5 phases and 55 topics with summaries and verified sources.',
+                cta: pt ? 'Abrir roadmap' : 'Open roadmap',
+              },
               {
                 platform: 'YouTube',
                 handle:   '@otensor',
