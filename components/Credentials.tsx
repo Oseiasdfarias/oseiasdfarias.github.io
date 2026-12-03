@@ -33,14 +33,14 @@ const Earned: React.FC<{ c: CredentialData; pt: boolean }> = ({ c, pt }) => (
     <span className="modbar" />
     {c.badge && <img src={asset(c.badge)} alt={`${c.title} badge`} width={150} height={150}
       style={{ width: 150, height: 150, objectFit: 'contain', justifySelf: 'center' }} loading="lazy" />}
-    <div>
-      <div style={{ fontFamily: MONO, fontSize: 11, color: 'var(--accent)', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 6 }}>
+    <div className="cred-body">
+      <div className="cred-meta" style={{ fontFamily: MONO, fontSize: 11, color: 'var(--accent)', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 6 }}>
         <BadgeCheck size={14} /> {pt ? 'Conquistada' : 'Earned'} · {c.date} · {c.level}
       </div>
       <h3 style={{ margin: '0 0 4px', fontSize: 22, fontWeight: 500, letterSpacing: '-.02em', lineHeight: 1.2 }}>{c.title}</h3>
       <div style={{ fontFamily: MONO, fontSize: 11, color: 'var(--fg-soft)', marginBottom: 12 }}>{c.issuer}</div>
       <p style={{ margin: '0 0 16px', fontSize: 14, lineHeight: 1.55, color: 'var(--fg-muted)', maxWidth: 560 }}>{c.description}</p>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+      <div className="cred-actions" style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
         {c.verify && <a href={c.verify} target="_blank" rel="noopener noreferrer" style={linkStyle}>
           <BadgeCheck size={13} /> {pt ? `Verificar na ${verifierName(c.verify)}` : `Verify on ${verifierName(c.verify)}`} <ArrowUpRight size={12} /></a>}
         {c.certificate && <a href={asset(c.certificate)} target="_blank" rel="noopener noreferrer" style={linkStyle}>
