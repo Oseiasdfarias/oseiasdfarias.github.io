@@ -943,6 +943,55 @@ const App: React.FC = () => {
             ))}
           </div>
 
+          {/* Destaque: Roadmap AI Engineer, conteúdo aberto que mantenho (card largo abaixo dos projetos) */}
+          <FadeIn>
+            <article className="mod roadmap-feature">
+              <span className="modbar" />
+              <div className="visual-panel roadmap-feature-visual">
+                <ProjectVisual id="roadmap-ai-engineer" lang={lang} />
+              </div>
+              <div className="roadmap-feature-body">
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10, marginBottom: 14 }}>
+                  <span className="badge">{pt ? 'CONTEÚDO ABERTO' : 'OPEN CONTENT'}</span>
+                  <span style={mono(11, { color: 'var(--fg-soft)', display: 'inline-flex', alignItems: 'center', gap: 6 })}>
+                    <span className="status-dot" /> {pt ? 'no ar · oseiasdfarias.github.io/roadmap-ai-engineer' : 'live · oseiasdfarias.github.io/roadmap-ai-engineer'}
+                  </span>
+                </div>
+                <h3 style={serif('clamp(26px,3vw,36px)' as unknown as number, 500, { margin: '0 0 12px', letterSpacing: '-.025em', lineHeight: 1.08 })}>
+                  Roadmap AI Engineer
+                </h3>
+                <p style={{ margin: '0 0 20px', fontSize: 15.5, lineHeight: 1.6, color: 'var(--fg-muted)', maxWidth: 560 }}>
+                  {pt
+                    ? 'Roadmap aberto, em português, para quem quer chegar a AI Engineer: estudo e carreira lado a lado, com linha do tempo em meses, 5 projetos de portfólio em camadas e dicas de estágio, currículo, LinkedIn e entrevistas. Cada tópico tem resumo completo e fontes verificadas; o progresso fica salvo no navegador.'
+                    : 'An open roadmap, in Portuguese, for anyone aiming at AI Engineer: study and career side by side, with a timeline in months, 5 layered portfolio projects and tips on internships, résumé, LinkedIn and interviews. Every topic has a full summary and verified sources; progress is saved in the browser.'}
+                </p>
+                <div className="pm-metrics roadmap-feature-metrics" style={{ marginBottom: 20, borderBottom: 'none' }}>
+                  {[
+                    { v: '4',  l: pt ? 'níveis' : 'levels' },
+                    { v: '5',  l: pt ? 'fases de carreira' : 'career phases' },
+                    { v: '55', l: pt ? 'tópicos e dicas' : 'topics and tips' },
+                    { v: '69', l: pt ? 'textos revisados' : 'reviewed texts' },
+                  ].map(m => (
+                    <div key={m.l}>
+                      <div style={mono(24, { color: 'var(--fg)', fontWeight: 500 })}>{m.v}</div>
+                      <div style={caps(8.5, { letterSpacing: '.14em', marginTop: 4 })}>{m.l}</div>
+                    </div>
+                  ))}
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                  <a href="https://oseiasdfarias.github.io/roadmap-ai-engineer/" target="_blank" rel="noreferrer"
+                    className="btn btn-primary" style={{ height: 42, padding: '0 20px', fontSize: 14 }}>
+                    {pt ? 'Abrir o roadmap' : 'Open the roadmap'} <ArrowUpRight size={15} />
+                  </a>
+                  <a href="https://github.com/Oseiasdfarias/roadmap-ai-engineer" target="_blank" rel="noreferrer"
+                    className="btn" style={{ height: 42, padding: '0 20px', fontSize: 14 }}>
+                    GitHub <ArrowUpRight size={15} />
+                  </a>
+                </div>
+              </div>
+            </article>
+          </FadeIn>
+
           <FadeIn>
             <div style={{ marginTop: 24 }}>
               <a href="https://github.com/oseiasdfarias" target="_blank" rel="noreferrer"
@@ -1245,20 +1294,10 @@ const App: React.FC = () => {
           <SectionHeader
             num="§09"
             title={pt ? 'Onde estou online' : 'Find me online'}
-            subtitle={pt ? '[ 05 CANAIS ]' : '[ 05 CHANNELS ]'}
+            subtitle={pt ? '[ 04 CANAIS ]' : '[ 04 CHANNELS ]'}
           />
           <div className="community-grid">
             {([
-              {
-                platform: 'Roadmap AI Engineer',
-                handle:   pt ? '55 tópicos' : '55 topics',
-                href:     'https://oseiasdfarias.github.io/roadmap-ai-engineer/',
-                tag:      pt ? 'GUIA' : 'GUIDE',
-                desc: pt
-                  ? 'Roadmap aberto de AI Engineer em português, com estudo e carreira lado a lado: 4 níveis, 5 fases e 55 tópicos com resumo e fontes verificadas.'
-                  : 'An open AI Engineer roadmap in Portuguese, with study and career side by side: 4 levels, 5 phases and 55 topics with summaries and verified sources.',
-                cta: pt ? 'Abrir roadmap' : 'Open roadmap',
-              },
               {
                 platform: 'YouTube',
                 handle:   '@otensor',
