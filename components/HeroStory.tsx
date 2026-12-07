@@ -188,7 +188,7 @@ export const HeroStory: React.FC<{ lang: Language }> = ({ lang }) => {
             <rect x="14" y="127" width="204" height="19" fill="var(--node)" stroke="var(--line-2)" />
             <text x="22" y="139.8" fontFamily={MONO} fontSize="8.8" fill="var(--fg-muted)">{L.q}</text>
             {answerLines.map((ln, i) => (
-              <text key={i} x="14" y={161 + i * 13} fontFamily="'Plus Jakarta Sans', sans-serif" fontSize="10" fill="var(--fg)">
+              <text key={i} x="14" y={161 + i * 13} fontFamily="'Space Grotesk', sans-serif" fontSize="10" fill="var(--fg)">
                 {i === 0 && <tspan fill="var(--accent)">▸ </tspan>}{ln}
                 {i === answerLines.length - 1 && typed < 1 && step === 2 && <tspan fill="var(--accent)" opacity={t % 4 < 2 ? 1 : 0}>▍</tspan>}
               </text>
@@ -211,7 +211,7 @@ export const HeroStory: React.FC<{ lang: Language }> = ({ lang }) => {
         <text x="334" y="120" fontFamily={MONO} fontSize="8.5" fill="var(--fg-soft)" letterSpacing="1.2">{L.status}</text>
         <circle cx="342" cy="140" r="6" fill={stateColor} style={{ transition: 'fill .4s' }} />
         <circle cx="342" cy="140" r="11" fill="none" stroke={stateColor} strokeOpacity="0.35" />
-        <text x="358" y="144.5" fontFamily="'Plus Jakarta Sans', sans-serif" fontSize="14" fontWeight="600" fill="var(--fg)">{stateLabel}</text>
+        <text x="358" y="144.5" fontFamily="'Space Grotesk', sans-serif" fontSize="14" fontWeight="600" fill="var(--fg)">{stateLabel}</text>
         {L.actions.map((act, i) => (
           <text key={i} x="334" y={166 + i * 12} fontFamily={MONO} fontSize="8.5"
             fill={i <= step ? 'var(--fg-muted)' : 'var(--fg-soft)'} opacity={i <= step ? 1 : 0.35}>

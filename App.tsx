@@ -97,7 +97,7 @@ const LIGHT: CSSProperties = {
 
 // Rótulo em caixa alta com tracking largo (estilo "CLAUDE CODE TIP")
 const caps = (size = 10.5, extra?: CSSProperties): CSSProperties => ({
-  fontFamily: "'Inter', -apple-system, sans-serif",
+  fontFamily: "'Space Grotesk', -apple-system, sans-serif",
   fontSize: size + 1.5, fontWeight: 500,
   textTransform: 'uppercase', letterSpacing: '.08em',
   color: 'var(--fg-soft)',
@@ -107,14 +107,14 @@ const caps = (size = 10.5, extra?: CSSProperties): CSSProperties => ({
 // ─── Typography helpers ───────────────────────────────────────────────────────
 
 const mono = (size: number | string = 12, extra?: CSSProperties): CSSProperties => ({
-  fontFamily: "'Inter', -apple-system, sans-serif",
+  fontFamily: "'Space Grotesk', -apple-system, sans-serif",
   fontVariantNumeric: 'tabular-nums',
   fontSize: (typeof size === 'number' ? size + 1 : size) as number,
   ...extra,
 });
 
 const serif = (size: number | string = 16, weight = 500, extra?: CSSProperties): CSSProperties => ({
-  fontFamily: "'Source Serif 4', Georgia, serif",
+  fontFamily: "'Space Grotesk', sans-serif",
   fontSize: size as number,
   fontWeight: weight,
   letterSpacing: '-0.02em',
@@ -551,7 +551,7 @@ const App: React.FC = () => {
       background: 'var(--bg)',
       color: 'var(--fg)',
       minHeight: '100vh',
-      fontFamily: "'Inter', -apple-system, sans-serif",
+      fontFamily: "'Space Grotesk', -apple-system, sans-serif",
       WebkitFontSmoothing: 'antialiased',
       position: 'relative', isolation: 'isolate',
     }}>

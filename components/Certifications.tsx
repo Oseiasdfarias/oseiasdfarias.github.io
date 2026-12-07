@@ -22,7 +22,7 @@ const MONTHS_EN: Record<string, string> = {
   jan: 'Jan', fev: 'Feb', mar: 'Mar', abr: 'Apr', mai: 'May', jun: 'Jun',
   jul: 'Jul', ago: 'Aug', set: 'Sep', out: 'Oct', nov: 'Nov', dez: 'Dec',
 };
-const MONO = "'Inter', -apple-system, sans-serif";  // labels in sans (warm editorial style)
+const MONO = "'Space Grotesk', -apple-system, sans-serif";  // labels in sans (warm editorial style)
 
 export const Certifications: React.FC<{ certs: CertificationData[]; lang: Language }> = ({ certs, lang }) => {
   const pt = lang === 'pt';

@@ -169,10 +169,10 @@ body {
    Editorial layer (black & white): paper, serif titles, soft cards.
    Every selector starts at [data-theme-root] so it wins over the base rules.
    ═══════════════════════════════════════════════════════════════════════ */
-[data-theme-root] { font-family: 'Inter', -apple-system, sans-serif; }
+[data-theme-root] { font-family: 'Space Grotesk', -apple-system, sans-serif; }
 [data-theme-root] .display,
 [data-theme-root] h1, [data-theme-root] h2, [data-theme-root] h3 {
-  font-family: 'Source Serif 4', Georgia, serif !important; font-weight: 500 !important; letter-spacing: -.015em !important;
+  font-family: 'Space Grotesk', sans-serif !important; font-weight: 500 !important; letter-spacing: -.015em !important;
 }
 [data-theme-root] .display { line-height: 1.05 !important; }
 
@@ -202,18 +202,18 @@ body {
   border-radius: 10px !important; box-shadow: none !important;
 }
 [data-theme-root] .stack-tile, [data-theme-root] .cert-card, [data-theme-root] .cert-platform { background: var(--panel) !important; }
-[data-theme-root] .tech-tag { border-radius: 6px !important; font-family: 'Inter', sans-serif !important; font-size: 11.5px !important; }
+[data-theme-root] .tech-tag { border-radius: 6px !important; font-family: 'Space Grotesk', sans-serif !important; font-size: 11.5px !important; }
 [data-theme-root] .stack-tile:hover, [data-theme-root] .pv-logo:hover, [data-theme-root] a.cert-card:hover { box-shadow: none !important; }
 
 /* buttons: rounded, ink on cream */
-[data-theme-root] .btn { border-radius: 10px !important; box-shadow: none !important; font-family: 'Inter', sans-serif !important; }
+[data-theme-root] .btn { border-radius: 10px !important; box-shadow: none !important; font-family: 'Space Grotesk', sans-serif !important; }
 [data-theme-root] .btn-primary { background: var(--fg) !important; color: var(--bg) !important; border-color: var(--fg) !important; }
 [data-theme-root] .btn-primary svg { color: var(--bg) !important; }
 [data-theme-root] .btn-primary:hover { background: var(--accent-2) !important; border-color: var(--accent-2) !important; color: var(--bg) !important; }
 
 /* navigation: sans, sentence-like, quieter */
 [data-theme-root] .nav-item, [data-theme-root] .side-index-item {
-  font-family: 'Inter', sans-serif !important; letter-spacing: .01em !important; text-transform: none !important; font-size: 13.5px !important;
+  font-family: 'Space Grotesk', sans-serif !important; letter-spacing: .01em !important; text-transform: none !important; font-size: 13.5px !important;
 }
 [data-theme-root] header { box-shadow: none !important; }
 
@@ -223,24 +223,24 @@ body {
 [data-theme-root] .hero-photo { border-radius: 16px; box-shadow: none !important; }
 [data-theme-root] .proj-card:focus-visible { box-shadow: 0 0 0 2px var(--accent) !important; }
 [data-theme-root] .proj-more, [data-theme-root] .cert-platform, [data-theme-root] .cert-chip,
-[data-theme-root] .psi-toggle { font-family: 'Inter', sans-serif !important; letter-spacing: .01em !important; font-size: 12.5px !important; }
+[data-theme-root] .psi-toggle { font-family: 'Space Grotesk', sans-serif !important; letter-spacing: .01em !important; font-size: 12.5px !important; }
 [data-theme-root] .cert-chip { border-radius: 999px !important; }
 
 /* ── Header (Anthropic-like: one calm bar, sans links, solid primary) ── */
 [data-theme-root] .site-header { box-shadow: none !important; }
-[data-theme-root] .logo-mark { font: 600 11px 'Inter', sans-serif; letter-spacing: .06em; width: 26px; height: 26px; display: grid; place-items: center;
+[data-theme-root] .logo-mark { font: 600 11px 'Space Grotesk', sans-serif; letter-spacing: .06em; width: 26px; height: 26px; display: grid; place-items: center;
   border-radius: 7px; background: var(--fg); color: var(--bg); }
 [data-theme-root] .site-nav { display: flex; align-items: center; gap: 2px; }
 [data-theme-root] .site-nav .nav-item { position: relative; padding: 8px 10px !important; border-radius: 8px; color: var(--fg-muted) !important;
-  font: 400 14px 'Inter', sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; background: none !important;
+  font: 400 14px 'Space Grotesk', sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; background: none !important;
   white-space: nowrap; transition: color .2s, background .2s; }
 [data-theme-root] .site-nav .nav-item:hover { color: var(--fg) !important; background: var(--inset) !important; }
 [data-theme-root] .site-nav .nav-item.is-active { color: var(--fg) !important; font-weight: 500 !important; }
 [data-theme-root] .hdr-ghost { display: inline-flex; align-items: center; justify-content: center; height: 36px; min-width: 36px; padding: 0 8px;
-  border: 0; border-radius: 8px; background: none; color: var(--fg-muted); font: 500 13px 'Inter', sans-serif; cursor: pointer; }
+  border: 0; border-radius: 8px; background: none; color: var(--fg-muted); font: 500 13px 'Space Grotesk', sans-serif; cursor: pointer; }
 [data-theme-root] .hdr-ghost:hover { background: var(--inset); color: var(--fg); }
 [data-theme-root] .hdr-btn { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 8px;
-  border: 1px solid var(--line-2); background: transparent; color: var(--fg); font: 500 14px 'Inter', sans-serif; text-decoration: none; cursor: pointer;
+  border: 1px solid var(--line-2); background: transparent; color: var(--fg); font: 500 14px 'Space Grotesk', sans-serif; text-decoration: none; cursor: pointer;
   white-space: nowrap; transition: background .2s, border-color .2s; }
 [data-theme-root] .hdr-btn:hover { background: var(--inset); }
 [data-theme-root] .hdr-solid { background: var(--fg); color: var(--bg) !important; border-color: var(--fg); }
@@ -250,9 +250,9 @@ body {
 [data-theme-root] .mobile-nav-drawer { width: 100%; align-self: stretch; background: var(--bg); }
 [data-theme-root] .mobile-nav-drawer > div { max-width: 1240px; margin: 0 auto; }
 [data-theme-root] .drawer-item { display: flex; align-items: baseline; gap: 14px; padding: 13px 4px !important; border-bottom: 1px solid var(--line);
-  font: 400 18px 'Source Serif 4', Georgia, serif !important; letter-spacing: -.01em; color: var(--fg-muted) !important; text-decoration: none;
+  font: 400 18px 'Space Grotesk', sans-serif !important; letter-spacing: -.01em; color: var(--fg-muted) !important; text-decoration: none;
   text-transform: none !important; background: none !important; border-radius: 0 !important; }
-[data-theme-root] .drawer-item span:first-child { font: 400 12px 'Inter', sans-serif !important; color: var(--fg-soft) !important; }
+[data-theme-root] .drawer-item span:first-child { font: 400 12px 'Space Grotesk', sans-serif !important; color: var(--fg-soft) !important; }
 [data-theme-root] .drawer-item.is-active, [data-theme-root] .drawer-item:hover { color: var(--fg) !important; }
 @media (max-width: 480px) {
   [data-theme-root] .hdr-btn { height: 36px; padding: 0 11px; font-size: 13.5px; }

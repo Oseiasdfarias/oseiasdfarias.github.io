@@ -18,7 +18,7 @@ type GithubData = {
 };
 
 const MONO = "'JetBrains Mono', 'IBM Plex Mono', monospace";
-const SANS = "'Plus Jakarta Sans', -apple-system, sans-serif";
+const SANS = "'Space Grotesk', -apple-system, sans-serif";
 const caps = (size: number, extra?: CSSProperties): CSSProperties => ({
   fontFamily: SANS, fontSize: size, fontWeight: 500, textTransform: 'uppercase',
   letterSpacing: '.24em', color: 'var(--fg-soft)', ...extra,
