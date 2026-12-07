@@ -194,9 +194,13 @@ body {
 [data-theme-root] .writing-read { margin-top: auto; }
 [data-theme-root] .modbar { display: none; }
 [data-theme-root] .visual-panel, [data-theme-root] .proj-visual, [data-theme-root] .pm-visual,
-[data-theme-root] .writing-cover, [data-theme-root] .exp-plate {
+[data-theme-root] .writing-cover {
   border-radius: 12px !important; box-shadow: none !important; background: var(--inset) !important;
 }
+/* Experience and education logos sit on the page with no plate, like "Where I've worked". */
+[data-theme-root] .exp-plate { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: none !important; }
+/* Period and logo share one centred column (on mobile the period stays a plain line above the text). */
+@media (min-width: 641px) { [data-theme-root] .experience-period { display: flex; flex-direction: column; align-items: center; width: 176px; text-align: center; } }
 [data-theme-root] .stack-tile, [data-theme-root] .pv-logo, [data-theme-root] .cert-card,
 [data-theme-root] .cert-platform, [data-theme-root] .chip, [data-theme-root] .tech-tag {
   border-radius: 10px !important; box-shadow: none !important;
