@@ -198,7 +198,7 @@ export const getResearch = (lang: Language): ResearchData[] => [
       img:    "logos/labs/idra.webp",
       imgPos: "center 18%",
       name:   "IDRA",
-      full:   lang === 'pt' ? "Grupo de pesquisa em antifragilidade artificial · UFABC" : "Artificial antifragility research group · UFABC",
+      full:   lang === 'pt' ? "Inteligência em Diagnóstico e Reconfiguração para Antifragilidade" : "Intelligent Diagnosis and Reconfiguration for Antifragility",
       line:   lang === 'pt' ? "Agentes LLM e Controle Autônomo" : "LLM Agents and Autonomous Control",
       note:   lang === 'pt' ? "Projeto financiado pela AFOSR (Força Aérea dos EUA)" : "Funded by the U.S. Air Force Office of Scientific Research",
     },
