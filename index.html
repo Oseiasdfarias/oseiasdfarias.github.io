@@ -521,13 +521,13 @@
       .theme-dark .brand-mono.brand-dark:hover .brand-mask, .theme-dark .brand-host:hover .brand-mono.brand-dark .brand-mask { background: var(--fg); }
       .brand-image:hover img, .brand-host:hover .brand-image img { opacity: 1; }
       .brand-image:hover .brand-mask, .brand-host:hover .brand-image .brand-mask { opacity: 0; }
-      /* Logos coloridos escuros não leem sobre o fundo escuro: no hover ganham uma placa clara */
-      .theme-dark .brand-image::before {
+      /* Só os logos com partes pretas (brands.ts: plate) ganham placa clara no hover do tema escuro */
+      .theme-dark .brand-plate::before {
         content: ""; position: absolute; inset: -6px -8px; border-radius: 0; background: #f4f4f1; opacity: 0; transition: opacity .35s;
       }
-      .theme-dark .brand-image:hover::before, .theme-dark .brand-host:hover .brand-image::before { opacity: 1; }
+      .theme-dark .brand-plate:hover::before, .theme-dark .brand-host:hover .brand-plate::before { opacity: 1; }
       .theme-dark .brand-image img { position: relative; }
-      @media (prefers-reduced-motion: reduce) { .brand, .brand img, .brand-mask, .brand-image::before { transition: none; } }
+      @media (prefers-reduced-motion: reduce) { .brand, .brand img, .brand-mask, .brand-plate::before { transition: none; } }
 
       /* ── Faixa "Onde atuei" ── */
       .trust-band { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: start; gap: 30px 20px; }
@@ -678,7 +678,7 @@
   }
 }
 </script>
-    <script type="module" crossorigin src="/assets/index-BgCnHYHL.js"></script>
+    <script type="module" crossorigin src="/assets/index-DjegxEl4.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-CGzF9WmK.css">
   </head>
   <body>
