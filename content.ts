@@ -195,6 +195,7 @@ export const getResearch = (lang: Language): ResearchData[] => [
       : "Autonomous supervision of a buck converter with LLM agents (CrewAI): the agents diagnose the fault and specify the control recipe, while gain computation, the safety gate and the verdict stay deterministic. A RAG-style case memory (PostgreSQL with pgvector) reuses validated recipes and cut LLM calls by 76%. The Simulink plant, in software-in-the-loop, detects the fault with an unscented Kalman filter and CUSUM; 169 episodes, none unstable.",
     tags: ["Python", "LLM agents", "RAG", "pgvector", lang === 'pt' ? "Filtro de Kalman" : "Kalman filter", "CUSUM", "Simulink"],
     lab: {
+      label:  lang === 'pt' ? "Projeto de pesquisa" : "Research project",
       img:    "logos/labs/idra.webp",
       imgPos: "center 18%",
       name:   "IDRA",
