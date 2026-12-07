@@ -1,8 +1,9 @@
 // Gerado a partir da Simple Icons (CC0), Devicon (MIT) e dos arquivos oficiais das instituições.
 // kind "mono": o arquivo vira silhueta (máscara CSS) e ganha a cor da marca no hover.
 // kind "image": silhueta no tom do texto; no hover aparece a imagem original.
+// plate: logo com partes pretas; no tema escuro ganha placa clara no hover.
 // dark: cor da marca escura demais para o tema escuro; o hover usa a cor do texto.
-export type Brand = { name: string; src: string; hex: string; kind: "mono" | "image"; dark?: boolean };
+export type Brand = { name: string; src: string; hex: string; kind: "mono" | "image"; dark?: boolean; plate?: boolean };
 
 export const BRANDS: Record<string, Brand> = {
   'python': { name: "Python", src: 'logos/tech/python.svg', hex: '#3776AB', kind: 'mono' },
@@ -64,8 +65,12 @@ export const BRANDS: Record<string, Brand> = {
   'ufabc': { name: "UFABC", src: 'logos/ufabc.png', hex: '#006633', kind: 'image' },
   // Brasão branco oficial (ascom.ufpa.br), com fundo transparente: vira silhueta nos dois temas
   'ufpa': { name: "UFPA", src: 'logos/org/ufpa-brasao.webp', hex: '#1E3A8A', kind: 'mono', dark: true },
-  'ifpa': { name: "IFPA", src: 'logos/instituto_federal.webp', hex: '#2F9E41', kind: 'image' },
-  'ifma': { name: "IFMA", src: 'logos/instituto_federal.webp', hex: '#2F9E41', kind: 'image' },
+  // Hidra do grupo de antifragilidade (UFABC), com o fundo creme removido
+  'idra': { name: "IDRA · UFABC", src: 'logos/org/idra.webp', hex: '#2BA88A', kind: 'image' },
+  // Lince do avatar oficial (linceufpa.github.io), recortado do fundo
+  'lince': { name: "LINCE · UFPA", src: 'logos/org/lince.webp', hex: '#1F8A94', kind: 'mono' },
+  'ifpa': { name: "IFPA", src: 'logos/instituto_federal.webp', hex: '#2F9E41', kind: 'image', plate: true },
+  'ifma': { name: "IFMA", src: 'logos/instituto_federal.webp', hex: '#2F9E41', kind: 'image', plate: true },
   'oracle-one': { name: "Oracle ONE", src: 'logos/oracle_one.png', hex: '#C74634', kind: 'image' },
   'alumnione': { name: "AlumniONE BR", src: 'logos/alumnione-br.webp', hex: '#C74634', kind: 'image' },
   'verzel': { name: "Verzel", src: 'logos/org/verzel.svg', hex: '#7D72FF', kind: 'mono' },
