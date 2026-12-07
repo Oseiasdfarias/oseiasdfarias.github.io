@@ -594,7 +594,7 @@ const VISUALS: Record<string, { art: React.FC<ArtProps>; stack: string[] }> = {
   'rastro':            { art: Rastro,    stack: ['python', 'fastapi', 'postgresql', 'redis', 'docker', 'googlegemini'] },
   'fraud-detection':   { art: Fraud,     stack: ['python', 'mlflow', 'fastapi', 'aws', 'docker'] },
   'research:ufabc':    { art: Buck,      stack: ['ufabc', 'afosr', 'python', 'crewai', 'matlab'] },
-  'research:ufpa':     { art: Inverter,  stack: ['ufpa', 'python', 'pytorch', 'matlab', 'scipy'] },
+  'research:ufpa':     { art: Inverter,  stack: ['ufpa', 'lince', 'python', 'pytorch', 'matlab', 'scipy'] },
 };
 
 export const hasProjectVisual = (id?: string) => !!id && id in VISUALS;
@@ -623,7 +623,7 @@ export const ProjectVisual: React.FC<{ id: string; lang: Language }> = ({ id, la
       <div className="pv-stack">
         {v.stack.map(b => (
           <span key={b} className="logo-box pv-logo brand-host">
-            <BrandMark id={b} height={({ aws: 16, ufabc: 22, ufpa: 22, afosr: 16 } as Record<string, number>)[b] ?? 18} maxWidth={24} />
+            <BrandMark id={b} height={({ aws: 16, ufabc: 22, ufpa: 22, lince: 22, afosr: 16 } as Record<string, number>)[b] ?? 18} maxWidth={24} />
           </span>
         ))}
       </div>

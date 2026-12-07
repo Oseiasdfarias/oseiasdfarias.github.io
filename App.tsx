@@ -36,6 +36,7 @@ import { SubLabel } from './components/SubLabel';
 import { Highlights } from './components/Highlights';
 import { TAG_NOTES } from './components/tagNotes';
 import { ProjectVisual, hasProjectVisual } from './components/ProjectVisual';
+import { LabCard } from './components/LabCard';
 
 // ─── Theme tokens: black & white editorial ──────────────────────────────────
 // Light (default): off-white paper and ink. Dark: true black and white. No accent colour:
@@ -1084,12 +1085,14 @@ const App: React.FC = () => {
                 initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.6, delay: i * 0.08, ease: [0.2, 0.7, 0.2, 1] }}
-                style={{ display: 'flex', flexDirection: 'column' }}
+                // subgrid: as 7 faixas (data, diagrama, título, instituição, texto, laboratório, tags)
+                // são compartilhadas entre os cards, então cada parte começa na mesma altura
+                style={{ display: 'grid', gridRow: 'span 7', gridTemplateRows: 'subgrid', rowGap: 0 }}
               >
                 <div className="mod" style={{
                   border: '1px solid var(--line)', borderRadius: 0,
                   background: 'var(--panel)', padding: '24px 22px',
-                  display: 'flex', flexDirection: 'column', flex: 1,
+                  display: 'grid', gridRow: 'span 7', gridTemplateRows: 'subgrid', rowGap: 0,
                 }}>
                   <span className="modbar" />
                   <div style={{
@@ -1122,10 +1125,11 @@ const App: React.FC = () => {
 
                   <h3 style={serif(19, 500, { margin: '0 0 6px', lineHeight: 1.2 })}>{r.title}</h3>
                   <p style={mono(11.5, { color: 'var(--accent)', margin: '0 0 12px' })}>{r.institution}</p>
-                  <p style={{ margin: '0 0 14px', fontSize: 14, lineHeight: 1.6, color: 'var(--fg-muted)', flex: 1 }}>
+                  <p style={{ margin: '0 0 14px', fontSize: 14, lineHeight: 1.6, color: 'var(--fg-muted)' }}>
                     {r.description}
                   </p>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
+                  {r.lab ? <LabCard lab={r.lab} pt={pt} /> : <div />}
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, alignContent: 'start' }}>
                     {r.tags.map(tag => (
                       <NoteHost key={tag} id={tag} className="chip" note={TAG_NOTES[tag]?.[pt ? 0 : 1]}>{tag}</NoteHost>
                     ))}
