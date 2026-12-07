@@ -29,6 +29,8 @@ import { GithubActivity } from './components/GithubActivity';
 import { MediumPosts } from './components/MediumPosts';
 import { TrustBand, StackGrid } from './components/BrandSections';
 import { LogoPlate } from './components/BrandMark';
+import { LogoMark } from './components/LogoMark';
+import { AnimatedHeadline, NameWordmark, StrokeText } from './components/HeroType';
 import { NoteHost } from './components/Note';
 import { SubLabel } from './components/SubLabel';
 import { Highlights } from './components/Highlights';
@@ -97,7 +99,7 @@ const LIGHT: CSSProperties = {
 
 // Rótulo em caixa alta com tracking largo (estilo "CLAUDE CODE TIP")
 const caps = (size = 10.5, extra?: CSSProperties): CSSProperties => ({
-  fontFamily: "'Inter', -apple-system, sans-serif",
+  fontFamily: "'Space Grotesk', -apple-system, sans-serif",
   fontSize: size + 1.5, fontWeight: 500,
   textTransform: 'uppercase', letterSpacing: '.08em',
   color: 'var(--fg-soft)',
@@ -107,14 +109,14 @@ const caps = (size = 10.5, extra?: CSSProperties): CSSProperties => ({
 // ─── Typography helpers ───────────────────────────────────────────────────────
 
 const mono = (size: number | string = 12, extra?: CSSProperties): CSSProperties => ({
-  fontFamily: "'Inter', -apple-system, sans-serif",
+  fontFamily: "'Space Grotesk', -apple-system, sans-serif",
   fontVariantNumeric: 'tabular-nums',
   fontSize: (typeof size === 'number' ? size + 1 : size) as number,
   ...extra,
 });
 
 const serif = (size: number | string = 16, weight = 500, extra?: CSSProperties): CSSProperties => ({
-  fontFamily: "'Source Serif 4', Georgia, serif",
+  fontFamily: "'Space Grotesk', sans-serif",
   fontSize: size as number,
   fontWeight: weight,
   letterSpacing: '-0.02em',
@@ -170,7 +172,7 @@ const SectionHeader: React.FC<{
         <h2 className="display" style={serif('clamp(34px,4.6vw,64px)' as unknown as number, 300, {
           margin: 0, letterSpacing: '-.045em', lineHeight: 1,
         })}>
-          {title}
+          <StrokeText key={title} text={title} stroke={6.5} inView pace={0.07} delay={0.1} track={4} />
         </h2>
       </div>
     </div>
@@ -551,7 +553,7 @@ const App: React.FC = () => {
       background: 'var(--bg)',
       color: 'var(--fg)',
       minHeight: '100vh',
-      fontFamily: "'Inter', -apple-system, sans-serif",
+      fontFamily: "'Space Grotesk', -apple-system, sans-serif",
       WebkitFontSmoothing: 'antialiased',
       position: 'relative', isolation: 'isolate',
     }}>
@@ -592,8 +594,8 @@ const App: React.FC = () => {
           <a href="#top"
             onClick={e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
             style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 10, color: 'var(--fg)', whiteSpace: 'nowrap', flexShrink: 0 }}>
-            <span className="logo-mark">OF</span>
-            <span className="logo-name" style={serif(20, 500, { letterSpacing: '-.015em' })}>Oséias Farias</span>
+            <LogoMark className="logo-mark" draw />
+            <span className="logo-name" style={serif(18, 600, { letterSpacing: '-.025em' })}>Oséias Farias</span>
           </a>
 
           {/* Navegação: itens na ordem em que as seções aparecem na página */}
@@ -715,13 +717,13 @@ const App: React.FC = () => {
             <span>{content.hero.location}</span>
           </div>
           <motion.h1
-            initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.07, ease: [0.2, 0.7, 0.2, 1] }}
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+            transition={{ duration: 0.3 }}
             className="hero-title"
             style={serif('clamp(34px,min(5.4vw,8vh),76px)' as unknown as number, 600, {
               lineHeight: 1.0, letterSpacing: '-.035em', margin: '0 0 clamp(22px,4.5vh,48px)',
             })}>
-            {content.hero.headline}
+            <AnimatedHeadline key={lang} text={content.hero.headline} />
             <span className="hero-focus" style={{
               display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0 .55em',
               marginTop: 'clamp(10px,1.8vh,18px)',
@@ -774,7 +776,7 @@ const App: React.FC = () => {
                   {content.hero.kicker}
                 </div>
                 <div style={serif('clamp(22px,2.2vw,28px)' as unknown as number, 600, { letterSpacing: '-.025em', lineHeight: 1.1, marginBottom: 12 })}>
-                  Oséias Farias
+                  <NameWordmark delay={0.9} />
                 </div>
                 <div style={{ display: 'grid', gap: 3, ...mono(11.5, { color: 'var(--fg-soft)' }) }}>
                   <div><span>ROLE&nbsp;/ </span><span style={{ color: 'var(--fg-muted)' }}>{pt ? 'AGENTIC AI · ARQUITETURA DE IA · ML' : 'AGENTIC AI · AI ARCHITECTURE · ML'}</span></div>
@@ -1240,12 +1242,22 @@ const App: React.FC = () => {
             subtitle={`[ 04 ${pt ? 'PILARES' : 'PILLARS'} ]`}
           />
           <FadeIn>
-            <p style={serif('clamp(20px,2.5vw,28px)' as unknown as number, 400, {
-              lineHeight: 1.4, letterSpacing: '-.015em', margin: '0 0 28px', maxWidth: 900,
-              color: 'var(--fg)', borderLeft: '2px solid var(--accent)', paddingLeft: 22,
-            })}>
-              {content.about.lede}
-            </p>
+            <div className="about-lede">
+              <figure className="mark-feature">
+                <LogoMark size={132} draw title="Oséias Farias" />
+                <figcaption>
+                  <span className="mf-k">O</span> {pt ? 'nó' : 'node'}
+                  <span className="mf-wire" aria-hidden="true" />
+                  <span className="mf-k">F</span> {pt ? 'sinal' : 'signal'}
+                </figcaption>
+              </figure>
+              <p style={serif('clamp(20px,2.5vw,28px)' as unknown as number, 400, {
+                lineHeight: 1.4, letterSpacing: '-.015em', margin: 0, maxWidth: 900,
+                color: 'var(--fg)', borderLeft: '2px solid var(--accent)', paddingLeft: 22,
+              })}>
+                {content.about.lede}
+              </p>
+            </div>
           </FadeIn>
           <div className="about-paras-grid" style={{
             display: 'grid',
@@ -1408,7 +1420,7 @@ const App: React.FC = () => {
                 <h2 className="display" style={serif('clamp(34px,4.6vw,64px)' as unknown as number, 300, {
                   margin: '0 0 24px', letterSpacing: '-.045em', lineHeight: 1,
                 })}>
-                  {content.contact.title}
+                  <StrokeText key={content.contact.title} text={content.contact.title} stroke={6.5} inView pace={0.07} delay={0.1} track={4} />
                 </h2>
                 <p style={{ margin: '0 0 26px', fontSize: 16.5, lineHeight: 1.6, color: 'var(--fg-muted)', maxWidth: 420 }}>
                   {content.contact.subtitle}
@@ -1476,18 +1488,58 @@ const App: React.FC = () => {
             </FadeIn>
           </div>
 
-          {/* Footer */}
-          <div style={{
-            display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-            flexWrap: 'wrap', gap: 10, marginTop: 48, paddingTop: 18,
-            borderTop: '1px solid var(--line)', ...mono(11, { color: 'var(--fg-soft)' }),
-          }}>
-            <span>{content.footer.rights}</span>
-            <span>{content.footer.built} · OF—2026</span>
-          </div>
         </section>
 
       </main>{/* end main container */}
+
+      {/* ── Footer ───────────────────────────────────────────── */}
+      <footer className="site-footer">
+        <div className="sf-inner">
+          <div className="sf-top">
+            <div className="sf-brand">
+              <LogoMark size={56} draw />
+              <p className="sf-name">Oséias Farias</p>
+              <p className="sf-role">{content.footer.built}</p>
+              <p className="sf-tag">
+                {pt
+                  ? 'Agentes de IA seguros, com ferramentas, conhecimento e memória, sobre engenharia de ML sólida.'
+                  : 'Secure AI agents with tools, knowledge and memory, built on solid ML engineering.'}
+              </p>
+              <span className="sf-status"><span className="sf-dot" aria-hidden="true" />{pt ? 'Aberto a vagas remotas' : 'Open to remote roles'}</span>
+            </div>
+
+            <nav className="sf-col" aria-label={pt ? 'Seções do rodapé' : 'Footer sections'}>
+              <p className="sf-h">{pt ? 'Navegar' : 'Navigate'}</p>
+              {NAV_ITEMS.filter(it => !it.drawerOnly).map(it => (
+                <a key={it.id} href={`#${it.id}`} onClick={e => { e.preventDefault(); scrollTo(it.id); }}>{it.label}</a>
+              ))}
+            </nav>
+
+            <div className="sf-col">
+              <p className="sf-h">{pt ? 'Redes' : 'Elsewhere'}</p>
+              {socials.map(s => (
+                <a key={s.label} href={s.href} target="_blank" rel="noreferrer">
+                  {s.label} <ArrowUpRight size={12} aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+
+            <div className="sf-col">
+              <p className="sf-h">{pt ? 'Contato' : 'Contact'}</p>
+              <a href="mailto:oseias.dfarias@gmail.com">oseias.dfarias@gmail.com</a>
+              {CV_FILES.map(f => (
+                <a key={f.lang} href={f.href} download>CV · {f.label} <Download size={12} aria-hidden="true" /></a>
+              ))}
+              <span className="sf-muted">{pt ? 'Brasil · Remoto' : 'Brazil · Remote'}</span>
+            </div>
+          </div>
+
+          <div className="sf-bottom">
+            <span>{content.footer.rights}</span>
+            <span>{pt ? 'Feito com React, Vite e Space Grotesk' : 'Built with React, Vite and Space Grotesk'}</span>
+          </div>
+        </div>
+      </footer>
 
       {/* ── Project modal ─────────────────────────────────────── */}
       <AnimatePresence>
