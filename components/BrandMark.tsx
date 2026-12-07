@@ -15,7 +15,7 @@ export const BrandMark: React.FC<{ id: string; height: number; maxWidth?: number
   const url = brandUrl(b.src);
   return (
     <span
-      className={`brand brand-${b.kind}${b.dark ? ' brand-dark' : ''}`}
+      className={`brand brand-${b.kind}${b.dark ? ' brand-dark' : ''}${b.plate ? ' brand-plate' : ''}`}
       style={{ '--brand': b.hex, '--src': `url("${url}")`, ...style } as CSSProperties}
       role="img" aria-label={b.name}
     >

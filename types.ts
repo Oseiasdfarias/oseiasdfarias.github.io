@@ -186,4 +186,6 @@ export interface ResearchData {
   description: string;
   tags: string[];
   ongoing: boolean;
+  // Laboratório / grupo de pesquisa, mostrado como subcard dentro do card
+  lab?: { img?: string; imgPos?: string; brand?: string; name: string; full: string; line?: string; note?: string; link?: string };
 }

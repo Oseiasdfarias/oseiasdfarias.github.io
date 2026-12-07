@@ -191,9 +191,17 @@ export const getResearch = (lang: Language): ResearchData[] => [
     period:      lang === 'pt' ? "abr 2025 — presente" : "Apr 2025 — Present",
     ongoing:     true,
     description: lang === 'pt'
-      ? "Supervisão autônoma de um conversor Buck com agentes LLM. A primeira geração (CBA 2026) usava um sistema multiagente JADE com CUSUM, identificação ARX e LQR/H∞. A atual é agêntica: agentes LLM especialistas (CrewAI) diagnosticam e especificam a receita de controle, e o cálculo dos ganhos, a porta de segurança e o veredito são determinísticos. Uma memória de casos no estilo RAG (PostgreSQL com pgvector) recupera falhas parecidas e reaproveita a receita validada, o que reduziu em 76% as chamadas ao LLM. A planta no Simulink, em software-in-the-loop, detecta e isola a falha com filtro de Kalman (UKF) e CUSUM e conversa com o supervisor por ZeroMQ e MQTT; 169 episódios avaliados, nenhum instável. Projeto financiado pela AFOSR (Força Aérea dos EUA)."
-      : "Autonomous supervision of a buck converter with LLM agents. The first generation (CBA 2026) used a JADE multi-agent system with CUSUM, ARX identification and LQR/H∞. The current one is agentic: specialist LLM agents (CrewAI) diagnose and specify the control recipe, while gain computation, the safety gate and the verdict stay deterministic. A RAG-style case memory (PostgreSQL with pgvector) retrieves similar faults and reuses the validated recipe, which cut LLM calls by 76%. The Simulink plant, in software-in-the-loop, detects and isolates the fault with an unscented Kalman filter and CUSUM and talks to the supervisor over ZeroMQ and MQTT; 169 episodes evaluated, none unstable. Funded by the U.S. Air Force Office of Scientific Research (AFOSR).",
-    tags: ["Python", "LLM agents", "RAG", "pgvector", lang === 'pt' ? "Filtro de Kalman" : "Kalman filter", "CUSUM", "Simulink", "MQTT"],
+      ? "Supervisão autônoma de um conversor Buck com agentes LLM (CrewAI): os agentes diagnosticam a falha e especificam a receita de controle, e o cálculo dos ganhos, a porta de segurança e o veredito são determinísticos. Uma memória de casos no estilo RAG (PostgreSQL com pgvector) reaproveita receitas validadas e cortou 76% das chamadas ao LLM. A planta no Simulink, em software-in-the-loop, detecta a falha com filtro de Kalman (UKF) e CUSUM; 169 episódios, nenhum instável."
+      : "Autonomous supervision of a buck converter with LLM agents (CrewAI): the agents diagnose the fault and specify the control recipe, while gain computation, the safety gate and the verdict stay deterministic. A RAG-style case memory (PostgreSQL with pgvector) reuses validated recipes and cut LLM calls by 76%. The Simulink plant, in software-in-the-loop, detects the fault with an unscented Kalman filter and CUSUM; 169 episodes, none unstable.",
+    tags: ["Python", "LLM agents", "RAG", "pgvector", lang === 'pt' ? "Filtro de Kalman" : "Kalman filter", "CUSUM", "Simulink"],
+    lab: {
+      img:    "logos/labs/idra.webp",
+      imgPos: "center 18%",
+      name:   "IDRA",
+      full:   lang === 'pt' ? "Inteligência em Diagnóstico e Reconfiguração para Antifragilidade" : "Intelligent Diagnosis and Reconfiguration for Antifragility",
+      line:   lang === 'pt' ? "Agentes LLM e Controle Autônomo" : "LLM Agents and Autonomous Control",
+      note:   lang === 'pt' ? "Projeto financiado pela AFOSR (Força Aérea dos EUA)" : "Funded by the U.S. Air Force Office of Scientific Research",
+    },
   },
   {
     id:          "ufpa",
@@ -204,9 +212,17 @@ export const getResearch = (lang: Language): ResearchData[] => [
     period:      lang === 'pt' ? "2025 — presente" : "2025 — Present",
     ongoing:     true,
     description: lang === 'pt'
-      ? "Controle preditivo (FCS-MPC) com modelo identificado online (ARX via RLS) e aprendizado por reforço profundo (DQN) para inversores conectados à rede. Ensaios reprodutíveis: modelo gerado por script, mais de 1.700 execuções conferidas por hash e análise pré-registrada em Python. Artigo no CBA 2026."
-      : "Predictive control (FCS-MPC) with an online-identified model (ARX via RLS) and deep reinforcement learning (DQN) for grid-connected inverters. Reproducible trials: script-generated model, 1,700+ runs verified by hash and a pre-registered analysis in Python. Paper at CBA 2026.",
-    tags: ["PyTorch", "Deep RL", "DQN", "MATLAB", "SciPy", lang === 'pt' ? "Reprodutibilidade" : "Reproducibility"],
+      ? "Controle preditivo de conjunto finito (FCS-MPC) para inversores conectados à rede, com o modelo da planta identificado online (ARX via RLS) e combinado com aprendizado por reforço profundo (DQN, em PyTorch). Ensaios reprodutíveis: modelo do Simulink gerado por script, mais de 1.700 execuções conferidas por hash SHA-256 e análise pré-registrada em Python, para que cada resultado possa ser refeito do zero. Artigo apresentado no CBA 2026."
+      : "Finite control set predictive control (FCS-MPC) for grid-connected inverters, with the plant model identified online (ARX via RLS) and combined with deep reinforcement learning (DQN, in PyTorch). Reproducible trials: a script-generated Simulink model, 1,700+ runs verified by SHA-256 hash and a pre-registered analysis in Python, so every result can be rebuilt from scratch. Paper presented at CBA 2026.",
+    tags: ["PyTorch", "Deep RL", "DQN", "FCS-MPC", "MATLAB", "SciPy", lang === 'pt' ? "Reprodutibilidade" : "Reproducibility"],
+    lab: {
+      img:   "logos/labs/lince.webp",
+      name:  "LINCE",
+      full:  lang === 'pt' ? "Laboratório de Inteligência, Controle e Eletrônica" : "Intelligence, Control and Electronics Laboratory",
+      line:  lang === 'pt' ? "Inteligência Artificial e Controle" : "Artificial Intelligence and Control",
+      note:  lang === 'pt' ? "Grupo de pesquisa certificado no CNPq" : "Research group certified by CNPq",
+      link:  "https://linceufpa.github.io/",
+    },
   },
 ];
 
@@ -439,8 +455,8 @@ export const getEducation = (lang: Language): EducationData[] => {
       institution: "UFPA",
       period:      "2025 — 2027",
       description: pt
-        ? "Controle preditivo model-free · Deep RL/DQN · eletrônica de potência · identificação de sistemas · visão computacional"
-        : "Model-free predictive control · Deep RL/DQN · power electronics · system identification · computer vision",
+        ? "Controle preditivo model-free · Deep RL/DQN · eletrônica de potência · identificação de sistemas · visão computacional · membro do grupo de pesquisa LINCE (CNPq), linha Inteligência Artificial e Controle"
+        : "Model-free predictive control · Deep RL/DQN · power electronics · system identification · computer vision · member of the LINCE research group (CNPq), Artificial Intelligence and Control line",
     },
     {
       id:          "ufpa",
