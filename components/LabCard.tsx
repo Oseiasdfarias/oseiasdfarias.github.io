@@ -28,7 +28,7 @@ export const LabCard: React.FC<{ lab: NonNullable<ResearchData['lab']>; pt: bool
       )}
       <div style={{ minWidth: 0, flex: 1 }}>
         <div style={{ ...mono, fontSize: 10, textTransform: 'uppercase', color: 'var(--fg-soft)', marginBottom: 3 }}>
-          {pt ? 'Laboratório de pesquisa' : 'Research lab'}
+          {lab.label ?? (pt ? 'Laboratório de pesquisa' : 'Research lab')}
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 16, fontWeight: 600, color: 'var(--fg)', lineHeight: 1.2 }}>
           {lab.name}
