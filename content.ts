@@ -195,6 +195,7 @@ export const getResearch = (lang: Language): ResearchData[] => [
       : "Autonomous supervision of a buck converter with LLM agents (CrewAI): the agents diagnose the fault and specify the control recipe, while gain computation, the safety gate and the verdict stay deterministic. A RAG-style case memory (PostgreSQL with pgvector) reuses validated recipes and cut LLM calls by 76%. The Simulink plant, in software-in-the-loop, detects the fault with an unscented Kalman filter and CUSUM; 169 episodes, none unstable.",
     tags: ["Python", "LLM agents", "RAG", "pgvector", lang === 'pt' ? "Filtro de Kalman" : "Kalman filter", "CUSUM", "Simulink"],
     lab: {
+      label:  lang === 'pt' ? "Projeto de pesquisa" : "Research project",
       img:    "logos/labs/idra.webp",
       imgPos: "center 18%",
       name:   "IDRA",
@@ -535,6 +536,7 @@ const CERT_TITLES_EN: Record<string, string> = {
   "Generative AI Fundamentals (Academy Accreditation)": "Generative AI Fundamentals (Academy Accreditation)",
   "AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents": "AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents",
   "Claude Academy: Model Context Protocol, tópicos avançados": "Claude Academy: Model Context Protocol, Advanced Topics",
+  "Claude Academy: Claude com Amazon Bedrock": "Claude Academy: Claude with Amazon Bedrock",
   "Formação IA Generativa — ONE (ChatGPT, 25h)": "Generative AI Learning Path — ONE (ChatGPT, 25h)",
   "AWS Machine Learning Foundations": "AWS Machine Learning Foundations",
   "Aprendizagem por Reforço com Deep Learning, PyTorch e Python": "Reinforcement Learning with Deep Learning, PyTorch and Python",
@@ -587,6 +589,7 @@ const CERTIFICATIONS: CertificationData[] = [
   { title: "Building RAG Agents with Agent Bricks (Knowledge Badge)", issuer: "Databricks Academy", date: "dez 2026", category: "ai", link: "https://credentials.databricks.com/c04e71ea-4067-405d-a83a-8bd4e86df782" },
   { title: "Building Agentic Applications on Databricks (Knowledge Badge)", issuer: "Databricks Academy", date: "dez 2026", category: "ai", link: "https://credentials.databricks.com/102f0907-9c71-48eb-8bd3-abba04145fad" },
   { title: "AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents", issuer: "Udemy · Ligency, Ed Donner", date: "nov 2026", category: "ai", link: "https://udemy-certificate.s3.amazonaws.com/pdf/UC-2051246d-bb2a-497d-905f-8d73213149e3.pdf" },
+  { title: "Claude Academy: Claude com Amazon Bedrock",                issuer: "Anthropic",          date: "dez 2026", category: "ai", link: "https://academy.claude.com/badges/4521b2ed-54c4-47b4-9a21-35a271c15b85" },
   { title: "Claude Academy: Model Context Protocol, tópicos avançados",  issuer: "Anthropic",          date: "nov 2026", category: "ai", link: "https://academy.claude.com/verify/00adbaa8fd71630747a688befdb7a9a2" },
   { title: "Formação IA Generativa — ONE (ChatGPT, 25h)",             issuer: "Alura · Oracle ONE", date: "out 2024", category: "ai", link: alura("degree-ia-generativa-one-797632") },
   { title: "AWS Machine Learning Foundations",                          issuer: "Udacity",            date: "out 2021", category: "ai" },
@@ -636,6 +639,36 @@ export const getCredentials = (lang: Language): CredentialData[] => {
       certificate: "/assets/certificados/aws-agentic-ai-demonstrated.pdf",
       certificateImage: "/assets/certificados/aws-agentic-ai-demonstrated.webp",
       verify: "https://www.credly.com/badges/1cd036e5-8cf8-4c43-a3c3-11c70eb1bf9b",
+    },
+    {
+      title: "Claude with Amazon Bedrock",
+      issuer: "Anthropic · Claude Academy",
+      logo: "anthropic",
+      status: "earned",
+      level: pt ? "Badge de conclusão" : "Course Completion Badge",
+      date: pt ? "dez 2026" : "Dec 2026",
+      description: pt
+        ? "Integração e deploy do Claude pelo Amazon Bedrock: implementação da API, uso de ferramentas, pipelines de RAG, agentes e aplicações prontas para produção na AWS."
+        : "Integrating and deploying Claude through Amazon Bedrock: API implementation, tool use, RAG pipelines, agents, and production-ready applications on AWS.",
+      badge: "/assets/certificados/claude-bedrock-badge.webp",
+      certificate: "/assets/certificados/claude-bedrock.pdf",
+      certificateImage: "/assets/certificados/claude-bedrock.webp",
+      verify: "https://academy.claude.com/badges/4521b2ed-54c4-47b4-9a21-35a271c15b85",
+    },
+    {
+      title: "Model Context Protocol: Advanced Topics",
+      issuer: "Anthropic · Claude Academy",
+      logo: "anthropic",
+      status: "earned",
+      level: pt ? "Badge de conclusão" : "Course Completion Badge",
+      date: pt ? "nov 2026" : "Nov 2026",
+      description: pt
+        ? "MCP além do básico: sampling, notificações e roots, com demonstrações interativas de cada fluxo do protocolo."
+        : "Going beyond MCP basics: sampling, notifications, and roots, with interactive walkthroughs of each protocol flow.",
+      badge: "/assets/certificados/claude-mcp-advanced-badge.webp",
+      certificate: "/assets/certificados/claude-mcp-advanced.pdf",
+      certificateImage: "/assets/certificados/claude-mcp-advanced.webp",
+      verify: "https://academy.claude.com/badges/cfa2d48e-4921-4c7e-80c6-6e5e4c664121",
     },
     {
       title: "Generative AI Fundamentals",
