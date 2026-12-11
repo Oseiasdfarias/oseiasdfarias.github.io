@@ -24,7 +24,7 @@ const Aeropendulo3D = React.lazy(() => import('./components/Aeropendulo3D').then
 import { ProjectDiagram } from './components/ProjectDiagram';
 import { Certifications } from './components/Certifications';
 import { HeroNeural } from './components/HeroNeural';
-import { AgentFlow } from './components/AgentFlow';
+import { HeroTransformer } from './components/HeroTransformer';
 import { GithubActivity } from './components/GithubActivity';
 import { MediumPosts } from './components/MediumPosts';
 import { TrustBand, StackGrid } from './components/BrandSections';
@@ -419,6 +419,10 @@ const App: React.FC = () => {
     return () => { document.removeEventListener('mousedown', close); document.removeEventListener('keydown', onKey); };
   }, [cvMenuOpen]);
 
+  // Descrição da FIG.02 (transformer dentro de um agente) para leitores de tela
+  const agentFigLabel = lang === 'pt'
+    ? 'Animação de um transformer pequeno, treinado de verdade, gerando texto token a token dentro de um agente. A cada token, as cabeças de atenção olham para os tokens anteriores, a atenção e o MLP somam no fluxo residual de cada bloco, e a saída dá a probabilidade de cada token do vocabulário. O modelo escreve uma chamada de ferramenta, get_order A-1042, copiando o número do pedido da pergunta pela atenção; o código confere o argumento, roda a ferramenta e o resultado volta ao texto; o modelo então escreve a resposta, Vou trocar seu pedido. Modelos de fronteira têm perto de cem blocos e vocabulários de centenas de milhares de tokens.'
+    : 'Animation of a small, really trained transformer generating text token by token inside an agent. For each token, the attention heads look at the previous tokens, attention and MLP add into the residual stream of each block, and the output gives the probability of every vocabulary token. The model writes a tool call, get_order A-1042, copying the order number from the question through attention; the code checks the argument, runs the tool and the result goes back into the text; the model then writes the answer, I will replace your order. Frontier models have around a hundred blocks and vocabularies of hundreds of thousands of tokens.';
   // Ilustração do projeto (a mesma no card e no modal)
   const projectVisual = (proj: ProjectData) =>
     proj.id === 'lab-virtual' ? (
@@ -914,14 +918,14 @@ const App: React.FC = () => {
           {/* Fluxograma animado do projeto principal, no estilo da rede neural do topo */}
           <FadeIn>
             <figure className="agent-flow-fig" style={{ margin: '0 0 clamp(28px,4vw,44px)' }}>
-              <AgentFlow dark={darkMode} lang={lang} />
+              <HeroTransformer dark={darkMode} lang={lang} height="var(--fig02-h)" label={agentFigLabel} />
               <figcaption style={{
                 display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12,
                 borderTop: '1px solid var(--line)', paddingTop: 12, marginTop: 8,
               }}>
                 <span style={mono(11.5, { color: 'var(--fg-soft)', letterSpacing: '.04em' })}>
-                  {pt ? 'FIG.02 — COMO MEUS AGENTES TRABALHAM · SEGURANÇA NA ARQUITETURA, NÃO NO PROMPT'
-                      : 'FIG.02 — HOW MY AGENTS WORK · SECURITY IN THE ARCHITECTURE, NOT IN THE PROMPT'}
+                  {pt ? 'FIG.02 — UM AGENTE POR DENTRO · O MODELO ESCREVE A CHAMADA, O CÓDIGO CONFERE E EXECUTA'
+                      : 'FIG.02 — AN AGENT FROM THE INSIDE · THE MODEL WRITES THE CALL, THE CODE CHECKS AND RUNS IT'}
                 </span>
                 <button type="button" className="btn" onClick={openAgenticProject}>
                   Secure Agentic Supply Chain <ArrowRight size={14} />
