@@ -31,7 +31,7 @@ export const PROJECT_FLOWS: Record<string, FlowSpec> = {
   rastro: {
     nodes: [
       { id: 'comp',  at: 0,    name: ['RECLAMAÇÃO', 'COMPLAINT'], short: ['QUEIXA', 'CLAIM'], sub: ['lote voltou com defeito', 'defective batch'], pos: [0.04, 0.48] },
-      { id: 'agent', at: 900,  name: ['AGENTE', 'AGENT'], sub: ['LangGraph', 'LangGraph'], big: true, pos: [0.3, 0.48] },
+      { id: 'agent', at: 900,  name: ['AGENTE · LANGGRAPH', 'AGENT · LANGGRAPH'], short: ['AGENTE', 'AGENT'], sub: ['agente 33/40 · fixo 39/40', 'agent 33/40 · fixed 39/40'], big: true, above: true, pos: [0.3, 0.48] },
       { id: 'erp',   at: 1850, name: ['CRM · ERP', 'CRM · ERP'], sub: ['entrega → lote', 'delivery → batch'], pos: [0.55, 0.22] },
       { id: 'mnt',   at: 2050, name: ['MANUTENÇÃO', 'MAINTENANCE'], short: ['MANUT.', 'MAINT.'], sub: ['notas da semana', "that week's notes"], pos: [0.55, 0.72] },
       { id: 'check', at: 2950, name: ['CITAÇÕES', 'CITATIONS'], short: ['FATOS', 'FACTS'], sub: ['fato a fato', 'fact by fact'], pos: [0.72, 0.48] },
@@ -46,8 +46,8 @@ export const PROJECT_FLOWS: Record<string, FlowSpec> = {
       { a: 'check', b: 'out',   at: 3000 },
     ],
     aria: [
-      'Fluxo animado: a reclamação chega ao agente LangGraph, que consulta CRM, ERP e as notas de manutenção; cada fato citado é conferido e uma pessoa aprova o relatório.',
-      'Animated flow: the complaint reaches the LangGraph agent, which queries CRM, ERP and maintenance notes; every cited fact is checked and a person approves the report.',
+      'Fluxo animado: a reclamação chega ao agente LangGraph, que consulta CRM, ERP e as notas de manutenção; cada fato citado é conferido e uma pessoa aprova o relatório. Em 40 casos, o agente acertou 33 e um pipeline fixo, 39.',
+      'Animated flow: the complaint reaches the LangGraph agent, which queries CRM, ERP and maintenance notes; every cited fact is checked and a person approves the report. On 40 cases the agent got 33 right and a fixed pipeline 39.',
     ],
   },
 
