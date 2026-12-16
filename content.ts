@@ -769,6 +769,17 @@ export const getCredentials = (lang: Language): CredentialData[] => {
       verify: "https://www.skills.google/public_profiles/ba06c8f2-9c5c-48b9-a5c2-26e900393fba/badges/30333210",
     },
     {
+      title: "Google Cloud Generative AI Leader",
+      issuer: "Google Cloud",
+      logo: "google",
+      status: "planned",
+      level: "Foundational",
+      description: pt
+        ? "Fundamentos de IA generativa, ofertas de IA generativa do Google Cloud, técnicas para melhorar a saída dos modelos e estratégia de negócio para soluções de IA generativa. Trilha preparatória Gen AI Leader concluída (5 badges acima)."
+        : "Gen AI fundamentals, Google Cloud's gen AI offerings, techniques to improve model output, and business strategy for gen AI solutions. Gen AI Leader prep learning path completed (5 badges above).",
+      info: "https://cloud.google.com/learn/certification/generative-ai-leader",
+    },
+    {
       title: "AWS Certified Generative AI Developer",
       issuer: "Amazon Web Services",
       logo: "aws",
