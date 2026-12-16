@@ -16,12 +16,13 @@ const linkStyle: React.CSSProperties = {
   textDecoration: 'none', background: 'var(--bg)',
 };
 
-// Nome do site de verificação a partir do link (Credly para a AWS, Databricks para os badges da Databricks Academy)
+// Nome do site de verificação a partir do link (Credly para a AWS, Databricks Academy, Anthropic, Google Skills)
 export const verifierName = (url: string) => {
   const host = new URL(url).hostname;
   if (host.includes('credly')) return 'Credly';
   if (host.includes('databricks')) return 'Databricks';
   if (host.includes('claude') || host.includes('anthropic')) return 'Anthropic';
+  if (host.includes('skills.google')) return 'Google Skills';
   return host.replace(/^www\./, '');
 };
 

@@ -714,6 +714,7 @@ export const getCredentials = (lang: Language): CredentialData[] => {
         ? "Agentes de IA generativa sob medida para problemas do negócio: modelos, ciclo de raciocínio e ferramentas, com prática construindo um agente básico. Último curso da trilha Gen AI Leader."
         : "Custom gen AI agents for business problems: models, reasoning loops and tools, with hands-on practice building a basic agent. Final course of the Gen AI Leader learning path.",
       badge: "/assets/certificados/google-genai-agents-transform-org-badge.webp",
+      verify: "https://www.skills.google/public_profiles/ba06c8f2-9c5c-48b9-a5c2-26e900393fba/badges/30362233",
     },
     {
       title: "Gen AI Apps: Transform Your Work",
@@ -726,6 +727,7 @@ export const getCredentials = (lang: Language): CredentialData[] => {
         ? "Aplicações de IA generativa do Google (Workspace com Gemini, Gemini Notebook): grounding, RAG, engenharia de prompt e fluxos automatizados."
         : "Google's gen AI apps (Workspace with Gemini, Gemini Notebook): grounding, RAG, prompt engineering and automated workflows.",
       badge: "/assets/certificados/google-genai-apps-transform-work-badge.webp",
+      verify: "https://www.skills.google/public_profiles/ba06c8f2-9c5c-48b9-a5c2-26e900393fba/badges/30361874",
     },
     {
       title: "Gen AI: Navigate the Landscape",
@@ -738,6 +740,7 @@ export const getCredentials = (lang: Language): CredentialData[] => {
         ? "As camadas de uma solução de IA generativa (infraestrutura, modelo, plataforma, agente, aplicação), as ofertas do Google Cloud e os critérios para escolher uma solução."
         : "The layers of a gen AI solution (infrastructure, model, platform, agent, application), Google Cloud's offerings and how to choose a solution.",
       badge: "/assets/certificados/google-genai-navigate-landscape-badge.webp",
+      verify: "https://www.skills.google/public_profiles/ba06c8f2-9c5c-48b9-a5c2-26e900393fba/badges/30360876",
     },
     {
       title: "Gen AI: Unlock Foundational Concepts",
@@ -750,6 +753,7 @@ export const getCredentials = (lang: Language): CredentialData[] => {
         ? "IA, ML e IA generativa, tipos de dados, limites dos modelos de fundação e desafios de uma IA responsável e segura."
         : "AI vs. ML vs. gen AI, data types, the limits of foundation models and the challenges of responsible, secure AI.",
       badge: "/assets/certificados/google-genai-foundational-concepts-badge.webp",
+      verify: "https://www.skills.google/public_profiles/ba06c8f2-9c5c-48b9-a5c2-26e900393fba/badges/30334105",
     },
     {
       title: "Gen AI: Beyond the Chatbot",
@@ -762,6 +766,7 @@ export const getCredentials = (lang: Language): CredentialData[] => {
         ? "Modelos de fundação, engenharia de prompt e como montar uma estratégia de IA generativa para a organização."
         : "Foundation models, prompt engineering and how to build a gen AI strategy for an organization.",
       badge: "/assets/certificados/google-genai-beyond-chatbot-badge.webp",
+      verify: "https://www.skills.google/public_profiles/ba06c8f2-9c5c-48b9-a5c2-26e900393fba/badges/30333210",
     },
     {
       title: "AWS Certified Generative AI Developer",
