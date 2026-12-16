@@ -530,13 +530,7 @@ export const getCertCategories = (lang: Language): { id: CertCategory; label: st
 
 // Nomes em inglês dos certificados (o original em português fica no tooltip do cartão)
 const CERT_TITLES_EN: Record<string, string> = {
-  "AWS Agentic AI Demonstrated (microcredencial)": "AWS Agentic AI Demonstrated (microcredential)",
-  "Building RAG Agents with Agent Bricks (Knowledge Badge)": "Building RAG Agents with Agent Bricks (Knowledge Badge)",
-  "Building Agentic Applications on Databricks (Knowledge Badge)": "Building Agentic Applications on Databricks (Knowledge Badge)",
-  "Generative AI Fundamentals (Academy Accreditation)": "Generative AI Fundamentals (Academy Accreditation)",
   "AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents": "AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents",
-  "Claude Academy: Model Context Protocol, tópicos avançados": "Claude Academy: Model Context Protocol, Advanced Topics",
-  "Claude Academy: Claude com Amazon Bedrock": "Claude Academy: Claude with Amazon Bedrock",
   "Formação IA Generativa — ONE (ChatGPT, 25h)": "Generative AI Learning Path — ONE (ChatGPT, 25h)",
   "AWS Machine Learning Foundations": "AWS Machine Learning Foundations",
   "Aprendizagem por Reforço com Deep Learning, PyTorch e Python": "Reinforcement Learning with Deep Learning, PyTorch and Python",
@@ -584,13 +578,7 @@ const CERT_TITLES_EN: Record<string, string> = {
 // Agrupados por categoria; dentro de cada uma, do mais recente para o mais antigo
 const CERTIFICATIONS: CertificationData[] = [
   // IA, ML & Deep Learning
-  { title: "AWS Agentic AI Demonstrated (microcredencial)", issuer: "Amazon Web Services", date: "nov 2026", category: "ai", link: "https://www.credly.com/badges/1cd036e5-8cf8-4c43-a3c3-11c70eb1bf9b" },
-  { title: "Generative AI Fundamentals (Academy Accreditation)", issuer: "Databricks Academy", date: "dez 2026", category: "ai", link: "https://credentials.databricks.com/8169389b-7a73-4b42-9301-a2d0968cd522" },
-  { title: "Building RAG Agents with Agent Bricks (Knowledge Badge)", issuer: "Databricks Academy", date: "dez 2026", category: "ai", link: "https://credentials.databricks.com/c04e71ea-4067-405d-a83a-8bd4e86df782" },
-  { title: "Building Agentic Applications on Databricks (Knowledge Badge)", issuer: "Databricks Academy", date: "dez 2026", category: "ai", link: "https://credentials.databricks.com/102f0907-9c71-48eb-8bd3-abba04145fad" },
   { title: "AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents", issuer: "Udemy · Ligency, Ed Donner", date: "nov 2026", category: "ai", link: "https://udemy-certificate.s3.amazonaws.com/pdf/UC-2051246d-bb2a-497d-905f-8d73213149e3.pdf" },
-  { title: "Claude Academy: Claude com Amazon Bedrock",                issuer: "Anthropic",          date: "dez 2026", category: "ai", link: "https://academy.claude.com/badges/4521b2ed-54c4-47b4-9a21-35a271c15b85" },
-  { title: "Claude Academy: Model Context Protocol, tópicos avançados",  issuer: "Anthropic",          date: "nov 2026", category: "ai", link: "https://academy.claude.com/verify/00adbaa8fd71630747a688befdb7a9a2" },
   { title: "Formação IA Generativa — ONE (ChatGPT, 25h)",             issuer: "Alura · Oracle ONE", date: "out 2024", category: "ai", link: alura("degree-ia-generativa-one-797632") },
   { title: "AWS Machine Learning Foundations",                          issuer: "Udacity",            date: "out 2021", category: "ai" },
   { title: "Aprendizagem por Reforço com Deep Learning, PyTorch e Python", issuer: "Udemy",           date: "2021", category: "ai", link: UDEMY + "UC-0e7a0cc8-54f6-4720-bd15-740088404273" },
@@ -630,6 +618,7 @@ export const getCredentials = (lang: Language): CredentialData[] => {
       issuer: "Amazon Web Services",
       logo: "aws",
       status: "earned",
+      featured: true,
       level: pt ? "Microcredencial" : "Microcredential",
       date: pt ? "nov 2026" : "Nov 2026",
       description: pt
@@ -639,6 +628,34 @@ export const getCredentials = (lang: Language): CredentialData[] => {
       certificate: "/assets/certificados/aws-agentic-ai-demonstrated.pdf",
       certificateImage: "/assets/certificados/aws-agentic-ai-demonstrated.webp",
       verify: "https://www.credly.com/badges/1cd036e5-8cf8-4c43-a3c3-11c70eb1bf9b",
+    },
+    {
+      title: "Building Agentic Applications on Databricks",
+      issuer: "Databricks Academy",
+      logo: "databricks",
+      status: "earned",
+      featured: true,
+      level: "Knowledge Badge",
+      date: pt ? "dez 2026" : "Dec 2026",
+      description: pt
+        ? "Aplicações agênticas de nível de produção: ferramentas governadas com Unity Catalog e MCP, sistemas de um e de vários agentes com o OpenAI Agents SDK, Agent Bricks e Genie orquestrados por um agente supervisor, e tracing com MLflow para observar a execução, do protótipo ao deploy. Aprovação com 80% ou mais."
+        : "Production-grade agentic applications: governed tools with Unity Catalog and MCP, single and multi-agent systems with the OpenAI Agents SDK, Agent Bricks and Genie orchestrated by a supervisor agent, and MLflow tracing to observe execution, from prototype to deployment. Passed with a score of 80% or higher.",
+      badge: "/assets/certificados/databricks-agentic-apps-badge.webp",
+      verify: "https://credentials.databricks.com/102f0907-9c71-48eb-8bd3-abba04145fad",
+    },
+    {
+      title: "Building RAG Agents with Agent Bricks",
+      issuer: "Databricks Academy",
+      logo: "databricks",
+      status: "earned",
+      featured: true,
+      level: "Knowledge Badge",
+      date: pt ? "dez 2026" : "Dec 2026",
+      description: pt
+        ? "Agentes de recuperação com o Agent Bricks: documentos não estruturados convertidos em dados com AI Functions, chunking para busca semântica, índices no Vector Search e Knowledge Assistants em produção com várias fontes de conhecimento. Aprovação com 80% ou mais."
+        : "Retrieval agents with Agent Bricks: unstructured documents parsed into data with AI Functions, chunking for semantic retrieval, Vector Search indexes and production Knowledge Assistants backed by multiple knowledge sources. Passed with a score of 80% or higher.",
+      badge: "/assets/certificados/databricks-rag-agents-badge.webp",
+      verify: "https://credentials.databricks.com/c04e71ea-4067-405d-a83a-8bd4e86df782",
     },
     {
       title: "Claude with Amazon Bedrock",
@@ -684,32 +701,6 @@ export const getCredentials = (lang: Language): CredentialData[] => {
       certificate: "/assets/certificados/databricks-genai-fundamentals.pdf",
       certificateImage: "/assets/certificados/databricks-genai-fundamentals.webp",
       verify: "https://credentials.databricks.com/8169389b-7a73-4b42-9301-a2d0968cd522",
-    },
-    {
-      title: "Building RAG Agents with Agent Bricks",
-      issuer: "Databricks Academy",
-      logo: "databricks",
-      status: "earned",
-      level: "Knowledge Badge",
-      date: pt ? "dez 2026" : "Dec 2026",
-      description: pt
-        ? "Agentes de recuperação com o Agent Bricks: documentos não estruturados convertidos em dados com AI Functions, chunking para busca semântica, índices no Vector Search e Knowledge Assistants em produção com várias fontes de conhecimento. Aprovação com 80% ou mais."
-        : "Retrieval agents with Agent Bricks: unstructured documents parsed into data with AI Functions, chunking for semantic retrieval, Vector Search indexes and production Knowledge Assistants backed by multiple knowledge sources. Passed with a score of 80% or higher.",
-      badge: "/assets/certificados/databricks-rag-agents-badge.webp",
-      verify: "https://credentials.databricks.com/c04e71ea-4067-405d-a83a-8bd4e86df782",
-    },
-    {
-      title: "Building Agentic Applications on Databricks",
-      issuer: "Databricks Academy",
-      logo: "databricks",
-      status: "earned",
-      level: "Knowledge Badge",
-      date: pt ? "dez 2026" : "Dec 2026",
-      description: pt
-        ? "Aplicações agênticas de nível de produção: ferramentas governadas com Unity Catalog e MCP, sistemas de um e de vários agentes com o OpenAI Agents SDK, Agent Bricks e Genie orquestrados por um agente supervisor, e tracing com MLflow para observar a execução, do protótipo ao deploy. Aprovação com 80% ou mais."
-        : "Production-grade agentic applications: governed tools with Unity Catalog and MCP, single and multi-agent systems with the OpenAI Agents SDK, Agent Bricks and Genie orchestrated by a supervisor agent, and MLflow tracing to observe execution, from prototype to deployment. Passed with a score of 80% or higher.",
-      badge: "/assets/certificados/databricks-agentic-apps-badge.webp",
-      verify: "https://credentials.databricks.com/102f0907-9c71-48eb-8bd3-abba04145fad",
     },
     {
       title: "AWS Certified Generative AI Developer",

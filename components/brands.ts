@@ -101,6 +101,7 @@ export const BRANDS: Record<string, Brand> = {
   'supabase': { name: "Supabase", src: 'logos/tech/supabase.svg', hex: '#3FCF8E', kind: 'mono' },
   // Lobe Icons (MIT)
   'openai': { name: "OpenAI", src: 'logos/tech/openai.svg', hex: '#000000', kind: 'mono', dark: true },
+  'google': { name: "Google", src: 'logos/tech/googlecloud.svg', hex: '#4285F4', kind: 'mono' },
   'googlegemini': { name: "Gemini", src: 'logos/tech/googlegemini.svg', hex: '#8E75B2', kind: 'mono' },
   'cursor': { name: "Cursor", src: 'logos/tech/cursor.svg', hex: '#000000', kind: 'mono', dark: true },
   // VAPI e PX4: arquivos oficiais (vapi.ai, repositório PX4-Autopilot), texto recortado para a silhueta

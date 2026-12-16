@@ -167,6 +167,8 @@ export interface CredentialData {
   /** Logo do emissor (id em components/brands.ts) */
   logo: string;
   status: 'earned' | 'planned';
+  /** Cartão grande em §05: exame de peso e ligado a IA agêntica */
+  featured?: boolean;
   level?: string;
   code?: string;
   date?: string;
