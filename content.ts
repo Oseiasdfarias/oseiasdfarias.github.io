@@ -769,6 +769,17 @@ export const getCredentials = (lang: Language): CredentialData[] => {
       verify: "https://www.skills.google/public_profiles/ba06c8f2-9c5c-48b9-a5c2-26e900393fba/badges/30333210",
     },
     {
+      title: "Google Cloud Professional Agentic Architect",
+      issuer: "Google Cloud",
+      logo: "google",
+      status: "planned",
+      level: "Professional",
+      description: pt
+        ? "Arquitetura de agentes no Google Cloud com confiabilidade, custo, segurança e escala: ADK, Agent Skills, AgentOps e sistemas multiagente. Prova em duas partes (questões e laboratórios práticos). Selecionado para a turma Get Certified Special Edition."
+        : "Agent architecture on Google Cloud with reliability, cost, security and scale in mind: ADK, Agent Skills, AgentOps and multi-agent systems. Two-part exam (questions and hands-on labs). Selected for the Get Certified Special Edition cohort.",
+      info: "https://cloud.google.com/learn/certification/agentic-architect",
+    },
+    {
       title: "Google Cloud Generative AI Leader",
       issuer: "Google Cloud",
       logo: "google",
