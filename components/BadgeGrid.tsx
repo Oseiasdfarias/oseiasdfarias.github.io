@@ -4,12 +4,10 @@ import { ArrowUpRight } from 'lucide-react';
 import { CredentialData, Language } from '../types';
 import { BRANDS } from './brands';
 import { BrandMark } from './BrandMark';
-import { asset, verifierName } from './Credentials';
+import { MONO, asset, verifierName } from './credentialUtils';
 
 // ─── Badges fora do destaque ─────────────────────────────────────────────────
 // Cards médios numa grade; chips filtram por emissor (campo `logo`).
-
-const MONO = "'Space Grotesk', -apple-system, sans-serif";
 
 const BadgeCard: React.FC<{ c: CredentialData; pt: boolean }> = ({ c, pt }) => {
   const href = c.verify ?? c.certificate;
@@ -67,7 +65,7 @@ export const BadgeGrid: React.FC<{ items: CredentialData[]; lang: Language }> = 
       )}
       <div className="badge-grid">
         {shown.map((c, i) => (
-          <motion.div key={c.title} initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }}
+          <motion.div key={`${c.logo}:${c.title}`} initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-20px' }} transition={{ duration: 0.4, delay: Math.min(i, 8) * 0.03 }}>
             <BadgeCard c={c} pt={pt} />
           </motion.div>

@@ -5,25 +5,12 @@ import { CredentialData, Language } from '../types';
 import { CERT_PLATFORMS } from '../content';
 import { BrandMark } from './BrandMark';
 import { BadgeGrid } from './BadgeGrid';
-
-const MONO = "'Space Grotesk', -apple-system, sans-serif";  // labels in sans (warm editorial style)
-const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
-export const asset = (p: string) => (p.startsWith('http') ? p : `${BASE}${p}`);
+import { MONO, asset, verifierName } from './credentialUtils';
 
 const linkStyle: React.CSSProperties = {
   display: 'inline-flex', alignItems: 'center', gap: 6, fontFamily: MONO, fontSize: 11,
   padding: '7px 12px', borderRadius: 6, border: '1px solid var(--line)', color: 'var(--fg)',
   textDecoration: 'none', background: 'var(--bg)',
-};
-
-// Nome do site de verificação a partir do link (Credly para a AWS, Databricks Academy, Anthropic, Google Skills)
-export const verifierName = (url: string) => {
-  const host = new URL(url).hostname;
-  if (host.includes('credly')) return 'Credly';
-  if (host.includes('databricks')) return 'Databricks';
-  if (host.includes('claude') || host.includes('anthropic')) return 'Anthropic';
-  if (host.includes('skills.google')) return 'Google Skills';
-  return host.replace(/^www\./, '');
 };
 
 /** A conquered credential: badge, details, verification and the certificate itself. */
