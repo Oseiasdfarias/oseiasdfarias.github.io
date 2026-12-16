@@ -1,27 +1,16 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, BadgeCheck, FileText, Target } from 'lucide-react';
+import { ArrowUpRight, Award, BadgeCheck, FileText, Target, Ticket } from 'lucide-react';
 import { CredentialData, Language } from '../types';
 import { CERT_PLATFORMS } from '../content';
 import { BrandMark } from './BrandMark';
-
-const MONO = "'Space Grotesk', -apple-system, sans-serif";  // labels in sans (warm editorial style)
-const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
-const asset = (p: string) => (p.startsWith('http') ? p : `${BASE}${p}`);
+import { BadgeGrid } from './BadgeGrid';
+import { MONO, asset, verifierName } from './credentialUtils';
 
 const linkStyle: React.CSSProperties = {
   display: 'inline-flex', alignItems: 'center', gap: 6, fontFamily: MONO, fontSize: 11,
   padding: '7px 12px', borderRadius: 6, border: '1px solid var(--line)', color: 'var(--fg)',
   textDecoration: 'none', background: 'var(--bg)',
-};
-
-// Nome do site de verificação a partir do link (Credly para a AWS, Databricks para os badges da Databricks Academy)
-const verifierName = (url: string) => {
-  const host = new URL(url).hostname;
-  if (host.includes('credly')) return 'Credly';
-  if (host.includes('databricks')) return 'Databricks';
-  if (host.includes('claude') || host.includes('anthropic')) return 'Anthropic';
-  return host.replace(/^www\./, '');
 };
 
 /** A conquered credential: badge, details, verification and the certificate itself. */
@@ -60,10 +49,11 @@ const Earned: React.FC<{ c: CredentialData; pt: boolean }> = ({ c, pt }) => (
 /** A credential in preparation: a compact row with the exam code and the official page. */
 const Planned: React.FC<{ c: CredentialData; pt: boolean }> = ({ c }) => (
   <a href={c.info} target="_blank" rel="noopener noreferrer" className="mod card-interactive brand-host" style={{
-    display: 'grid', gridTemplateColumns: '36px minmax(0,1fr) auto', gap: 14, alignItems: 'start', padding: '14px 16px',
+    display: 'grid', gridTemplateColumns: '48px minmax(0,1fr) auto', gridTemplateRows: '1fr auto', columnGap: 14, rowGap: 12,
+    alignItems: 'start', padding: '14px 16px',
     border: '1px solid var(--line)', borderRadius: 8, background: 'var(--panel)', color: 'var(--fg)', textDecoration: 'none',
   }}>
-    <span className="brand-host" style={{ marginTop: 2 }}><BrandMark id={c.logo} height={24} maxWidth={36} /></span>
+    <span className="brand-host" style={{ marginTop: 2 }}><BrandMark id={c.logo} height={34} maxWidth={48} /></span>
     <div>
       <div style={{ fontSize: 14.5, fontWeight: 500, lineHeight: 1.3 }}>{c.title} <span style={{ color: 'var(--fg-soft)' }}>· {c.level}</span></div>
       <div style={{ fontSize: 12.5, lineHeight: 1.5, color: 'var(--fg-muted)', marginTop: 4 }}>{c.description}</div>
@@ -71,26 +61,44 @@ const Planned: React.FC<{ c: CredentialData; pt: boolean }> = ({ c }) => (
     <span style={{ fontFamily: MONO, fontSize: 10.5, color: 'var(--fg-soft)', whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
       {c.code} <ArrowUpRight size={12} />
     </span>
+    {/* Status até o exame: largura toda do cartão, sempre na base, mesma altura nos cartões */}
+    {c.progress && (
+      <div style={{ gridColumn: '1 / -1', display: 'flex', alignItems: 'center', gap: 10, padding: '8px 12px', borderRadius: 6,
+        minHeight: 64, boxSizing: 'border-box', fontFamily: MONO, fontSize: 11.5, lineHeight: 1.4, color: 'var(--accent)',
+        border: '1px solid color-mix(in srgb, var(--accent) 40%, transparent)',
+        background: 'color-mix(in srgb, var(--accent) 8%, transparent)' }}>
+        <Ticket size={18} style={{ flexShrink: 0 }} /> {c.progress}
+      </div>
+    )}
   </a>
 );
 
 export const Credentials: React.FC<{ items: CredentialData[]; lang: Language }> = ({ items, lang }) => {
   const pt = lang === 'pt';
   const earned = items.filter(c => c.status === 'earned');
+  const featured = earned.filter(c => c.featured);
+  const rest = earned.filter(c => !c.featured);
   const planned = items.filter(c => c.status === 'planned');
+  const label: React.CSSProperties = { display: 'flex', alignItems: 'center', gap: 10, margin: '30px 0 12px', fontFamily: MONO, fontSize: 11,
+    letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--fg-muted)' };
   return (
     <div>
-      {earned.map((c, i) => (
+      {featured.map((c, i) => (
         <motion.div key={c.title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.6, delay: i * 0.06, ease: [0.2, 0.7, 0.2, 1] }}
           style={{ marginBottom: 14 }}>
           <Earned c={c} pt={pt} />
         </motion.div>
       ))}
+      {rest.length > 0 && (
+        <>
+          <div style={label}><Award size={14} /> Badges</div>
+          <BadgeGrid items={rest} lang={lang} />
+        </>
+      )}
       {planned.length > 0 && (
         <>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, margin: '30px 0 12px', fontFamily: MONO, fontSize: 11,
-            letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--fg-muted)' }}>
+          <div style={label}>
             <Target size={14} /> {pt ? 'Em preparação' : 'In preparation'}
           </div>
           <div className="cred-planned">
