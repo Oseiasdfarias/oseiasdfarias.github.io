@@ -775,9 +775,12 @@ export const getCredentials = (lang: Language): CredentialData[] => {
       status: "planned",
       level: "Professional",
       description: pt
-        ? "Arquitetura de agentes no Google Cloud com confiabilidade, custo, segurança e escala: ADK, Agent Skills, AgentOps e sistemas multiagente. Prova em duas partes (questões e laboratórios práticos). Selecionado para a turma Get Certified Special Edition."
-        : "Agent architecture on Google Cloud with reliability, cost, security and scale in mind: ADK, Agent Skills, AgentOps and multi-agent systems. Two-part exam (questions and hands-on labs). Selected for the Get Certified Special Edition cohort.",
+        ? "Arquitetura de agentes no Google Cloud com confiabilidade, custo, segurança e escala: ADK, Agent Skills, AgentOps e sistemas multiagente. Prova em duas partes (questões e laboratórios práticos)."
+        : "Agent architecture on Google Cloud with reliability, cost, security and scale in mind: ADK, Agent Skills, AgentOps and multi-agent systems. Two-part exam (questions and hands-on labs).",
       info: "https://cloud.google.com/learn/certification/agentic-architect",
+      progress: pt
+        ? "Aprovado na turma Get Certified Special Edition · fazendo os cursos no Google Skills para garantir o voucher"
+        : "Accepted into the Get Certified Special Edition cohort · taking the Google Skills courses to earn the exam voucher",
     },
     {
       title: "Google Cloud Generative AI Leader",
@@ -786,9 +789,12 @@ export const getCredentials = (lang: Language): CredentialData[] => {
       status: "planned",
       level: "Foundational",
       description: pt
-        ? "Fundamentos de IA generativa, ofertas de IA generativa do Google Cloud, técnicas para melhorar a saída dos modelos e estratégia de negócio para soluções de IA generativa. Trilha preparatória Gen AI Leader concluída (5 badges acima)."
-        : "Gen AI fundamentals, Google Cloud's gen AI offerings, techniques to improve model output, and business strategy for gen AI solutions. Gen AI Leader prep learning path completed (5 badges above).",
+        ? "Fundamentos de IA generativa, ofertas de IA generativa do Google Cloud, técnicas para melhorar a saída dos modelos e estratégia de negócio para soluções de IA generativa."
+        : "Gen AI fundamentals, Google Cloud's gen AI offerings, techniques to improve model output, and business strategy for gen AI solutions.",
       info: "https://cloud.google.com/learn/certification/generative-ai-leader",
+      progress: pt
+        ? "Trilha preparatória concluída (5 badges acima) · voucher solicitado"
+        : "Prep learning path completed (5 badges above) · exam voucher requested",
     },
     {
       title: "AWS Certified AI Practitioner",
@@ -801,6 +807,9 @@ export const getCredentials = (lang: Language): CredentialData[] => {
         ? "Fundamentos de IA, ML e IA generativa na AWS, uso responsável e segurança."
         : "Foundations of AI, ML and generative AI on AWS, responsible use and security.",
       info: "https://aws.amazon.com/certification/certified-ai-practitioner/",
+      progress: pt
+        ? "Estudando pela trilha da Escola da Nuvem"
+        : "Studying through the Escola da Nuvem learning track",
     },
     // ── Fora da tela até a preparação começar: para mostrar, tire do comentário ──
     /*

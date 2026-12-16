@@ -178,6 +178,8 @@ export interface CredentialData {
   certificateImage?: string;
   verify?: string;
   info?: string;
+  /** Em preparação: em que pé está o caminho até o exame (trilha, voucher) */
+  progress?: string;
 }
 
 export interface ResearchData {

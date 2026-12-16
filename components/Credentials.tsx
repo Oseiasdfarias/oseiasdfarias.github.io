@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Award, BadgeCheck, FileText, Target } from 'lucide-react';
+import { ArrowUpRight, Award, BadgeCheck, FileText, Target, Ticket } from 'lucide-react';
 import { CredentialData, Language } from '../types';
 import { CERT_PLATFORMS } from '../content';
 import { BrandMark } from './BrandMark';
@@ -56,6 +56,14 @@ const Planned: React.FC<{ c: CredentialData; pt: boolean }> = ({ c }) => (
     <div>
       <div style={{ fontSize: 14.5, fontWeight: 500, lineHeight: 1.3 }}>{c.title} <span style={{ color: 'var(--fg-soft)' }}>· {c.level}</span></div>
       <div style={{ fontSize: 12.5, lineHeight: 1.5, color: 'var(--fg-muted)', marginTop: 4 }}>{c.description}</div>
+      {c.progress && (
+        <div style={{ display: 'inline-flex', alignItems: 'flex-start', gap: 6, marginTop: 10, padding: '5px 9px', borderRadius: 6,
+          fontFamily: MONO, fontSize: 11.5, lineHeight: 1.4, color: 'var(--accent)',
+          border: '1px solid color-mix(in srgb, var(--accent) 40%, transparent)',
+          background: 'color-mix(in srgb, var(--accent) 8%, transparent)' }}>
+          <Ticket size={13} style={{ flexShrink: 0, marginTop: 1 }} /> {c.progress}
+        </div>
+      )}
     </div>
     <span style={{ fontFamily: MONO, fontSize: 10.5, color: 'var(--fg-soft)', whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
       {c.code} <ArrowUpRight size={12} />
