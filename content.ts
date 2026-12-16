@@ -791,6 +791,20 @@ export const getCredentials = (lang: Language): CredentialData[] => {
       info: "https://cloud.google.com/learn/certification/generative-ai-leader",
     },
     {
+      title: "AWS Certified AI Practitioner",
+      issuer: "Amazon Web Services",
+      logo: "aws",
+      status: "planned",
+      level: "Foundational",
+      code: "AIF-C01",
+      description: pt
+        ? "Fundamentos de IA, ML e IA generativa na AWS, uso responsável e segurança."
+        : "Foundations of AI, ML and generative AI on AWS, responsible use and security.",
+      info: "https://aws.amazon.com/certification/certified-ai-practitioner/",
+    },
+    // ── Fora da tela até a preparação começar: para mostrar, tire do comentário ──
+    /*
+    {
       title: "AWS Certified Generative AI Developer",
       issuer: "Amazon Web Services",
       logo: "aws",
@@ -815,18 +829,6 @@ export const getCredentials = (lang: Language): CredentialData[] => {
       info: "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/",
     },
     {
-      title: "AWS Certified AI Practitioner",
-      issuer: "Amazon Web Services",
-      logo: "aws",
-      status: "planned",
-      level: "Foundational",
-      code: "AIF-C01",
-      description: pt
-        ? "Fundamentos de IA, ML e IA generativa na AWS, uso responsável e segurança."
-        : "Foundations of AI, ML and generative AI on AWS, responsible use and security.",
-      info: "https://aws.amazon.com/certification/certified-ai-practitioner/",
-    },
-    {
       title: "Claude Certified Architect",
       issuer: "Anthropic",
       logo: "anthropic",
@@ -838,6 +840,7 @@ export const getCredentials = (lang: Language): CredentialData[] => {
         : "Designing and building agent systems with Claude: tools, MCP, context, evaluation and safety.",
       info: "https://www.claude.com/blog/four-role-based-claude-certifications",
     },
+    */
   ];
 };
 
