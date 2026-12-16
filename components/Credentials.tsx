@@ -49,25 +49,27 @@ const Earned: React.FC<{ c: CredentialData; pt: boolean }> = ({ c, pt }) => (
 /** A credential in preparation: a compact row with the exam code and the official page. */
 const Planned: React.FC<{ c: CredentialData; pt: boolean }> = ({ c }) => (
   <a href={c.info} target="_blank" rel="noopener noreferrer" className="mod card-interactive brand-host" style={{
-    display: 'grid', gridTemplateColumns: '36px minmax(0,1fr) auto', gap: 14, alignItems: 'start', padding: '14px 16px',
+    display: 'grid', gridTemplateColumns: '48px minmax(0,1fr) auto', gridTemplateRows: '1fr auto', columnGap: 14, rowGap: 12,
+    alignItems: 'start', padding: '14px 16px',
     border: '1px solid var(--line)', borderRadius: 8, background: 'var(--panel)', color: 'var(--fg)', textDecoration: 'none',
   }}>
-    <span className="brand-host" style={{ marginTop: 2 }}><BrandMark id={c.logo} height={24} maxWidth={36} /></span>
+    <span className="brand-host" style={{ marginTop: 2 }}><BrandMark id={c.logo} height={34} maxWidth={48} /></span>
     <div>
       <div style={{ fontSize: 14.5, fontWeight: 500, lineHeight: 1.3 }}>{c.title} <span style={{ color: 'var(--fg-soft)' }}>· {c.level}</span></div>
       <div style={{ fontSize: 12.5, lineHeight: 1.5, color: 'var(--fg-muted)', marginTop: 4 }}>{c.description}</div>
-      {c.progress && (
-        <div style={{ display: 'inline-flex', alignItems: 'flex-start', gap: 6, marginTop: 10, padding: '5px 9px', borderRadius: 6,
-          fontFamily: MONO, fontSize: 11.5, lineHeight: 1.4, color: 'var(--accent)',
-          border: '1px solid color-mix(in srgb, var(--accent) 40%, transparent)',
-          background: 'color-mix(in srgb, var(--accent) 8%, transparent)' }}>
-          <Ticket size={13} style={{ flexShrink: 0, marginTop: 1 }} /> {c.progress}
-        </div>
-      )}
     </div>
     <span style={{ fontFamily: MONO, fontSize: 10.5, color: 'var(--fg-soft)', whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
       {c.code} <ArrowUpRight size={12} />
     </span>
+    {/* Status até o exame: largura toda do cartão, sempre na base, mesma altura nos cartões */}
+    {c.progress && (
+      <div style={{ gridColumn: '1 / -1', display: 'flex', alignItems: 'center', gap: 10, padding: '8px 12px', borderRadius: 6,
+        minHeight: 64, boxSizing: 'border-box', fontFamily: MONO, fontSize: 11.5, lineHeight: 1.4, color: 'var(--accent)',
+        border: '1px solid color-mix(in srgb, var(--accent) 40%, transparent)',
+        background: 'color-mix(in srgb, var(--accent) 8%, transparent)' }}>
+        <Ticket size={18} style={{ flexShrink: 0 }} /> {c.progress}
+      </div>
+    )}
   </a>
 );
 

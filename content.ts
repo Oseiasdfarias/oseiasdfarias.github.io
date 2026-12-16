@@ -779,8 +779,8 @@ export const getCredentials = (lang: Language): CredentialData[] => {
         : "Agent architecture on Google Cloud with reliability, cost, security and scale in mind: ADK, Agent Skills, AgentOps and multi-agent systems. Two-part exam (questions and hands-on labs).",
       info: "https://cloud.google.com/learn/certification/agentic-architect",
       progress: pt
-        ? "Aprovado na turma Get Certified Special Edition · fazendo os cursos no Google Skills para garantir o voucher"
-        : "Accepted into the Get Certified Special Edition cohort · taking the Google Skills courses to earn the exam voucher",
+        ? "Aprovado na turma Get Certified Special Edition · cursos no Google Skills para o voucher"
+        : "Accepted into the Get Certified Special Edition cohort · Google Skills courses for the voucher",
     },
     {
       title: "Google Cloud Generative AI Leader",
