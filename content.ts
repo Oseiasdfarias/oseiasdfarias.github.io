@@ -702,6 +702,67 @@ export const getCredentials = (lang: Language): CredentialData[] => {
       certificateImage: "/assets/certificados/databricks-genai-fundamentals.webp",
       verify: "https://credentials.databricks.com/8169389b-7a73-4b42-9301-a2d0968cd522",
     },
+    // Google Skills: trilha Gen AI Leader (5 cursos), do último para o primeiro
+    {
+      title: "Gen AI Agents: Transform Your Organization",
+      issuer: "Google Cloud · Gen AI Leader",
+      logo: "google",
+      status: "earned",
+      level: pt ? "Badge de conclusão" : "Completion Badge",
+      date: pt ? "dez 2026" : "Dec 2026",
+      description: pt
+        ? "Agentes de IA generativa sob medida para problemas do negócio: modelos, ciclo de raciocínio e ferramentas, com prática construindo um agente básico. Último curso da trilha Gen AI Leader."
+        : "Custom gen AI agents for business problems: models, reasoning loops and tools, with hands-on practice building a basic agent. Final course of the Gen AI Leader learning path.",
+      badge: "/assets/certificados/google-genai-agents-transform-org-badge.webp",
+    },
+    {
+      title: "Gen AI Apps: Transform Your Work",
+      issuer: "Google Cloud · Gen AI Leader",
+      logo: "google",
+      status: "earned",
+      level: pt ? "Badge de conclusão" : "Completion Badge",
+      date: pt ? "dez 2026" : "Dec 2026",
+      description: pt
+        ? "Aplicações de IA generativa do Google (Workspace com Gemini, Gemini Notebook): grounding, RAG, engenharia de prompt e fluxos automatizados."
+        : "Google's gen AI apps (Workspace with Gemini, Gemini Notebook): grounding, RAG, prompt engineering and automated workflows.",
+      badge: "/assets/certificados/google-genai-apps-transform-work-badge.webp",
+    },
+    {
+      title: "Gen AI: Navigate the Landscape",
+      issuer: "Google Cloud · Gen AI Leader",
+      logo: "google",
+      status: "earned",
+      level: pt ? "Badge de conclusão" : "Completion Badge",
+      date: pt ? "dez 2026" : "Dec 2026",
+      description: pt
+        ? "As camadas de uma solução de IA generativa (infraestrutura, modelo, plataforma, agente, aplicação), as ofertas do Google Cloud e os critérios para escolher uma solução."
+        : "The layers of a gen AI solution (infrastructure, model, platform, agent, application), Google Cloud's offerings and how to choose a solution.",
+      badge: "/assets/certificados/google-genai-navigate-landscape-badge.webp",
+    },
+    {
+      title: "Gen AI: Unlock Foundational Concepts",
+      issuer: "Google Cloud · Gen AI Leader",
+      logo: "google",
+      status: "earned",
+      level: pt ? "Badge de conclusão" : "Completion Badge",
+      date: pt ? "dez 2026" : "Dec 2026",
+      description: pt
+        ? "IA, ML e IA generativa, tipos de dados, limites dos modelos de fundação e desafios de uma IA responsável e segura."
+        : "AI vs. ML vs. gen AI, data types, the limits of foundation models and the challenges of responsible, secure AI.",
+      badge: "/assets/certificados/google-genai-foundational-concepts-badge.webp",
+    },
+    {
+      title: "Gen AI: Beyond the Chatbot",
+      issuer: "Google Cloud · Gen AI Leader",
+      logo: "google",
+      status: "earned",
+      level: pt ? "Badge de conclusão" : "Completion Badge",
+      date: pt ? "dez 2026" : "Dec 2026",
+      description: pt
+        ? "Modelos de fundação, engenharia de prompt e como montar uma estratégia de IA generativa para a organização."
+        : "Foundation models, prompt engineering and how to build a gen AI strategy for an organization.",
+      badge: "/assets/certificados/google-genai-beyond-chatbot-badge.webp",
+    },
     {
       title: "AWS Certified Generative AI Developer",
       issuer: "Amazon Web Services",

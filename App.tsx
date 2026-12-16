@@ -1184,7 +1184,7 @@ const App: React.FC = () => {
           borderBottom: '1px solid var(--line)',
         }}>
           <SectionHeader num="§05" title={content.nav.credentials}
-            subtitle={pt ? 'AWS · DATABRICKS · ANTHROPIC' : 'AWS · DATABRICKS · ANTHROPIC'} />
+            subtitle={pt ? 'AWS · DATABRICKS · ANTHROPIC · GOOGLE' : 'AWS · DATABRICKS · ANTHROPIC · GOOGLE'} />
           <Credentials items={credentials} lang={lang} />
         </section>
 
