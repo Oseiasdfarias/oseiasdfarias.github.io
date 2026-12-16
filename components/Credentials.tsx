@@ -1,13 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, BadgeCheck, FileText, Target } from 'lucide-react';
+import { ArrowUpRight, Award, BadgeCheck, FileText, Target } from 'lucide-react';
 import { CredentialData, Language } from '../types';
 import { CERT_PLATFORMS } from '../content';
 import { BrandMark } from './BrandMark';
+import { BadgeGrid } from './BadgeGrid';
 
 const MONO = "'Space Grotesk', -apple-system, sans-serif";  // labels in sans (warm editorial style)
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
-const asset = (p: string) => (p.startsWith('http') ? p : `${BASE}${p}`);
+export const asset = (p: string) => (p.startsWith('http') ? p : `${BASE}${p}`);
 
 const linkStyle: React.CSSProperties = {
   display: 'inline-flex', alignItems: 'center', gap: 6, fontFamily: MONO, fontSize: 11,
@@ -16,7 +17,7 @@ const linkStyle: React.CSSProperties = {
 };
 
 // Nome do site de verificação a partir do link (Credly para a AWS, Databricks para os badges da Databricks Academy)
-const verifierName = (url: string) => {
+export const verifierName = (url: string) => {
   const host = new URL(url).hostname;
   if (host.includes('credly')) return 'Credly';
   if (host.includes('databricks')) return 'Databricks';
@@ -77,20 +78,29 @@ const Planned: React.FC<{ c: CredentialData; pt: boolean }> = ({ c }) => (
 export const Credentials: React.FC<{ items: CredentialData[]; lang: Language }> = ({ items, lang }) => {
   const pt = lang === 'pt';
   const earned = items.filter(c => c.status === 'earned');
+  const featured = earned.filter(c => c.featured);
+  const rest = earned.filter(c => !c.featured);
   const planned = items.filter(c => c.status === 'planned');
+  const label: React.CSSProperties = { display: 'flex', alignItems: 'center', gap: 10, margin: '30px 0 12px', fontFamily: MONO, fontSize: 11,
+    letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--fg-muted)' };
   return (
     <div>
-      {earned.map((c, i) => (
+      {featured.map((c, i) => (
         <motion.div key={c.title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.6, delay: i * 0.06, ease: [0.2, 0.7, 0.2, 1] }}
           style={{ marginBottom: 14 }}>
           <Earned c={c} pt={pt} />
         </motion.div>
       ))}
+      {rest.length > 0 && (
+        <>
+          <div style={label}><Award size={14} /> Badges</div>
+          <BadgeGrid items={rest} lang={lang} />
+        </>
+      )}
       {planned.length > 0 && (
         <>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, margin: '30px 0 12px', fontFamily: MONO, fontSize: 11,
-            letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--fg-muted)' }}>
+          <div style={label}>
             <Target size={14} /> {pt ? 'Em preparação' : 'In preparation'}
           </div>
           <div className="cred-planned">

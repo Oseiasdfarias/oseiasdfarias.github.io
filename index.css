@@ -118,6 +118,15 @@ body {
 /* ── Certificações (credenciais de fornecedor) ─────────────────────── */
 .cred-earned { grid-template-columns: 150px minmax(0, 1fr) minmax(0, 300px); }
 .cred-planned { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 10px; }
+.badge-grid { display: grid; gap: 10px; grid-template-columns: 1fr; margin-top: 14px; }
+@media (min-width: 640px) { .badge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .badge-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.badge-grid > * { display: flex; }
+.badge-card { flex: 1; display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 14px; align-items: center;
+  padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--fg);
+  text-decoration: none; transition: border-color .25s ease; }
+a.badge-card:hover, a.badge-card:focus-visible { border-color: var(--line-2); }
+.badge-title { font-size: 14.5px; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
 @media (max-width: 900px) {
   .cred-earned { grid-template-columns: 1fr; text-align: center; justify-items: center; }
   .cred-earned .cred-body { width: 100%; max-width: 560px; }
@@ -201,11 +210,11 @@ body {
 [data-theme-root] .exp-plate { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: none !important; }
 /* Period and logo share one centred column (on mobile the period stays a plain line above the text). */
 @media (min-width: 641px) { [data-theme-root] .experience-period { display: flex; flex-direction: column; align-items: center; width: 176px; text-align: center; } }
-[data-theme-root] .stack-tile, [data-theme-root] .pv-logo, [data-theme-root] .cert-card,
+[data-theme-root] .stack-tile, [data-theme-root] .pv-logo, [data-theme-root] .cert-card, [data-theme-root] .badge-card,
 [data-theme-root] .cert-platform, [data-theme-root] .chip, [data-theme-root] .tech-tag {
   border-radius: 10px !important; box-shadow: none !important;
 }
-[data-theme-root] .stack-tile, [data-theme-root] .cert-card, [data-theme-root] .cert-platform { background: var(--panel) !important; }
+[data-theme-root] .stack-tile, [data-theme-root] .cert-card, [data-theme-root] .badge-card, [data-theme-root] .cert-platform { background: var(--panel) !important; }
 [data-theme-root] .tech-tag { border-radius: 6px !important; font-family: 'Space Grotesk', sans-serif !important; font-size: 11.5px !important; }
 [data-theme-root] .stack-tile:hover, [data-theme-root] .pv-logo:hover, [data-theme-root] a.cert-card:hover { box-shadow: none !important; }
 
