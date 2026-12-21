@@ -30,9 +30,9 @@ export const translations: Record<Language, Content> = {
       title: "Sobre",
       lede:  "Engenheiro eletricista que migrou para software e IA. Meu foco é IA agêntica: como agentes usam ferramentas, conhecimento e memória com segurança, e como a arquitetura em volta deles se sustenta em produção. Comecei em plantas industriais, por isso me importo com o sistema inteiro, não só com o modelo.",
       paras: [
-        "<strong>Arquitetura agêntica:</strong> no <strong>Secure Agentic Supply Chain</strong> recriei os seis desafios do laboratório <strong>AWS Agentic AI</strong> (microcredencial conquistada) com orquestrador e especialista, ferramentas por <strong>MCP</strong>, delegação por <strong>A2A</strong>, RAG e memória no padrão do <strong>Bedrock AgentCore</strong>, e com o que um sistema real precisa: guardrails com trilha de segurança, dados pessoais pseudonimizados antes do modelo (LGPD), escopo OAuth2 por ferramenta e rede sem saída para a internet. Cada ameaça tem teste de ataque.",
+        "<strong>Arquitetura agêntica:</strong> no <strong>Secure Agentic Supply Chain</strong> recriei os seis desafios do laboratório <strong>AWS Agentic AI</strong> (microcredencial conquistada) com orquestrador e especialista, ferramentas por <strong>MCP</strong>, delegação por <strong>A2A</strong>, RAG e memória no padrão do <strong>Bedrock AgentCore</strong>, e com o que um sistema real precisa: guardrails com trilha de segurança, dados pessoais pseudonimizados antes do modelo (LGPD), escopo OAuth2 por ferramenta e rede sem saída para a internet. Nove ameaças do OWASP Top 10 para LLM têm teste de ataque, e mais de 1.200 testes rodam no CI.",
         "<strong>Pesquisa aplicada (UFABC, projeto financiado pela AFOSR):</strong> num supervisor com <strong>agentes LLM</strong> para um conversor de energia, construí a <strong>memória de casos (RAG)</strong>, que recupera falhas parecidas e reaproveita a receita já validada, cortando 76% das chamadas ao LLM, e a <strong>planta simulada</strong> no Simulink, em software-in-the-loop, com a detecção de falhas (<strong>filtro de Kalman</strong> UKF e CUSUM) e a ligação ao supervisor por ZeroMQ e MQTT. 1º autor no <strong>CBA 2026</strong>.",
-        "<strong>Produção (Verzel):</strong> como <strong>Desenvolvedor Backend & IA</strong>, entreguei funções de voz com IA e integrações multi-tenant na plataforma de agentes <strong>Lunella</strong>, com Java (Quarkus), Vue.js e AWS serverless. Cada cliente conecta a própria conta de voz, com a chave criptografada, e integrei agentes de voz para atendimento por telefone, numa plataforma de mais de 9 microsserviços.",
+        "<strong>Produção (Verzel):</strong> como <strong>Desenvolvedor Backend & IA</strong>, entreguei funções de voz com IA e integrações multi-tenant na plataforma de agentes <strong>Lunella</strong>, com Java (Quarkus), Vue.js e AWS serverless. Cada cliente conecta a própria conta de voz, com a chave criptografada, e integrei agentes de voz para atendimento por telefone, numa plataforma de mais de 9 microsserviços. A função de voz foi peça central da venda da plataforma em modelo white label, e a venda foi fechada.",
         "<strong>Machine Learning como base:</strong> serviço de detecção de anomalias em vibração escalado em réplicas, com modelos no S3 e estado no Redis, que me levou à etapa final do processo de ML Engineering da <strong>Tractian</strong> (top 5%). Mantenho o <strong>Youfy</strong>, laboratório de MLOps com DVC e MLflow, e publiquei no PyPI o <strong>glassllm</strong>, um Transformer em NumPy em que se vê cada cálculo de um LLM.",
         "<strong>Ferramentas do dia a dia:</strong> trabalho em <strong>Linux</strong> tanto em IA, ML, deep learning e ciência de dados quanto na pesquisa do mestrado, com <strong>Docker</strong>, <strong>AWS</strong> e CI/CD com <strong>GitHub Actions</strong>. Uso MATLAB e Simulink para controle, Python para modelos e serviços, Shell para automação, Git para versionar tudo e Claude Code como parte do fluxo de desenvolvimento, do código aos testes.",
       ],
@@ -119,9 +119,9 @@ export const translations: Record<Language, Content> = {
       title: "About",
       lede:  "Electrical engineer who moved into software and AI. My focus is agentic AI: how agents use tools, knowledge and memory safely, and how the architecture around them holds up in production. I started in industrial plants, so I care about the whole system, not only the model.",
       paras: [
-        "<strong>Agentic architecture:</strong> in <strong>Secure Agentic Supply Chain</strong> I rebuilt the six challenges of the <strong>AWS Agentic AI</strong> lab (microcredential earned) with an orchestrator and a specialist, tools over <strong>MCP</strong>, delegation over <strong>A2A</strong>, RAG and memory shaped like <strong>Bedrock AgentCore</strong>, plus what a real system needs: guardrails with a security trace, personal data pseudonymized before the model (LGPD), an OAuth2 scope per tool and a network with no route out. Every threat has an attack test.",
+        "<strong>Agentic architecture:</strong> in <strong>Secure Agentic Supply Chain</strong> I rebuilt the six challenges of the <strong>AWS Agentic AI</strong> lab (microcredential earned) with an orchestrator and a specialist, tools over <strong>MCP</strong>, delegation over <strong>A2A</strong>, RAG and memory shaped like <strong>Bedrock AgentCore</strong>, plus what a real system needs: guardrails with a security trace, personal data pseudonymized before the model (LGPD), an OAuth2 scope per tool and a network with no route out. Nine OWASP Top 10 for LLM threats have attack tests, and 1,200+ tests run in CI.",
         "<strong>Applied research (UFABC, AFOSR-funded project):</strong> in a supervisor where <strong>LLM agents</strong> close the loop with a power converter, I built the <strong>case memory (RAG)</strong>, which retrieves similar faults and reuses the already validated recipe, cutting LLM calls by 76%, and the <strong>simulated plant</strong> in Simulink, in software-in-the-loop, with its fault detection (an <strong>unscented Kalman filter</strong> and CUSUM) and its link to the supervisor over ZeroMQ and MQTT. First author at <strong>CBA 2026</strong>.",
-        "<strong>Production (Verzel):</strong> as a <strong>Backend & AI Developer</strong>, I delivered voice AI features and multi-tenant integrations for <strong>Lunella</strong>, an AI agent platform, with Java (Quarkus), Vue.js and AWS serverless. Each client connects its own voice account, with the key stored encrypted, and I integrated voice agents for phone support, on a platform of 9+ microservices.",
+        "<strong>Production (Verzel):</strong> as a <strong>Backend & AI Developer</strong>, I delivered voice AI features and multi-tenant integrations for <strong>Lunella</strong>, an AI agent platform, with Java (Quarkus), Vue.js and AWS serverless. Each client connects its own voice account, with the key stored encrypted, and I integrated voice agents for phone support, on a platform of 9+ microservices. The voice feature was central to selling the platform as a white-label product, and the deal closed.",
         "<strong>Machine learning as the foundation:</strong> a vibration anomaly detection service scaled across replicas, with models in S3 and state in Redis, which took me to the final stage of <strong>Tractian</strong>'s ML Engineering hiring process (top 5%). I maintain <strong>Youfy</strong>, an MLOps lab with DVC and MLflow, and published <strong>glassllm</strong> on PyPI, a NumPy Transformer where you see every calculation of an LLM.",
         "<strong>Everyday tools:</strong> I work on <strong>Linux</strong> for AI, ML, deep learning and data science as well as for my master's research, with <strong>Docker</strong>, <strong>AWS</strong> and CI/CD with <strong>GitHub Actions</strong>. I use MATLAB and Simulink for control, Python for models and services, Shell for automation, Git for versioning everything and Claude Code as part of my development workflow, from code to tests.",
       ],
@@ -201,7 +201,7 @@ export const getResearch = (lang: Language): ResearchData[] => [
       name:   "IDRA",
       full:   lang === 'pt' ? "Inteligência em Diagnóstico e Reconfiguração para Antifragilidade" : "Intelligent Diagnosis and Reconfiguration for Antifragility",
       line:   lang === 'pt' ? "Agentes LLM e Controle Autônomo" : "LLM Agents and Autonomous Control",
-      note:   lang === 'pt' ? "Projeto financiado pela AFOSR (Força Aérea dos EUA)" : "Funded by the U.S. Air Force Office of Scientific Research",
+      note:   lang === 'pt' ? "Projeto financiado pela AFOSR (Força Aérea dos EUA), bolsa FUNDEP" : "Funded by the U.S. Air Force Office of Scientific Research; FUNDEP fellowship",
     },
   },
   {
@@ -243,19 +243,19 @@ export const getProjects = (lang: Language): ProjectData[] => {
       status:   "open source",
       metrics: [
         { label: pt ? "Desafios do lab AWS" : "AWS lab challenges", value: "6 / 6" },
-        { label: pt ? "Ameaças com teste" : "Threats with tests", value: "9" },
-        { label: pt ? "Testes" : "Tests", value: "~580" },
+        { label: pt ? "Testes" : "Tests", value: pt ? "1.200+" : "1,200+" },
+        { label: pt ? "Acurácia do guardrail" : "Guardrail accuracy", value: pt ? "0,77 → 0,94" : "0.77 → 0.94" },
       ],
       problem:  pt
         ? "Agentes de LLM recebem perguntas com CPF e nomes, leem documentos que podem conter injeção de prompt, lembram conversas e chamam ferramentas com permissão de escrita. Sem controles, os dados pessoais vão parar no provedor do modelo e um documento malicioso muda o comportamento do agente."
         : "LLM agents receive questions with CPFs and names, read documents that may carry prompt injections, remember conversations and call tools with write access. Without controls, personal data ends up at the model provider and a malicious document changes the agent's behaviour.",
       solution: pt
-        ? "Orquestrador (Strands, contrato do AgentCore Runtime) com guardrails no padrão Bedrock e trace de segurança; CPF, CNPJ e CNH validados por dígito e trocados por pseudônimos num cofre cifrado (Valkey) antes do modelo; ferramentas por MCP com escopo OAuth2 por ferramenta (Keycloak); especialista de documentos por A2A que põe em quarentena trechos envenenados (OpenSearch k-NN); memória que só guarda pseudônimos; e rede sem saída para a internet, com um único proxy de saída."
-        : "An orchestrator (Strands, AgentCore Runtime contract) with Bedrock-style guardrails and a security trace; CPF, CNPJ and CNH validated by check digit and swapped for pseudonyms in an encrypted vault (Valkey) before the model; tools over MCP with an OAuth2 scope per tool (Keycloak); a document specialist over A2A that quarantines poisoned chunks (OpenSearch k-NN); memory that stores only pseudonyms; and a network with no route out except one egress proxy.",
+        ? "Orquestrador (Strands, contrato do AgentCore Runtime) com guardrails no padrão Bedrock e trace de segurança; CPF, CNPJ e CNH validados por dígito e trocados por pseudônimos num cofre cifrado (Valkey) antes do modelo; ferramentas por MCP com escopo OAuth2 por ferramenta (Keycloak); especialista de documentos por A2A que põe em quarentena trechos envenenados (OpenSearch k-NN); memória que só guarda pseudônimos; toda escrita aprovada por uma pessoa; fila assíncrona com idempotência, retry com circuit breaker e modelo reserva local; observabilidade com OpenTelemetry e Langfuse; e rede sem saída para a internet, com um único proxy de saída."
+        : "An orchestrator (Strands, AgentCore Runtime contract) with Bedrock-style guardrails and a security trace; CPF, CNPJ and CNH validated by check digit and swapped for pseudonyms in an encrypted vault (Valkey) before the model; tools over MCP with an OAuth2 scope per tool (Keycloak); a document specialist over A2A that quarantines poisoned chunks (OpenSearch k-NN); memory that stores only pseudonyms; every write approved by a person; an async queue with idempotency, retries with a circuit breaker and a local fallback model; observability with OpenTelemetry and Langfuse; and a network with no route out except one egress proxy.",
       impact: pt
-        ? "Construído depois de conquistar a microcredencial AWS Agentic AI Demonstrated. Cada camada passou por revisão independente com as falhas corrigidas por teste, e a documentação explica como levar tudo para o Amazon Bedrock AgentCore."
-        : "Built after earning the AWS Agentic AI Demonstrated microcredential. Every layer went through an independent review with each finding fixed test-first, and the documentation explains how to take it all to Amazon Bedrock AgentCore.",
-      tags:  ["Python", "Strands Agents", "MCP", "A2A", "Bedrock AgentCore", "Presidio", "Keycloak", "OpenSearch", "Docker"],
+        ? "Construído depois de conquistar a microcredencial AWS Agentic AI Demonstrated. Nove ameaças do OWASP Top 10 para LLM têm teste de ataque, e avaliações offline (guardrails, dados pessoais, busca e agente) barram regressão no CI. O guardrail em cascata subiu a acurácia de 0,77 para 0,94 com 25% menos chamadas ao modelo. 28 decisões de arquitetura documentadas, e a documentação explica como levar tudo para o Amazon Bedrock AgentCore."
+        : "Built after earning the AWS Agentic AI Demonstrated microcredential. Nine OWASP Top 10 for LLM threats have attack tests, and offline evals (guardrails, personal data, retrieval and agent) block regressions in CI. A cascading guardrail raised accuracy from 0.77 to 0.94 with 25% fewer model calls. 28 documented architecture decisions, and the documentation explains how to take it all to Amazon Bedrock AgentCore.",
+      tags:  ["Python", "Strands Agents", "MCP", "A2A", "Bedrock AgentCore", "LiteLLM", "Langfuse", "Presidio", "Keycloak", "OpenSearch", "Docker"],
       link:  "https://oseiasdfarias.github.io/secure-agentic-supply-chain/",
       github: "https://github.com/oseiasdfarias/secure-agentic-supply-chain",
     },
@@ -382,8 +382,8 @@ export const getExperience = (lang: Language): ExperienceData[] => {
       type:        "industry",
       current:     false,
       description: pt
-        ? "Funcionalidades de ponta a ponta na Lunella, plataforma de agentes de IA: funções de voz em que cada empresa cliente conecta a própria conta de IA de voz, com chave guardada criptografada e prévia das vozes; integração com uma plataforma de agentes de voz para atendimento por telefone, com cadastro de números e transferência entre agentes especialistas. Plataforma com 9+ microsserviços: agentes LLM (TaskingAI), Java reativo (Quarkus, PostgreSQL, Redis, Keycloak), Vue.js, GraphQL e serviços serverless na AWS."
-        : "End-to-end features for Lunella, an AI agent platform: voice features where each customer company connects its own voice AI account, with encrypted key storage and voice previews; integration with a voice-agent platform so customers run their agents over the phone, with phone number setup and call routing between specialist agents. A 9+ microservice platform: LLM agents (TaskingAI), reactive Java (Quarkus, PostgreSQL, Redis, Keycloak), Vue.js, GraphQL and AWS serverless services.",
+        ? "Funcionalidades de ponta a ponta na Lunella, plataforma de agentes de IA: funções de voz em que cada empresa cliente conecta a própria conta de IA de voz, com chave guardada criptografada e prévia das vozes; integração com uma plataforma de agentes de voz para atendimento por telefone, com cadastro de números e transferência entre agentes especialistas. Plataforma com 9+ microsserviços: agentes LLM (TaskingAI), Java reativo (Quarkus, PostgreSQL, Redis, Keycloak), Vue.js, GraphQL e serviços serverless na AWS. A função de voz foi peça central da venda da plataforma em modelo white label (venda fechada), e entreguei assistentes de IA para empresas clientes, em produção."
+        : "End-to-end features for Lunella, an AI agent platform: voice features where each customer company connects its own voice AI account, with encrypted key storage and voice previews; integration with a voice-agent platform so customers run their agents over the phone, with phone number setup and call routing between specialist agents. A 9+ microservice platform: LLM agents (TaskingAI), reactive Java (Quarkus, PostgreSQL, Redis, Keycloak), Vue.js, GraphQL and AWS serverless services. The voice feature was central to selling the platform as a white-label product (deal closed), and I delivered AI assistants to customer companies, running in production.",
       tags: ["Java", "Quarkus", "Vue.js", "GraphQL", "AWS Lambda", "LLM agents", "Voice AI"],
     },
     {
@@ -409,6 +409,18 @@ export const getExperience = (lang: Language): ExperienceData[] => {
         ? "Iniciativas para fortalecer e expandir a comunidade de egressos do ONE, programa de formação em front-end e back-end com 6 meses e mais de 500 horas. Convidado pela Oracle para falar sobre o programa no TDC Summit Porto Alegre (Inteligência Artificial), em dezembro de 2024."
         : "Initiatives to strengthen and grow the alumni community of ONE, a 6-month front-end and back-end training program with 500+ hours. Invited by Oracle to talk about the program at TDC Summit Porto Alegre (Artificial Intelligence) in December 2024.",
       tags: [pt ? "Comunidade" : "Community", pt ? "Voluntariado" : "Volunteering", pt ? "Palestra" : "Talk"],
+    },
+    {
+      title:       pt ? "Oficial de Manutenção (terceirizado)"           : "Maintenance Officer (contractor)",
+      company:     "Dow",
+      brand:       "dow",
+      period:      pt ? "jul 2024 a fev 2025"                            : "Jul 2024 to Feb 2025",
+      type:        "industry",
+      current:     false,
+      description: pt
+        ? "Planta de Breu Branco (PA). Escrevi e revisei procedimentos operacionais padrão da manutenção elétrica e mecânica, com classificação de risco das atividades, abri processos de gestão de mudança (MOC) e diagnostiquei falhas elétricas e eletromecânicas em campo."
+        : "Breu Branco plant (Pará). I wrote and revised standard operating procedures for electrical and mechanical maintenance, with risk classification of each activity, opened management-of-change (MOC) requests and diagnosed electrical and electromechanical faults in the field.",
+      tags: [pt ? "Manutenção industrial" : "Industrial maintenance", pt ? "Procedimentos" : "Procedures", "MOC"],
     },
     {
       title:       pt ? "Estagiário em Engenharia Elétrica"              : "Electrical Engineering Intern",
@@ -493,6 +505,14 @@ export const getPublications = (lang: Language): PublicationData[] => {
       link:        "https://ojs.sba.org.br/index.php/cba/article/view/5966",
       description: pt ? "Farias, O. D. (1º autor), Teixeira, R. B. Controle preditivo com modelo identificado online para inversores conectados à rede."
                       : "Farias, O. D. (first author), Teixeira, R. B. Predictive control with an online-identified model for grid-connected inverters.",
+    },
+    {
+      title:       pt ? "Explorando o potencial do Laboratório Virtual de Controle de Sistemas com VPython no ensino de Engenharia: análise e perspectivas para o futuro"
+                       : "Exploring the Potential of the VPython Virtual Control Systems Laboratory in Engineering Education: Analysis and Prospects",
+      venue:       pt ? "COBENGE 2023 · anais" : "COBENGE 2023 · proceedings",
+      date:        "2023",
+      description: pt ? "Cota, Y. O., Farias, O. D., Teixeira, R. B., Bayma, R. S. e outros. Laboratório virtual de controle com simuladores 3D em VPython para o ensino de engenharia."
+                      : "Cota, Y. O., Farias, O. D., Teixeira, R. B., Bayma, R. S. et al. A virtual control lab with 3D VPython simulators for engineering education.",
     },
     {
       title:       pt ? "Desenvolvimento de protótipo e gêmeo digital como ferramenta para um laboratório virtual com foco em modelagem e controle de sistemas dinâmicos"
