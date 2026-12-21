@@ -255,6 +255,9 @@ export const getProjects = (lang: Language): ProjectData[] => {
       impact: pt
         ? "Construído depois de conquistar a microcredencial AWS Agentic AI Demonstrated. Nove ameaças do OWASP Top 10 para LLM têm teste de ataque, e avaliações offline (guardrails, dados pessoais, busca e agente) barram regressão no CI. O guardrail em cascata subiu a acurácia de 0,77 para 0,94 com 25% menos chamadas ao modelo. 28 decisões de arquitetura documentadas, e a documentação explica como levar tudo para o Amazon Bedrock AgentCore."
         : "Built after earning the AWS Agentic AI Demonstrated microcredential. Nine OWASP Top 10 for LLM threats have attack tests, and offline evals (guardrails, personal data, retrieval and agent) block regressions in CI. A cascading guardrail raised accuracy from 0.77 to 0.94 with 25% fewer model calls. 28 documented architecture decisions, and the documentation explains how to take it all to Amazon Bedrock AgentCore.",
+      diagram: { src: "/assets/arquitetura/secure_agentic_aws.webp", caption: pt
+        ? "Arquitetura alvo na AWS (Amazon Bedrock AgentCore): projetada, não provisionada. O sistema roda localmente com Docker Compose, com um substituto de código aberto para cada serviço."
+        : "Target architecture on AWS (Amazon Bedrock AgentCore): designed, not provisioned. The system runs locally on Docker Compose, with an open-source stand-in for each service." },
       tags:  ["Python", "Strands Agents", "MCP", "A2A", "Bedrock AgentCore", "LiteLLM", "Langfuse", "Presidio", "Keycloak", "OpenSearch", "Docker"],
       link:  "https://oseiasdfarias.github.io/secure-agentic-supply-chain/",
       github: "https://github.com/oseiasdfarias/secure-agentic-supply-chain",
@@ -283,6 +286,9 @@ export const getProjects = (lang: Language): ProjectData[] => {
       impact: pt
         ? "Em 40 casos com resposta conhecida, um pipeline fixo com uma chamada ao LLM acertou 39, contra 33 do agente, com 6 vezes menos tokens. A medição mostrou onde o agente não compensa."
         : "On 40 cases with a known answer, a fixed pipeline with one LLM call got 39 right against the agent's 33, with 6x fewer tokens. The measurement showed where an agent does not pay off.",
+      diagram: { src: "/assets/arquitetura/rastro_arch.webp", caption: pt
+        ? "Agente LangGraph com ferramentas validadas sobre CRM e ERP sintéticos no Postgres; checagem de evidência e revisão humana antes do relatório; LiteLLM com cache no Redis e traces no Langfuse."
+        : "LangGraph agent with validated tools over a synthetic CRM and ERP in Postgres; evidence check and human review before the report; LiteLLM with a Redis cache and Langfuse traces." },
       tags:  ["Python", "LangGraph", "LiteLLM", "pgvector", "FastAPI", "Docker"],
       link:  "",
       github: "https://github.com/Oseiasdfarias/rastro-agent",
@@ -311,6 +317,9 @@ export const getProjects = (lang: Language): ProjectData[] => {
       impact: pt
         ? "Top 5% dos candidatos no Tech Fast Track 2026 da Tractian e etapa final com o time de ML. F1 de 0,864 nos dados reais (de 10 para 32 de 39 cenários)."
         : "Top 5% of candidates in Tractian's Tech Fast Track 2026 and a final round with the ML team. F1 of 0.864 on real data (from 10 to 32 of 39 scenarios).",
+      diagram: { src: "/assets/arquitetura/vibration_aws.webp", caption: pt
+        ? "Arquitetura na AWS: 3 réplicas sem estado atrás de um load balancer, modelos no S3 e estado dos alertas no Redis. Localmente: nginx, SeaweedFS e Redis."
+        : "Architecture on AWS: 3 stateless replicas behind a load balancer, models in S3 and alert state in Redis. Locally: nginx, SeaweedFS and Redis." },
       tags:  ["Python", "FastAPI", "Redis", "S3", "nginx", "Docker", "Pytest"],
       link:  "",
       github: "https://github.com/Oseiasdfarias/vibration-anomaly-detection",

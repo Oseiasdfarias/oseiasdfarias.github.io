@@ -256,6 +256,17 @@ const ProjectModal: React.FC<{
           </div>
           {section(pt ? 'Impacto' : 'Impact', proj.impact, true)}
 
+          {proj.diagram && (
+            <figure style={{ margin: '26px 0 0' }}>
+              <div style={caps(9.5, { marginBottom: 10 })}>{pt ? 'Arquitetura' : 'Architecture'}</div>
+              <a href={proj.diagram.src} target="_blank" rel="noreferrer">
+                <img src={proj.diagram.src} alt={proj.diagram.caption} loading="lazy"
+                  style={{ width: '100%', height: 'auto', maxHeight: 560, objectFit: 'contain', display: 'block', borderRadius: 8, background: '#fff', border: '1px solid var(--line, rgba(0,0,0,.1))' }} />
+              </a>
+              <figcaption style={{ marginTop: 8, fontSize: 13, lineHeight: 1.5, color: 'var(--fg-soft)' }}>{proj.diagram.caption}</figcaption>
+            </figure>
+          )}
+
           <div style={{ marginTop: 26 }}>
             <div style={caps(9.5, { marginBottom: 10 })}>Stack</div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
