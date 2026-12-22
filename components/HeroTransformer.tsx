@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Language } from '../types';
 import { AGENT_TF } from './agentTf';
+import { makeKit } from './kitParts';
 
 // ─── Hero: um transformer gerando texto dentro de um agente ──────────────────
 // Transformer de verdade, só que minúsculo, treinado por scripts/agent_tf_train.py
@@ -133,6 +134,8 @@ export const HeroTransformer: React.FC<{ dark: boolean; lang: Language; label: s
     const SOFT = read('--fg-soft', dark ? '#8a8a86' : '#6b6b66');
     const BG = read('--bg', dark ? '#050505' : '#f5f5f4');
     const MONO = "'JetBrains Mono', monospace";
+    const kit = makeKit(ctx, { bg: BG, ink: INK, mid: SOFT, idle: SOFT, faint: SOFT, err: POS, onErr: BG });
+    const AXIS = [11, 4, 2, 4];                                 // traço de eixo do desenho técnico
     const { tf: TF, steps: STEPS, evs: EVS, items: ITEMS, end: END_MS, cycle: CYCLE_MS } = RUNS[L === 0 ? 'pt' : 'en'];
     const V = TF.vocab.length;
     const Wt = (k: string) => TF[k] as Mat;
@@ -158,10 +161,10 @@ export const HeroTransformer: React.FC<{ dark: boolean; lang: Language; label: s
       yAtt = tb + Math.max(26, Hd * 0.1);
       sy0 = yAtt + Math.max(18, Hd * 0.06); sy1 = Hd * 0.7;
       my0 = sy0 - (sy1 - sy0) * 0.08; my1 = sy1 + (sy1 - sy0) * 0.08;
-      railY = Hd * 0.935; yLab = my1 + fsS + 7;
+      railY = Hd * 0.885; yLab = my1 + fsS + 7;
       ctx.font = `600 ${fs}px ${MONO}`;
       barW = Math.max(18, Math.min(44, Wd * 0.06));
-      const labW = ctx.measureText('search_policy').width + barW + fs * 2.6 + 22;
+      const labW = ctx.measureText('search_policy').width + barW + fs * 2.6 + 38;
       cw = Math.max(6, Math.min(10, Wd * 0.013)); colW = cw;
       xV = Wd - padX - labW - cw;
       xLab = xV + cw + 18;
@@ -224,29 +227,29 @@ export const HeroTransformer: React.FC<{ dark: boolean; lang: Language; label: s
       ctx.stroke();
     };
 
+    // peça quadrada: contorno sempre visível, preenchimento pela ativação
     const neuron = (x: number, y: number, a: number, rad: number) => {
-      if (a > 0.05) {
-        const Rr = rad * (dark ? 4 : 2.6);
-        const g = ctx.createRadialGradient(x, y, 0, x, y, Rr);
-        g.addColorStop(0, POS); g.addColorStop(1, 'transparent');
-        ctx.globalAlpha = a * (dark ? 0.45 : 0.16); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, Rr, 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.globalAlpha = 1; ctx.fillStyle = BG; ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill();
-      ctx.globalAlpha = 0.12 + a * 0.88; ctx.fillStyle = POS; ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill();
-      ctx.globalAlpha = (dark ? 0.45 : 0.6) + a * 0.4; ctx.strokeStyle = a > 0.35 ? POS : INK; ctx.lineWidth = dark ? 1.1 : 1;
-      ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.stroke();
+      const r = rad * 0.92;
+      ctx.globalAlpha = 1; ctx.fillStyle = BG; ctx.fillRect(x - r, y - r, r * 2, r * 2);
+      ctx.globalAlpha = 0.08 + a * 0.92; ctx.fillStyle = POS; ctx.fillRect(x - r, y - r, r * 2, r * 2);
+      ctx.globalAlpha = 0.6 + a * 0.4; ctx.strokeStyle = a > 0.35 ? POS : SOFT; ctx.lineWidth = rad > 3.4 ? 1.5 : 1;
+      ctx.strokeRect(x - r, y - r, r * 2, r * 2);
     };
+    const pulse = (x: number, y: number, r: number) => ctx.fillRect(x - r, y - r, r * 2, r * 2);
     const text = (s: string, x: number, y: number, fill: string, alpha: number) => {
       if (alpha <= 0) return;
       ctx.strokeStyle = BG; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.globalAlpha = Math.min(0.9, alpha * 1.5);
       ctx.strokeText(s, x, y);
       ctx.fillStyle = fill; ctx.globalAlpha = alpha; ctx.fillText(s, x, y);
     };
-    // célula de um vetor: cor pelo sinal, intensidade pelo tamanho
+    // célula de um vetor: cheia = positivo, traço diagonal = negativo; intensidade pelo tamanho
     const cell = (x: number, y: number, w: number, h: number, v: number, sc: number, k: number) => {
       ctx.fillStyle = INK; ctx.globalAlpha = dark ? 0.06 : 0.09; ctx.fillRect(x, y, w, h);
       const m = Math.tanh(Math.abs(v) / sc) * k;
-      if (m > 0.02) { ctx.fillStyle = v > 0 ? POS : NEG; ctx.globalAlpha = m; ctx.fillRect(x, y, w, h); }
+      if (m <= 0.02) return;
+      ctx.globalAlpha = m;
+      if (v > 0) { ctx.fillStyle = POS; ctx.fillRect(x, y, w, h); }
+      else { ctx.strokeStyle = POS; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(x + 0.6, y + h - 0.6); ctx.lineTo(x + w - 0.6, y + 0.6); ctx.stroke(); }
     };
 
     const draw = (age: number) => {
@@ -298,7 +301,7 @@ export const HeroTransformer: React.FC<{ dark: boolean; lang: Language; label: s
           const cur = ev && !tev && idx === S.n - 1;                // o token que está entrando agora
           if ((it.kind === 'gen' && fresh > 0) || cur) {
             ctx.globalAlpha = (cur ? 0.12 : 0.16 * fresh) * cyc; ctx.fillStyle = POS;
-            ctx.beginPath(); ctx.roundRect(x - 3, y - fsT * 0.95, w + 6, fsT * 1.35, 3); ctx.fill();
+            ctx.fillRect(x - 3, y - fsT * 0.95, w + 6, fsT * 1.35);
           }
           ctx.font = `${it.kind === 'gen' && !sp ? 700 : 500} ${fsT}px ${MONO}`;
           const col = sp ? SOFT : it.kind === 'gen' ? POS : it.kind === 'result' ? INK : SOFT;
@@ -375,8 +378,7 @@ export const HeroTransformer: React.FC<{ dark: boolean; lang: Language; label: s
             const tp = (a - t0 - 60) / (B_ATT * 0.9);
             if (w > 0.2 && tp > 0 && tp < 1) {
               const p = cub(a0, c1, c2, b0, tp);
-              ctx.fillStyle = POS; ctx.globalAlpha = 0.3 * nf; ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill();
-              ctx.globalAlpha = 0.95 * nf; ctx.beginPath(); ctx.arc(p.x, p.y, 1.7, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = POS; ctx.globalAlpha = 0.95 * nf; pulse(p.x, p.y, 2.4);
             }
           });
           // a cabeça escreve no fluxo
@@ -457,22 +459,16 @@ export const HeroTransformer: React.FC<{ dark: boolean; lang: Language; label: s
       ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
       const rO = Math.max(4, Math.min(6.5, Hd / 66));
       const bx = xLab + rO + 8 + (ctx.font = `600 ${fs}px ${MONO}`, ctx.measureText('search_policy').width) + 8;
-      const tWin = a - WIN_MS;
       for (let r = 0; r < TOPK; r++) {
         const v = S.top[r], y = slotY(r), pr = S.p[v], isWin = r === 0;
         ctx.strokeStyle = isWin ? POS : SOFT; ctx.lineWidth = 1; ctx.globalAlpha = (isWin ? 0.7 : 0.4) * kV;
         hcurve(xV + cw + 1, vocY(v), xLab - rO - 2, y, ease((a - T_VOCAB) / 160));
         if (isWin && kWin > 0) {
-          const rowHh = fs * 2, xa = xLab - rO - 7, xb = Math.min(xR + 2, bx + barW + fs * 2.6);
-          if (!dark) { ctx.globalAlpha = 0.9 * kWin; ctx.fillStyle = BG; ctx.beginPath(); ctx.roundRect(xa, y - rowHh / 2, xb - xa, rowHh, rowHh / 2); ctx.fill(); }
+          const rowHh = fs * 2, xa = xLab - rO - 7, xb = Math.min(xR + 2, bx + barW + fs * 2.6 + 4);
+          if (!dark) { ctx.globalAlpha = 0.9 * kWin; ctx.fillStyle = BG; ctx.fillRect(xa, y - rowHh / 2, xb - xa, rowHh); }
           ctx.globalAlpha = (dark ? 0.16 : 0.14) * kWin; ctx.fillStyle = POS;
-          ctx.beginPath(); ctx.roundRect(xa, y - rowHh / 2, xb - xa, rowHh, rowHh / 2); ctx.fill();
-          ctx.globalAlpha = (dark ? 0.55 : 0.9) * kWin; ctx.strokeStyle = POS; ctx.lineWidth = dark ? 1 : 1.3; ctx.stroke();
-          for (let q = 0; q < 2; q++) {
-            const ph = ((tWin + q * 550) % 1100) / 1100;
-            ctx.globalAlpha = (1 - ph) * 0.7 * kWin; ctx.strokeStyle = POS; ctx.lineWidth = 1.3;
-            ctx.beginPath(); ctx.arc(xLab, y, rO + 3 + ph * 14, 0, Math.PI * 2); ctx.stroke();
-          }
+          ctx.fillRect(xa, y - rowHh / 2, xb - xa, rowHh);
+          ctx.globalAlpha = 0.9 * kWin; ctx.strokeStyle = POS; ctx.lineWidth = 1.75; ctx.strokeRect(xa, y - rowHh / 2, xb - xa, rowHh);
         }
         neuron(xLab, y, isWin ? Math.max(pr * kV, kWin) : pr * kV, rO);
         const on = isWin && kWin > 0.2;
@@ -500,7 +496,7 @@ export const HeroTransformer: React.FC<{ dark: boolean; lang: Language; label: s
       // ── trilho do código: trava → ferramenta → resultado volta ao texto ──
       const yW = slotY(0);
       ctx.strokeStyle = INK; ctx.lineWidth = 1; ctx.lineJoin = 'round';
-      ctx.globalAlpha = dark ? 0.12 : 0.16; ctx.setLineDash([4, 4]);
+      ctx.globalAlpha = 0.45; ctx.setLineDash(AXIS);
       polyPart(railPts(yW).slice(1), 1e9);
       ctx.setLineDash([]);
       const pts = railPts(yW), segL = polyLen(pts), total = segL.reduce((x, y) => x + y, 0);
@@ -510,17 +506,14 @@ export const HeroTransformer: React.FC<{ dark: boolean; lang: Language; label: s
       const kRail = travel > 0 ? cyc * (1 - ease((aTool - TOOL_MS + 250) / 250)) : 0;
       if (kRail > 0) { ctx.strokeStyle = POS; ctx.lineWidth = 1.6; ctx.globalAlpha = 0.8 * kRail; polyPart(pts, dd); }
       const passG = kRail > 0 && dd >= dGuard ? kRail : 0, passT = kRail > 0 && dd >= dTool ? kRail : 0;
-      ctx.save(); ctx.translate(guardX, railY); ctx.rotate(Math.PI / 4);
-      const gs = Math.max(4, rO * 0.9);
-      ctx.globalAlpha = 1; ctx.fillStyle = BG; ctx.fillRect(-gs, -gs, gs * 2, gs * 2);
-      if (passG > 0) { ctx.globalAlpha = 0.85 * passG; ctx.fillStyle = INK; ctx.fillRect(-gs, -gs, gs * 2, gs * 2); }
-      ctx.globalAlpha = dark ? 0.7 : 0.85; ctx.strokeStyle = INK; ctx.lineWidth = 1.1; ctx.setLineDash([2, 2]);
-      ctx.strokeRect(-gs, -gs, gs * 2, gs * 2); ctx.setLineDash([]);
-      ctx.restore();
-      neuron(toolX, railY, passT, rO);
+      // trava: chapa com fenda; ferramenta: caixa hachurada
+      const ps = Math.min(22, Hd * 0.055);
+      ctx.globalAlpha = 1;
+      kit.plate(guardX, railY - ps, railY + ps, 12, [railY], passG > 0.5, ps * 0.42);
+      kit.box(toolX, railY, ps * 1.7, ps * 1.3, passT > 0.5, passT > 0.5 ? aTool / 1000 : null);
       ctx.font = `500 ${fsS}px ${MONO}`; ctx.textAlign = 'center';
-      text((L === 0 ? 'trava' : 'guard') + (passG > 0.5 && tev?.ok ? ` ✓ ${tev.arg}` : ''), guardX, railY - rO - 6, INK, 0.5 + 0.5 * passG);
-      text(tev && kRail > 0 ? `${tev.call}()` : (L === 0 ? 'ferramenta' : 'tool'), toolX, railY - rO - 6, tev && kRail > 0 ? POS : SOFT, 0.5 + 0.5 * Math.max(kRail, passT));
+      text((L === 0 ? 'trava' : 'guard') + (passG > 0.5 && tev?.ok ? ` ✓ ${tev.arg}` : ''), guardX, railY - ps - 5, INK, 0.75 + 0.25 * passG);
+      text(tev && kRail > 0 ? `${tev.call}()` : (L === 0 ? 'ferramenta' : 'tool'), toolX, railY - ps - 5, tev && kRail > 0 ? POS : INK, 0.75 + 0.25 * Math.max(kRail, passT));
       ctx.textAlign = 'left';
       text(L === 0 ? 'código' : 'your code', padX * 0.8 + 8, railY - 6, SOFT, dark ? 0.55 : 0.75);
       if (tev && kRail > 0 && travel < 1) {
@@ -528,8 +521,7 @@ export const HeroTransformer: React.FC<{ dark: boolean; lang: Language; label: s
         for (let r = 0; r < 3; r++) {
           const qk = polyAt(pts, Math.max(0, dd - r * 14)), s = r === 0 ? 1 : 0.45 / r;
           ctx.fillStyle = POS;
-          ctx.globalAlpha = 0.3 * s * kRail; ctx.beginPath(); ctx.arc(qk.x, qk.y, 5, 0, Math.PI * 2); ctx.fill();
-          ctx.globalAlpha = 0.95 * s * kRail; ctx.beginPath(); ctx.arc(qk.x, qk.y, 1.9, 0, Math.PI * 2); ctx.fill();
+          ctx.globalAlpha = 0.95 * s * kRail; pulse(qk.x, qk.y, 2.6);
         }
         const lab = dd >= dTool ? tev.result.join(' ') : `${tev.call}("${tev.arg}")`;
         ctx.font = `500 ${fsS}px ${MONO}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -538,8 +530,8 @@ export const HeroTransformer: React.FC<{ dark: boolean; lang: Language; label: s
         const cyp = Math.abs(q.y - railY) < 1 ? railY + 0.5 : q.y;
         const col = dd >= dTool ? POS : SOFT;
         ctx.globalAlpha = kRail; ctx.fillStyle = BG;
-        ctx.beginPath(); ctx.roundRect(cxp - tw / 2, cyp - th / 2, tw, th, th / 2); ctx.fill();
-        ctx.globalAlpha = kRail * 0.8; ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.stroke();
+        ctx.fillRect(cxp - tw / 2, cyp - th / 2, tw, th);
+        ctx.globalAlpha = kRail; ctx.strokeStyle = POS; ctx.lineWidth = 1.5; ctx.strokeRect(cxp - tw / 2, cyp - th / 2, tw, th);
         ctx.globalAlpha = kRail; ctx.fillStyle = col; ctx.fillText(lab, cxp, cyp + 0.5);
         ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
       }

@@ -1,21 +1,15 @@
 import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Brain, BarChart3, Server, Globe, Cloud, Cpu, Code, Compass, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import { KitIcon, KitIconName } from './KitIcon';
 import { CertificationData, CertCategory, Language } from '../types';
 import { getCertCategories } from '../content';
 
 // ─── Certificados por subcategoria ───────────────────────────────────────────
 // Chips filtram; em "Todos" os certificados aparecem agrupados, cada grupo com seu título.
 
-const ICONS: Record<CertCategory, { Icon: React.ElementType; color: string }> = {
-  ai:       { Icon: Brain,     color: 'var(--accent)' },
-  data:     { Icon: BarChart3, color: 'var(--c-violet)' },
-  backend:  { Icon: Server,    color: 'var(--c-amber)' },
-  frontend: { Icon: Globe,     color: 'var(--c-red)' },
-  cloud:    { Icon: Cloud,     color: 'var(--c-sky)' },
-  embedded: { Icon: Cpu,       color: 'var(--c-teal)' },
-  dev:      { Icon: Code,      color: 'var(--accent-2)' },
-  career:   { Icon: Compass,   color: 'var(--fg-soft)' },
+const ICONS: Record<CertCategory, KitIconName> = {
+  ai: 'agent', data: 'bars', backend: 'servers', frontend: 'browser', cloud: 'cloud', embedded: 'chip', dev: 'terminal', career: 'route',
 };
 
 const MONTHS_EN: Record<string, string> = {
@@ -50,7 +44,6 @@ export const Certifications: React.FC<{ certs: CertificationData[]; lang: Langua
       </div>
 
       {shown.map(g => {
-        const { Icon, color } = ICONS[g.id];
         return (
           <div key={g.id} style={{ marginTop: 18 }}>
             <div style={{
@@ -58,14 +51,13 @@ export const Certifications: React.FC<{ certs: CertificationData[]; lang: Langua
               fontFamily: MONO, fontSize: 12.5, fontWeight: 600, letterSpacing: '.12em', textTransform: 'uppercase',
               color: 'var(--fg)',
             }}>
-              <Icon size={17} style={{ color, flexShrink: 0 }} />
+              <KitIcon name={ICONS[g.id]} size={24} style={{ ['--kit-bg' as string]: 'var(--bg)' }} />
               <span>{g.label}</span>
               <span style={{
-                fontSize: 10.5, fontWeight: 500, letterSpacing: '.04em', color, padding: '1px 7px', borderRadius: 0,
-                border: `1px solid color-mix(in srgb, ${color} 45%, transparent)`,
-                background: `color-mix(in srgb, ${color} 10%, transparent)`,
+                fontSize: 10.5, fontWeight: 500, letterSpacing: '.04em', padding: '1px 7px',
+                border: '1px solid var(--line-2)',
               }}>{String(g.items.length).padStart(2, '0')}</span>
-              <span aria-hidden="true" style={{ flex: 1, height: 1, background: 'var(--line-2)' }} />
+              <span aria-hidden="true" className="kit-axis" style={{ flex: 1 }} />
             </div>
             <div className="cert-grid">
               {g.items.map((cert, i) => {

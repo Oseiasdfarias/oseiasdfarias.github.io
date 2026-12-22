@@ -57,7 +57,9 @@ export const GithubActivity: React.FC<{ lang: Language }> = ({ lang }) => {
   const x = (i: number) => (i / (weeks.length - 1)) * VW;
   const y = (v: number) => PAD_T + (1 - v / max) * (VH - PAD_T - PAD_B);
   const line = weeks.map((w, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(w.total).toFixed(1)}`).join(' ');
-  const area = `${line} L${VW} ${VH - PAD_B} L0 ${VH - PAD_B} Z`;
+  // a hachura fica em HTML, recortada pela curva: dentro do SVG esticado ela deformaria
+  const pc = (v: number, of: number) => `${((v / of) * 100).toFixed(2)}%`;
+  const area = `polygon(0% ${pc(VH - PAD_B, VH)}, ${weeks.map((w, i) => `${pc(x(i), VW)} ${pc(y(w.total), VH)}`).join(', ')}, 100% ${pc(VH - PAD_B, VH)})`;
 
   // marcas de mês discretas no eixo (meses alternados)
   const ticks: { x: number; label: string }[] = [];
@@ -114,18 +116,18 @@ export const GithubActivity: React.FC<{ lang: Language }> = ({ lang }) => {
           <motion.div style={{ position: 'relative' }}
             initial={{ clipPath: 'inset(-20px 100% -20px 0)' }} whileInView={{ clipPath: 'inset(-20px 0% -20px 0)' }}
             viewport={{ once: true }} transition={{ duration: 1.4, ease: [0.2, 0.7, 0.2, 1] }}>
+            <span aria-hidden="true" className="kit-hatch" style={{ position: 'absolute', inset: 0, clipPath: area, opacity: 0.55 }} />
             <svg viewBox={`0 0 ${VW} ${VH}`} width="100%" preserveAspectRatio="none" role="img"
-              style={{ display: 'block', height: 'clamp(90px,12vw,120px)', overflow: 'visible' }}
+              style={{ position: 'relative', display: 'block', height: 'clamp(90px,12vw,120px)', overflow: 'visible' }}
               aria-label={pt
                 ? `Contribuições por semana nos últimos 12 meses; pico de ${weeks[peak].total} na semana de ${fmt(weeks[peak].start, { day: '2-digit', month: 'long' })}.`
                 : `Weekly contributions over the last 12 months; peak of ${weeks[peak].total} in the week of ${fmt(weeks[peak].start, { day: '2-digit', month: 'long' })}.`}
               onMouseLeave={() => setHover(null)}>
               <line x1="0" x2={VW} y1={VH - PAD_B} y2={VH - PAD_B} stroke="var(--line)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-              <path d={area} fill="var(--series)" fillOpacity="0.07" />
               <path d={line} fill="none" stroke="var(--series)" strokeWidth="2"
-                strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+                strokeLinejoin="miter" vectorEffect="non-scaling-stroke" />
               <line x1={x(focus)} x2={x(focus)} y1={PAD_T - 6} y2={VH - PAD_B} stroke="var(--fg-soft)" strokeWidth="1"
-                strokeDasharray="2 3" vectorEffect="non-scaling-stroke" opacity={hover !== null ? 0.8 : 0.4} />
+                strokeDasharray="11 4 2 4" vectorEffect="non-scaling-stroke" opacity={hover !== null ? 0.8 : 0.4} />
               {/* áreas de hover maiores que a marca */}
               {weeks.map((_, i) => (
                 <rect key={i} x={x(i) - VW / weeks.length / 2} y="0" width={VW / weeks.length} height={VH}
@@ -135,7 +137,7 @@ export const GithubActivity: React.FC<{ lang: Language }> = ({ lang }) => {
             {/* ponto e rótulos em HTML para não deformar com preserveAspectRatio="none" */}
             <span aria-hidden="true" style={{
               position: 'absolute', left: `${(x(focus) / VW) * 100}%`, top: `${(y(weeks[focus].total) / VH) * 100}%`,
-              width: 9, height: 9, borderRadius: 999, transform: 'translate(-50%,-50%)',
+              width: 10, height: 10, transform: 'translate(-50%,-50%)',
               background: 'var(--series)', boxShadow: '0 0 0 2px var(--bg)', pointerEvents: 'none',
               transition: 'left .12s ease, top .12s ease',
             }} />
