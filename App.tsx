@@ -30,6 +30,11 @@ import { MediumPosts } from './components/MediumPosts';
 import { TrustBand, StackGrid } from './components/BrandSections';
 import { LogoPlate } from './components/BrandMark';
 import { LogoMark } from './components/LogoMark';
+import { KitIcon, KitIconName } from './components/KitIcon';
+
+// peça do kit que resume cada módulo do Foco e cada pilar do Sobre (mesma ordem de content.ts)
+const FOCUS_ICONS: KitIconName[] = ['agent', 'guard', 'pipeline', 'gauge'];
+const ABOUT_ICONS: KitIconName[] = ['guard', 'signal', 'servers', 'layers', 'terminal'];
 import { AnimatedHeadline, NameWordmark, StrokeText } from './components/HeroType';
 import { NoteHost } from './components/Note';
 import { SubLabel } from './components/SubLabel';
@@ -143,7 +148,7 @@ const FadeIn: React.FC<{ children: React.ReactNode; delay?: number; x?: number }
 
 const LiveDot: React.FC<{ color?: string }> = ({ color = 'var(--accent)' }) => (
   <span style={{
-    width: 7, height: 7, borderRadius: 999,
+    width: 7, height: 7,
     background: color, display: 'inline-block',
     animation: 'livedot 2s ease-out infinite',
   }} />
@@ -165,7 +170,7 @@ const SectionHeader: React.FC<{
           <span style={{ color: 'var(--accent)' }}>{num.replace('§', '')}</span>
           {subtitle && (
             <>
-              <span aria-hidden="true" style={{ width: 'clamp(24px,6vw,64px)', height: 1, background: 'var(--line-2)' }} />
+              <span aria-hidden="true" className="kit-axis" style={{ width: 'clamp(24px,6vw,64px)' }} />
               <span>{subtitle.replace(/[[\]]/g, '').trim()}</span>
             </>
           )}
@@ -230,7 +235,7 @@ const ProjectModal: React.FC<{
 
         <div className="pm-body">
           <div style={mono(11, { color: 'var(--accent)', marginBottom: 10, display: 'flex', alignItems: 'center', gap: 6 })}>
-            <span style={{ width: 6, height: 6, borderRadius: 999, background: 'currentColor' }} />{status}
+            <span style={{ width: 7, height: 7, background: 'currentColor' }} />{status}
           </div>
           <h3 id="pm-title" style={serif('clamp(26px,3.4vw,38px)' as unknown as number, 500, { margin: '0 0 12px', letterSpacing: '-.025em', lineHeight: 1.08 })}>
             {proj.title}
@@ -255,6 +260,17 @@ const ProjectModal: React.FC<{
             {section(pt ? 'Solução' : 'Solution', proj.solution)}
           </div>
           {section(pt ? 'Impacto' : 'Impact', proj.impact, true)}
+
+          {proj.diagram && (
+            <figure style={{ margin: '26px 0 0' }}>
+              <div style={caps(9.5, { marginBottom: 10 })}>{pt ? 'Arquitetura' : 'Architecture'}</div>
+              <a href={proj.diagram.src} target="_blank" rel="noreferrer">
+                <img src={proj.diagram.src} alt={proj.diagram.caption} loading="lazy"
+                  style={{ width: '100%', height: 'auto', maxHeight: 560, objectFit: 'contain', display: 'block', borderRadius: 8, background: '#fff', border: '1px solid var(--line, rgba(0,0,0,.1))' }} />
+              </a>
+              <figcaption style={{ marginTop: 8, fontSize: 13, lineHeight: 1.5, color: 'var(--fg-soft)' }}>{proj.diagram.caption}</figcaption>
+            </figure>
+          )}
 
           <div style={{ marginTop: 26 }}>
             <div style={caps(9.5, { marginBottom: 10 })}>Stack</div>
@@ -1052,6 +1068,7 @@ const App: React.FC = () => {
                     <span style={{ color: 'var(--accent)' }}>[{p.k}]</span>
                     <span style={{ color: 'var(--fg-soft)' }}>M.0{i + 1}</span>
                   </div>
+                  <KitIcon name={FOCUS_ICONS[i]} size={56} style={{ marginBottom: 18 }} />
                   <h3 style={serif(22, 500, { margin: '0 0 9px', letterSpacing: '-.01em' })}>{p.t}</h3>
                   <p style={{ margin: '0 0 16px', fontSize: 14, lineHeight: 1.6, color: 'var(--fg-muted)' }}>{p.d}</p>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
@@ -1120,7 +1137,7 @@ const App: React.FC = () => {
                       borderRadius: 0,
                       overflow: 'hidden',
                       background: 'var(--inset)',
-                      height: 220,
+                      height: 258,
                       position: 'relative',
                     }}>
                       <ProjectVisual id={`research:${r.id}`} lang={lang} />
@@ -1175,6 +1192,15 @@ const App: React.FC = () => {
               );
             })}
           </div>
+
+          <FadeIn>
+            <div style={{ marginTop: 24 }}>
+              <a href="https://oseiasdfarias.github.io/research/" target="_blank" rel="noreferrer"
+                className="btn">
+                {pt ? 'Site de pesquisa: todas as publicações, Lattes e ORCID' : 'Research site: all publications, Lattes and ORCID'} <ArrowRight size={14} />
+              </a>
+            </div>
+          </FadeIn>
         </section>
 
         {/* ── CERTIFICATIONS §05 ──────────────────────────────── */}
@@ -1255,7 +1281,7 @@ const App: React.FC = () => {
                 <LogoMark size={132} draw title="Oséias Farias" />
                 <figcaption>
                   <span className="mf-k">O</span> {pt ? 'nó' : 'node'}
-                  <span className="mf-wire" aria-hidden="true" />
+                  <span className="mf-wire kit-axis" aria-hidden="true" />
                   <span className="mf-k">F</span> {pt ? 'sinal' : 'signal'}
                 </figcaption>
               </figure>
@@ -1284,13 +1310,9 @@ const App: React.FC = () => {
                   height: '100%',
                 }}>
                   <span className="modbar" />
-                  <div style={{
-                    width: 38, height: 38, borderRadius: 0, marginBottom: 16,
-                    border: '1px solid var(--accent)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    ...mono(12, { color: 'var(--accent-2)' }),
-                  }}>
-                    0{i + 1}
+                  <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 16 }}>
+                    <KitIcon name={ABOUT_ICONS[i] ?? 'layers'} size={48} />
+                    <span style={mono(11, { color: 'var(--fg-soft)' })}>0{i + 1}</span>
                   </div>
                   <p style={{
                     fontSize: 14,
@@ -1311,7 +1333,26 @@ const App: React.FC = () => {
           padding: 'clamp(40px,6vw,72px) 0',
           borderBottom: '1px solid var(--line)',
         }}>
-          <SectionHeader num="§08" title={pt ? 'Artigos' : 'Writing'} subtitle={pt ? 'MEDIUM · SÉRIE IA NA PRÁTICA' : 'MEDIUM · AI IN PRACTICE SERIES'} />
+          <SectionHeader num="§08" title={pt ? 'Artigos' : 'Writing'} subtitle={pt ? 'AWS BUILDER CENTER · MEDIUM' : 'AWS BUILDER CENTER · MEDIUM'} />
+          <FadeIn>
+            <a href="https://builder.aws.com/content/3Nf4dnA3LmZBFqO9sYoSsJE7mmD/architecting-agentic-systems-on-aws-the-system-around-the-agent"
+              target="_blank" rel="noreferrer" className="cert-card" style={{ marginBottom: 28 }}>
+              <div style={{ minWidth: 0, flex: 1 }}>
+                <div className="cert-title pub-title">Architecting agentic systems on AWS: the system around the agent</div>
+                <div className="cert-meta">
+                  <span className="cert-issuer">AWS Builder Center</span>
+                  <span aria-hidden="true">·</span>
+                  <span style={{ whiteSpace: 'nowrap' }}>{pt ? 'dez 2026' : 'Dec 2026'}</span>
+                </div>
+                <p style={{ fontSize: 14, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '10px 0 0' }}>
+                  {pt
+                    ? 'Meu primeiro artigo na comunidade de builders da AWS: o sistema em volta de um agente em produção, com AgentCore, Bedrock Guardrails, execução durável com SQS e Step Functions, aprovação humana e fronteiras de confiança. Três leitores acharam um bug e um limite que eu não tinha previsto, e as correções entraram no artigo.'
+                    : 'My first article in the AWS builder community: the system around an agent in production, with AgentCore, Bedrock Guardrails, durable execution with SQS and Step Functions, human approval and trust boundaries. Three readers found a bug and a limit I had missed, and the fixes went into the article.'}
+                </p>
+              </div>
+              <ArrowUpRight size={12} className="cert-arrow" />
+            </a>
+          </FadeIn>
           <MediumPosts lang={lang} />
         </section>
 
@@ -1422,7 +1463,7 @@ const App: React.FC = () => {
               <div>
                 <div style={caps(10, { marginBottom: 18, display: 'flex', alignItems: 'center', gap: 14 })}>
                   <span style={{ color: 'var(--accent)' }}>10</span>
-                  <span aria-hidden="true" style={{ width: 'clamp(24px,6vw,64px)', height: 1, background: 'var(--line-2)' }} />
+                  <span aria-hidden="true" className="kit-axis" style={{ width: 'clamp(24px,6vw,64px)' }} />
                   <span>{pt ? 'CONTATO' : 'CONTACT'}</span>
                 </div>
                 <h2 className="display" style={serif('clamp(34px,4.6vw,64px)' as unknown as number, 300, {

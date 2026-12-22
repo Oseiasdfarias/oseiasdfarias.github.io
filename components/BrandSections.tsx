@@ -6,6 +6,7 @@ import { BRANDS } from './brands';
 import { STACK_NOTES } from './stackNotes';
 import { NoteHost } from './Note';
 import { SubLabel } from './SubLabel';
+import { KitIcon, KitIconName } from './KitIcon';
 
 // ─── Faixa "Onde atuei" ───────────────────────────────────────────────────────
 // Logo (ou nome, quando não há arquivo público) + legenda com o papel.
@@ -55,21 +56,23 @@ export const TrustBand: React.FC<{ lang: Language }> = ({ lang }) => {
 // ─── Stack ────────────────────────────────────────────────────────────────────
 // Quatro grupos, agentes primeiro. Só ferramentas com logo; conceitos ficam nos chips.
 
-const STACK: { k: [string, string]; ids: string[] }[] = [
+const STACK: { k: [string, string]; icon: KitIconName; ids: string[] }[] = [
   // Agentes primeiro (foco de carreira); 15 itens por grupo (três linhas de 5 no desktop),
   // em cada grupo do que mais uso ao mais ocasional
-  { k: ['IA agêntica & LLMs', 'Agentic AI & LLMs'], ids: ['claude', 'mcp', 'a2a', 'langgraph', 'strands', 'bedrock', 'langchain', 'crewai', 'langfuse', 'opensearch', 'openai', 'ollama', 'googlegemini', 'elevenlabs', 'vapi'] },
-  { k: ['APIs, cloud & DevOps', 'APIs, cloud & DevOps'], ids: ['aws', 'fastapi', 'pydantic', 'pytest', 'docker', 'postgresql', 'redis', 'keycloak', 'terraform', 'githubactions', 'nginx', 'linux', 'git', 'uv', 'java'] },
-  { k: ['ML & MLOps (base)', 'ML & MLOps (foundation)'], ids: ['python', 'pytorch', 'mlflow', 'dvc', 'scikitlearn', 'numpy', 'pandas', 'scipy', 'jupyter', 'tensorflow', 'spacy', 'opencv', 'keras', 'apachespark', 'streamlit'] },
-  { k: ['Pesquisa & IoT', 'Research & IoT'], ids: ['matlab', 'latex', 'notebooklm', 'mqtt', 'espressif', 'raspberrypi', 'arduino', 'platformio', 'c', 'cplusplus', 'eclipsemosquitto', 'sqlite', 'px4', 'threedotjs', 'aeropendulo'] },
+  { k: ['IA agêntica & LLMs', 'Agentic AI & LLMs'], icon: 'agent', ids: ['claude', 'mcp', 'a2a', 'langgraph', 'strands', 'bedrock', 'langchain', 'crewai', 'langfuse', 'opensearch', 'openai', 'ollama', 'googlegemini', 'elevenlabs', 'vapi'] },
+  { k: ['APIs, cloud & DevOps', 'APIs, cloud & DevOps'], icon: 'cloud', ids: ['aws', 'fastapi', 'pydantic', 'pytest', 'docker', 'postgresql', 'redis', 'keycloak', 'terraform', 'githubactions', 'nginx', 'linux', 'git', 'uv', 'java'] },
+  { k: ['ML & MLOps (base)', 'ML & MLOps (foundation)'], icon: 'pipeline', ids: ['python', 'pytorch', 'mlflow', 'dvc', 'scikitlearn', 'numpy', 'pandas', 'scipy', 'jupyter', 'tensorflow', 'spacy', 'opencv', 'keras', 'apachespark', 'streamlit'] },
+  { k: ['Pesquisa & IoT', 'Research & IoT'], icon: 'chip', ids: ['matlab', 'latex', 'notebooklm', 'mqtt', 'espressif', 'raspberrypi', 'arduino', 'platformio', 'c', 'cplusplus', 'eclipsemosquitto', 'sqlite', 'px4', 'threedotjs', 'aeropendulo'] },
 ];
 
 
 // Tile com balão de resumo (hover e foco).
 const StackTile: React.FC<{ id: string; pt: boolean }> = ({ id, pt }) => (
   <NoteHost id={`stack-${id}`} className="stack-tile brand-host" note={STACK_NOTES[id]?.[pt ? 0 : 1]}>
-    <BrandMark id={id} height={id === 'aws' ? 34 : id === 'px4' ? 24 : id === 'aeropendulo' ? 34 : 28} maxWidth={64} />
-    <span className="stack-name">{BRANDS[id]?.name}</span>
+    <span className="stack-logo">
+      <BrandMark id={id} height={id === 'aws' ? 34 : id === 'px4' ? 24 : id === 'aeropendulo' ? 34 : 28} maxWidth={64} />
+    </span>
+    <span className={`stack-name${(BRANDS[id]?.name.length ?? 0) > 15 ? ' is-long' : ''}`}>{BRANDS[id]?.name}</span>
   </NoteHost>
 );
 
@@ -85,12 +88,11 @@ export const StackGrid: React.FC<{ lang: Language }> = ({ lang }) => {
             viewport={{ once: true, margin: '-30px' }}
             transition={{ duration: 0.55, delay: gi * 0.06 }}
           >
-            <div style={{
-              fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: 'var(--accent)', marginBottom: 12,
-              display: 'flex', justifyContent: 'space-between',
-            }}>
+            <div className="stack-head">
+              <KitIcon name={g.icon} size={30} style={{ '--kit-bg': 'var(--bg)' } as React.CSSProperties} />
               <span>{g.k[pt ? 0 : 1]}</span>
-              <span style={{ color: 'var(--fg-soft)' }}>{String(g.ids.length).padStart(2, '0')}</span>
+              <span className="kit-axis" aria-hidden="true" />
+              <span className="stack-count">{String(g.ids.length).padStart(2, '0')}</span>
             </div>
             <div className="stack-tiles">
               {g.ids.map(id => (

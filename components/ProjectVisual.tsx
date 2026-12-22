@@ -1,10 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Language } from '../types';
 import { BrandMark } from './BrandMark';
-import { FlowGraph } from './FlowGraph';
-import { PROJECT_FLOWS } from './projectFlows';
-import { SignalScene } from './SignalScene';
-import { RESEARCH_SIGNALS } from './researchSignals';
+import { KitScene } from './KitScene';
+import { PROJECT_SCENES } from './projectScenes';
+import { RESEARCH_SCENES } from './researchScenes';
 
 // ─── Visual dos cards de projeto ─────────────────────────────────────────────
 // Em cima, uma ilustração simples do problema resolvido (traço fino, cores do tema),
@@ -319,57 +318,8 @@ const Inverter: React.FC<ArtProps> = ({ pt, t }) => {
 
 
 // Duas pistas, estudo e carreira: o progresso percorre os níveis e acende a fase de carreira do mesmo período
-const Roadmap: React.FC<ArtProps> = ({ pt, t }) => {
-  const YS = 62, YC = 112, XA = 34, XB = 372;
-  const niveis = [92, 158, 224, 290];
-  const fases = [72, 140, 208, 276, 344];
-  const fasePorNivel = [0, 1, 1, 2];
-  const p = seg(t, 0.06, 0.78), f = fadeEnd(t);
-  const xp = XA + (XB - XA) * p;
-  const nomes = pt ? ['BASE', 'CONCEITOS', 'CONSTRUÇÃO', 'PRODUÇÃO'] : ['BASE', 'CONCEPTS', 'BUILD', 'PRODUCTION'];
-  const alcancou = (x: number) => seg(xp, x - 2, x + 10) * f;
-  const fim = seg(p, 0.97, 1) * f;
-  return (
-    <>
-      <Label x={24} y={20}>{pt ? 'RAI.E · ESTUDO E CARREIRA' : 'RAI.E · STUDY AND CAREER'}</Label>
-      <Label x={XA} y={YS - 16} o={0.75}>{pt ? 'ESTUDO' : 'STUDY'}</Label>
-      <Label x={XA} y={YC - 12} o={0.75}>{pt ? 'CARREIRA' : 'CAREER'}</Label>
-      <line x1={XA} x2={XB} y1={YS} y2={YS} stroke={LINE} strokeWidth={1.2} />
-      <line x1={XA} x2={XB} y1={YC} y2={YC} stroke={LINE} strokeWidth={1.2} strokeDasharray="3 4" />
-      <line x1={XA} x2={xp} y1={YS} y2={YS} stroke={ACC} strokeWidth={1.8} opacity={f} />
-      <circle cx={XA} cy={YS} r={4} fill={ACC} opacity={0.4 + 0.6 * f} />
-      {niveis.map((x, i) => {
-        const k = alcancou(x), fx = fases[fasePorNivel[i]];
-        return (
-          <g key={x}>
-            <path d={`M${x} ${YS + 7} C${x} ${YS + 28}, ${fx} ${YC - 28}, ${fx} ${YC - 7}`} fill="none" stroke={ACC} strokeWidth={1} strokeDasharray="2 3" opacity={0.15 + 0.6 * k} />
-            <circle cx={x} cy={YS} r={6} fill="var(--bg)" stroke={k > 0 ? ACC : LINE} strokeWidth={1.4} />
-            <Pop k={k} cx={x} cy={YS}><circle cx={x} cy={YS} r={3} fill={ACC} /></Pop>
-            <text x={x} y={YS - 12} textAnchor="middle" fill={k > 0 ? ACC : INK} fontFamily={MONO} fontSize={8.5} letterSpacing=".08em">{`0${i + 1}`}</text>
-            <text x={x} y={YS + 20} textAnchor="middle" fill={INK} fontFamily={MONO} fontSize={7.5} letterSpacing=".06em" opacity={0.55 + 0.45 * k}>{nomes[i]}</text>
-          </g>
-        );
-      })}
-      {fases.map((x, i) => {
-        const k = Math.max(...niveis.map((nx, j) => (fasePorNivel[j] === i ? alcancou(nx) : 0)), i === 4 ? fim : 0, i === 3 ? seg(p, 0.9, 0.97) * f : 0);
-        return (
-          <g key={x}>
-            <circle cx={x} cy={YC} r={4.5} fill={k > 0 ? ACC : 'var(--bg)'} stroke={k > 0 ? ACC : LINE} strokeWidth={1.2} opacity={0.5 + 0.5 * Math.min(1, k * 2)} />
-            <text x={x} y={YC + 17} textAnchor="middle" fill={INK} fontFamily={MONO} fontSize={7.5} letterSpacing=".06em" opacity={0.55 + 0.45 * k}>{`F${i + 1}`}</text>
-          </g>
-        );
-      })}
-      <g opacity={0.35 + 0.65 * fim}>
-        <line x1={XB} x2={XB} y1={YS} y2={YS - 22} stroke={ACC} strokeWidth={1.4} />
-        <path d={`M${XB} ${YS - 22} L${XB + 14} ${YS - 17} L${XB} ${YS - 12} Z`} fill={ACC} />
-      </g>
-      <Label x={XB + 14} y={20} anchor="end" color={ACC} o={0.3 + 0.7 * fim}>{pt ? 'AGENTE NO AR' : 'AGENT LIVE'}</Label>
-    </>
-  );
-};
-
 const VISUALS: Record<string, { art?: React.FC<ArtProps>; stack: string[] }> = {
-  'roadmap-ai-engineer': { art: Roadmap, stack: ['typescript', 'githubactions', 'github', 'git'] },
+  'roadmap-ai-engineer': { stack: ['typescript', 'githubactions', 'github', 'git'] },
   'vibration-anomaly': { stack: ['python', 'fastapi', 'redis', 'docker', 'pytest'] },
   'secure-agentic-supply-chain': { stack: ['python', 'aws', 'ollama', 'keycloak', 'docker', 'pytest'] },
   'youfy':             { art: Youfy,     stack: ['python', 'pytorch', 'mlflow', 'dvc', 'postgresql'] },
@@ -386,16 +336,12 @@ export const ProjectVisual: React.FC<{ id: string; lang: Language }> = ({ id, la
   const [ref, t] = useCycle();
   if (!v) return null;
   const Art = v.art;
-  const flow = PROJECT_FLOWS[id];
-  const signal = RESEARCH_SIGNALS[id];
+  const scene = PROJECT_SCENES[id] ?? RESEARCH_SCENES[id];
   return (
     <div ref={ref} style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-      {flow ? (
-        // fluxo animado no mesmo desenho da FIG.02
-        <FlowGraph spec={flow} lang={lang} variant="card" style={{ flex: 1, minHeight: 140 }} />
-      ) : signal ? (
-        // sinal da pesquisa no mesmo desenho
-        <SignalScene spec={signal} lang={lang} style={{ flex: 1, minHeight: 160 }} />
+      {scene ? (
+        // cena com as peças do kit "corte técnico"
+        <KitScene scene={scene} lang={lang} style={{ flex: 1, minHeight: 0 }} />
       ) : Art ? (
         <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true"
           style={{ flex: 1, minHeight: 0, width: '100%', display: 'block' }}>

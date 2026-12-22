@@ -49,12 +49,12 @@ export const LabCard: React.FC<{ lab: NonNullable<ResearchData['lab']>; pt: bool
   );
 
   const style: React.CSSProperties = {
-    display: 'flex', gap: 14, alignItems: 'center', margin: '0 0 14px', padding: '14px 14px',
-    border: '1px solid var(--line)', borderLeft: '3px solid var(--accent)', background: 'var(--inset)',
+    display: 'flex', gap: 14, alignItems: 'center', margin: '0 0 14px', padding: '14px 14px 14px 24px',
+    border: '1px solid var(--line)', background: 'var(--inset)',
     textDecoration: 'none', color: 'inherit',
   };
 
   return lab.link
-    ? <a className="lab-card brand-host" href={lab.link} target="_blank" rel="noopener noreferrer" style={style}>{body}</a>
-    : <div className="lab-card brand-host" style={style}>{body}</div>;
+    ? <a className="lab-card kit-strip brand-host" href={lab.link} target="_blank" rel="noopener noreferrer" style={style}>{body}</a>
+    : <div className="lab-card kit-strip brand-host" style={style}>{body}</div>;
 };
