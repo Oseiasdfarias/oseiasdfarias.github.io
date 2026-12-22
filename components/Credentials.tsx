@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Award, BadgeCheck, FileText, Target, Ticket } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import { KitIcon } from './KitIcon';
 import { CredentialData, Language } from '../types';
 import { CERT_PLATFORMS } from '../content';
 import { BrandMark } from './BrandMark';
@@ -24,16 +25,16 @@ const Earned: React.FC<{ c: CredentialData; pt: boolean }> = ({ c, pt }) => (
       style={{ width: 150, height: 150, objectFit: 'contain', justifySelf: 'center' }} loading="lazy" />}
     <div className="cred-body">
       <div className="cred-meta" style={{ fontFamily: MONO, fontSize: 11, color: 'var(--accent)', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 6 }}>
-        <BadgeCheck size={14} /> {pt ? 'Conquistada' : 'Earned'} · {c.date} · {c.level}
+        <KitIcon name="check" size={17} /> {pt ? 'Conquistada' : 'Earned'} · {c.date} · {c.level}
       </div>
       <h3 style={{ margin: '0 0 4px', fontSize: 22, fontWeight: 500, letterSpacing: '-.02em', lineHeight: 1.2 }}>{c.title}</h3>
       <div style={{ fontFamily: MONO, fontSize: 11, color: 'var(--fg-soft)', marginBottom: 12 }}>{c.issuer}</div>
       <p style={{ margin: '0 0 16px', fontSize: 14, lineHeight: 1.55, color: 'var(--fg-muted)', maxWidth: 560 }}>{c.description}</p>
       <div className="cred-actions" style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
         {c.verify && <a href={c.verify} target="_blank" rel="noopener noreferrer" style={linkStyle}>
-          <BadgeCheck size={13} /> {pt ? `Verificar na ${verifierName(c.verify)}` : `Verify on ${verifierName(c.verify)}`} <ArrowUpRight size={12} /></a>}
+          <KitIcon name="check" size={16} /> {pt ? `Verificar na ${verifierName(c.verify)}` : `Verify on ${verifierName(c.verify)}`} <ArrowUpRight size={12} /></a>}
         {c.certificate && <a href={asset(c.certificate)} target="_blank" rel="noopener noreferrer" style={linkStyle}>
-          <FileText size={13} /> {pt ? 'Certificado (PDF)' : 'Certificate (PDF)'} <ArrowUpRight size={12} /></a>}
+          <KitIcon name="papers" size={16} /> {pt ? 'Certificado (PDF)' : 'Certificate (PDF)'} <ArrowUpRight size={12} /></a>}
       </div>
     </div>
     {c.certificateImage && (
@@ -63,11 +64,10 @@ const Planned: React.FC<{ c: CredentialData; pt: boolean }> = ({ c }) => (
     </span>
     {/* Status até o exame: largura toda do cartão, sempre na base, mesma altura nos cartões */}
     {c.progress && (
-      <div style={{ gridColumn: '1 / -1', display: 'flex', alignItems: 'center', gap: 10, padding: '8px 12px', borderRadius: 6,
+      <div className="kit-strip" style={{ gridColumn: '1 / -1', display: 'flex', alignItems: 'center', gap: 10, padding: '8px 12px 8px 20px', borderRadius: 6,
         minHeight: 64, boxSizing: 'border-box', fontFamily: MONO, fontSize: 11.5, lineHeight: 1.4, color: 'var(--accent)',
-        border: '1px solid color-mix(in srgb, var(--accent) 40%, transparent)',
-        background: 'color-mix(in srgb, var(--accent) 8%, transparent)' }}>
-        <Ticket size={18} style={{ flexShrink: 0 }} /> {c.progress}
+        border: '1px solid var(--line-2)', background: 'var(--inset)', ['--kit-bg' as string]: 'var(--inset)' }}>
+        <KitIcon name="ticket" size={24} /> {c.progress}
       </div>
     )}
   </a>
@@ -92,14 +92,14 @@ export const Credentials: React.FC<{ items: CredentialData[]; lang: Language }> 
       ))}
       {rest.length > 0 && (
         <>
-          <div style={label}><Award size={14} /> Badges</div>
+          <div style={label}><KitIcon name="layers" size={22} style={{ ['--kit-bg' as string]: 'var(--bg)' }} /> Badges</div>
           <BadgeGrid items={rest} lang={lang} />
         </>
       )}
       {planned.length > 0 && (
         <>
           <div style={label}>
-            <Target size={14} /> {pt ? 'Em preparação' : 'In preparation'}
+            <KitIcon name="target" size={22} style={{ ['--kit-bg' as string]: 'var(--bg)' }} /> {pt ? 'Em preparação' : 'In preparation'}
           </div>
           <div className="cred-planned">
             {planned.map(c => <Planned key={c.title} c={c} pt={pt} />)}
