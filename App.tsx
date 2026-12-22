@@ -261,6 +261,17 @@ const ProjectModal: React.FC<{
           </div>
           {section(pt ? 'Impacto' : 'Impact', proj.impact, true)}
 
+          {proj.diagram && (
+            <figure style={{ margin: '26px 0 0' }}>
+              <div style={caps(9.5, { marginBottom: 10 })}>{pt ? 'Arquitetura' : 'Architecture'}</div>
+              <a href={proj.diagram.src} target="_blank" rel="noreferrer">
+                <img src={proj.diagram.src} alt={proj.diagram.caption} loading="lazy"
+                  style={{ width: '100%', height: 'auto', maxHeight: 560, objectFit: 'contain', display: 'block', borderRadius: 8, background: '#fff', border: '1px solid var(--line, rgba(0,0,0,.1))' }} />
+              </a>
+              <figcaption style={{ marginTop: 8, fontSize: 13, lineHeight: 1.5, color: 'var(--fg-soft)' }}>{proj.diagram.caption}</figcaption>
+            </figure>
+          )}
+
           <div style={{ marginTop: 26 }}>
             <div style={caps(9.5, { marginBottom: 10 })}>Stack</div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
@@ -1181,6 +1192,15 @@ const App: React.FC = () => {
               );
             })}
           </div>
+
+          <FadeIn>
+            <div style={{ marginTop: 24 }}>
+              <a href="https://oseiasdfarias.github.io/research/" target="_blank" rel="noreferrer"
+                className="btn">
+                {pt ? 'Site de pesquisa: todas as publicações, Lattes e ORCID' : 'Research site: all publications, Lattes and ORCID'} <ArrowRight size={14} />
+              </a>
+            </div>
+          </FadeIn>
         </section>
 
         {/* ── CERTIFICATIONS §05 ──────────────────────────────── */}
@@ -1313,7 +1333,26 @@ const App: React.FC = () => {
           padding: 'clamp(40px,6vw,72px) 0',
           borderBottom: '1px solid var(--line)',
         }}>
-          <SectionHeader num="§08" title={pt ? 'Artigos' : 'Writing'} subtitle={pt ? 'MEDIUM · SÉRIE IA NA PRÁTICA' : 'MEDIUM · AI IN PRACTICE SERIES'} />
+          <SectionHeader num="§08" title={pt ? 'Artigos' : 'Writing'} subtitle={pt ? 'AWS BUILDER CENTER · MEDIUM' : 'AWS BUILDER CENTER · MEDIUM'} />
+          <FadeIn>
+            <a href="https://builder.aws.com/content/3Nf4dnA3LmZBFqO9sYoSsJE7mmD/architecting-agentic-systems-on-aws-the-system-around-the-agent"
+              target="_blank" rel="noreferrer" className="cert-card" style={{ marginBottom: 28 }}>
+              <div style={{ minWidth: 0, flex: 1 }}>
+                <div className="cert-title pub-title">Architecting agentic systems on AWS: the system around the agent</div>
+                <div className="cert-meta">
+                  <span className="cert-issuer">AWS Builder Center</span>
+                  <span aria-hidden="true">·</span>
+                  <span style={{ whiteSpace: 'nowrap' }}>{pt ? 'dez 2026' : 'Dec 2026'}</span>
+                </div>
+                <p style={{ fontSize: 14, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '10px 0 0' }}>
+                  {pt
+                    ? 'Meu primeiro artigo na comunidade de builders da AWS: o sistema em volta de um agente em produção, com AgentCore, Bedrock Guardrails, execução durável com SQS e Step Functions, aprovação humana e fronteiras de confiança. Três leitores acharam um bug e um limite que eu não tinha previsto, e as correções entraram no artigo.'
+                    : 'My first article in the AWS builder community: the system around an agent in production, with AgentCore, Bedrock Guardrails, durable execution with SQS and Step Functions, human approval and trust boundaries. Three readers found a bug and a limit I had missed, and the fixes went into the article.'}
+                </p>
+              </div>
+              <ArrowUpRight size={12} className="cert-arrow" />
+            </a>
+          </FadeIn>
           <MediumPosts lang={lang} />
         </section>
 

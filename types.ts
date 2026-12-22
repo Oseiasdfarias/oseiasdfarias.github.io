@@ -110,6 +110,7 @@ export interface ProjectData {
   featured?: boolean;
   status?: string;
   image?: string;
+  diagram?: { src: string; caption: string };
   metrics?: { label: string; value: string }[];
   summary?: string;
   problem: string;
