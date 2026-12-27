@@ -5,6 +5,7 @@ import { BrandMark } from './BrandMark';
 import { BRANDS } from './brands';
 import { STACK_NOTES } from './stackNotes';
 import { NoteHost } from './Note';
+import { More } from './More';
 import { SubLabel } from './SubLabel';
 import { KitIcon, KitIconName } from './KitIcon';
 
@@ -22,7 +23,7 @@ const TRUST: TrustItem[] = [
   { id: 'lince', h: 44, word: 'LINCE', cap: ['Grupo de pesquisa · IA e Controle', 'Research group · AI and Control'], about: ['Laboratório de Inteligência, Controle e Eletrônica da UFPA, grupo de pesquisa certificado no CNPq. Faço parte da linha Inteligência Artificial e Controle.', 'Intelligence, Control and Electronics Laboratory at UFPA, a research group certified by CNPq. I am part of the Artificial Intelligence and Control research line.'] },
   { id: 'verzel', h: 26, word: 'Verzel', cap: ['Backend & IA', 'Backend & AI'], about: ['Empresa de desenvolvimento de software onde atuei no back-end e em IA.', 'Software development company where I worked on back end and AI.'] },
   { word: 'Lunella', cap: ['Agentes de IA', 'AI agents'], about: ['Plataforma de agentes de IA, com agentes de voz e microsserviços na AWS.', 'AI agent platform, with voice agents and microservices on AWS.'] },
-  { id: 'otensor', h: 30, word: 'Otensor', cap: ['Fundador', 'Founder'], about: ['Minha plataforma de automação IoT, com ESP32, Raspberry Pi e AWS.', 'My IoT automation platform, with ESP32, Raspberry Pi and AWS.'] },
+  { id: 'otensor', h: 30, word: 'otensor', cap: ['Fundador', 'Founder'], about: ['Meu projeto sobre agentes de IA: consultoria para empresas, vídeos e blog.', 'My project on AI agents: consulting for companies, videos and a blog.'] },
   { id: 'piracanjuba', h: 34, cap: ['Engenharia', 'Engineering'], about: ['Indústria brasileira de laticínios.', 'Brazilian dairy company.'] },
   { id: 'dow', h: 30, cap: ['Manutenção elétrica', 'Electrical maintenance'], about: ['Multinacional química e de materiais.', 'Multinational chemicals and materials company.'] },
   { id: 'udemy', h: 26, word: 'Udemy', cap: ['Instrutor', 'Instructor'], about: ['Plataforma de cursos online, onde publiquei cursos.', 'Online course platform, where I publish courses.'] },
@@ -66,6 +67,10 @@ const STACK: { k: [string, string]; icon: KitIconName; ids: string[] }[] = [
 ];
 
 
+// As que definem o trabalho como engenheiro e arquiteto de IA; as demais ficam em "ver todas".
+const MAIN = ['claude', 'mcp', 'a2a', 'langgraph', 'strands', 'bedrock', 'langchain', 'crewai', 'langfuse', 'aws', 'python', 'fastapi', 'docker', 'postgresql', 'pytorch', 'mlflow'];
+const TOTAL = STACK.reduce((n, g) => n + g.ids.length, 0);
+
 // Tile com balão de resumo (hover e foco).
 const StackTile: React.FC<{ id: string; pt: boolean }> = ({ id, pt }) => (
   <NoteHost id={`stack-${id}`} className="stack-tile brand-host" note={STACK_NOTES[id]?.[pt ? 0 : 1]}>
@@ -81,6 +86,10 @@ export const StackGrid: React.FC<{ lang: Language }> = ({ lang }) => {
   return (
     <div>
       <SubLabel>{pt ? 'Stack do dia a dia' : 'Everyday stack'}</SubLabel>
+      <div className="stack-tiles stack-main">
+        {MAIN.map(id => <StackTile key={id} id={id} pt={pt} />)}
+      </div>
+      <More label={pt ? `Ver as ${TOTAL} ferramentas` : `See all ${TOTAL} tools`}>
       <div className="stack-groups">
         {STACK.map((g, gi) => (
           <motion.div key={g.k[0]}
@@ -91,7 +100,6 @@ export const StackGrid: React.FC<{ lang: Language }> = ({ lang }) => {
             <div className="stack-head">
               <KitIcon name={g.icon} size={30} style={{ '--kit-bg': 'var(--bg)' } as React.CSSProperties} />
               <span>{g.k[pt ? 0 : 1]}</span>
-              <span className="kit-axis" aria-hidden="true" />
               <span className="stack-count">{String(g.ids.length).padStart(2, '0')}</span>
             </div>
             <div className="stack-tiles">
@@ -102,6 +110,7 @@ export const StackGrid: React.FC<{ lang: Language }> = ({ lang }) => {
           </motion.div>
         ))}
       </div>
+      </More>
     </div>
   );
 };

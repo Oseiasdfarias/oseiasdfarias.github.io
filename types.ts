@@ -52,7 +52,6 @@ export interface Content {
   about: {
     title: string;
     lede: string;
-    paras: string[];
   };
   focus: {
     title: string;
@@ -157,6 +156,8 @@ export interface CertificationData {
   date: string;
   link?: string;
   category?: CertCategory;
+  /** Fica à vista; os demais abrem no botão */
+  featured?: boolean;
   /** Nome original (em português), quando o título exibido é a tradução */
   original?: string;
 }

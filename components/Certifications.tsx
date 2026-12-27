@@ -18,6 +18,41 @@ const MONTHS_EN: Record<string, string> = {
 };
 const MONO = "'Space Grotesk', -apple-system, sans-serif";  // labels in sans (warm editorial style)
 
+// compacto: emissor e data numa linha só
+const CertCard: React.FC<{ cert: CertificationData; pt: boolean; i: number }> = ({ cert, pt, i }) => {
+  const date = pt ? cert.date : cert.date.replace(/^[a-zç]{3}/i, m => MONTHS_EN[m.toLowerCase()] ?? m);
+  const body = (
+    <>
+      <div style={{ minWidth: 0, flex: 1 }}>
+        <div className="cert-title">{cert.title}</div>
+        <div className="cert-meta">
+          <span className="cert-issuer">{cert.issuer}</span>
+          <span aria-hidden="true">·</span>
+          <span style={{ whiteSpace: 'nowrap' }}>{date}</span>
+        </div>
+      </div>
+      {cert.link && <ArrowUpRight size={12} className="cert-arrow" />}
+    </>
+  );
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-20px' }}
+      transition={{ duration: 0.4, delay: Math.min(i, 8) * 0.03 }}>
+      {cert.link
+        ? <a href={cert.link} target="_blank" rel="noreferrer" className="cert-card" title={cert.original}>{body}</a>
+        : <div className="cert-card is-static" title={cert.original}>{body}</div>}
+    </motion.div>
+  );
+};
+
+/** Os mais ligados a engenharia e arquitetura de IA, sempre à vista. */
+export const FeaturedCerts: React.FC<{ certs: CertificationData[]; lang: Language }> = ({ certs, lang }) => (
+  <div className="cert-grid cert-top">
+    {certs.map((c, i) => <CertCard key={c.title} cert={c} pt={lang === 'pt'} i={i} />)}
+  </div>
+);
+
 export const Certifications: React.FC<{ certs: CertificationData[]; lang: Language }> = ({ certs, lang }) => {
   const pt = lang === 'pt';
   const cats = getCertCategories(lang);
@@ -30,7 +65,6 @@ export const Certifications: React.FC<{ certs: CertificationData[]; lang: Langua
     [cats, certs],
   );
   const shown = active === 'all' ? groups : groups.filter(g => g.id === active);
-  const date = (d: string) => (pt ? d : d.replace(/^[a-zç]{3}/i, m => MONTHS_EN[m.toLowerCase()] ?? m));
 
   return (
     <div>
@@ -57,35 +91,9 @@ export const Certifications: React.FC<{ certs: CertificationData[]; lang: Langua
                 fontSize: 10.5, fontWeight: 500, letterSpacing: '.04em', padding: '1px 7px',
                 border: '1px solid var(--line-2)',
               }}>{String(g.items.length).padStart(2, '0')}</span>
-              <span aria-hidden="true" className="kit-axis" style={{ flex: 1 }} />
             </div>
             <div className="cert-grid">
-              {g.items.map((cert, i) => {
-                // compacto: o ícone da categoria fica só no título do grupo; emissor e data numa linha só
-                const body = (
-                  <>
-                    <div style={{ minWidth: 0, flex: 1 }}>
-                      <div className="cert-title">{cert.title}</div>
-                      <div className="cert-meta">
-                        <span className="cert-issuer">{cert.issuer}</span>
-                        <span aria-hidden="true">·</span>
-                        <span style={{ whiteSpace: 'nowrap' }}>{date(cert.date)}</span>
-                      </div>
-                    </div>
-                    {cert.link && <ArrowUpRight size={12} className="cert-arrow" />}
-                  </>
-                );
-                return (
-                  <motion.div key={cert.title}
-                    initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-20px' }}
-                    transition={{ duration: 0.4, delay: Math.min(i, 8) * 0.03 }}>
-                    {cert.link
-                      ? <a href={cert.link} target="_blank" rel="noreferrer" className="cert-card" title={cert.original}>{body}</a>
-                      : <div className="cert-card is-static" title={cert.original}>{body}</div>}
-                  </motion.div>
-                );
-              })}
+              {g.items.map((cert, i) => <CertCard key={cert.title} cert={cert} pt={pt} i={i} />)}
             </div>
           </div>
         );
