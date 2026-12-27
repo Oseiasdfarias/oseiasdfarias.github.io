@@ -460,3 +460,14 @@ a.badge-card:hover, a.badge-card:focus-visible { border-color: var(--line-2); }
 @media (max-width: 420px) { .stack-tiles.stack-main { grid-template-columns: repeat(3, minmax(0, 1fr)); } .stack-main > :nth-child(16) { display: none; } }
 @media (min-width: 900px) { .cert-grid.cert-top { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .more > summary svg { transition: none; } }
+
+/* Phones: hide the middle item so the focus line stays on one line */
+@media (max-width: 600px) {
+  .hero-focus-extra { display: none; }
+}
+
+/* Hero headline: two fixed lines on phones and tablets, one line on desktop */
+.hero-line { display: block; white-space: nowrap; }
+@media (min-width: 1024px) {
+  .hero-line { display: inline; }
+}

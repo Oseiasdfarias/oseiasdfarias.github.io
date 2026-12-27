@@ -786,20 +786,26 @@ const App: React.FC = () => {
             initial={{ opacity: 0 }} animate={{ opacity: 1 }}
             transition={{ duration: 0.3 }}
             className="hero-title"
-            style={serif('clamp(34px,min(5.4vw,8vh),76px)' as unknown as number, 600, {
+            style={serif('min(8vw,clamp(34px,min(5.4vw,8vh),76px))' as unknown as number, 600, {
               lineHeight: 1.0, letterSpacing: '-.035em', margin: '0 0 clamp(22px,4.5vh,48px)',
             })}>
-            <AnimatedHeadline key={lang} text={content.hero.headline} />
+            {/* One line per "\n" in the headline (a single line on desktop); the second is written after the first */}
+            {content.hero.headline.split('\n').map((line, i) => (
+              <span key={`${lang}-${i}`} className="hero-line">
+                {i > 0 && ' '}
+                <AnimatedHeadline pace={0.065} delay={0.15 + i * 1.3} text={line} />
+              </span>
+            ))}
             <span className="hero-focus" style={{
               display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0 .55em',
               marginTop: 'clamp(10px,1.8vh,18px)',
-              fontSize: 'clamp(17px,min(2.1vw,3.2vh),30px)', fontWeight: 400,
+              fontSize: 'min(4.5vw,clamp(17px,min(2.1vw,3.2vh),30px))', fontWeight: 400,
               letterSpacing: '-.01em', lineHeight: 1.25, color: 'var(--fg-soft)',
             }}>
               {content.hero.focus.map((f, i) => (
                 <React.Fragment key={f}>
-                  {i > 0 && <span aria-hidden="true" style={{ color: 'var(--accent)' }}>·</span>}
-                  <span style={{ whiteSpace: 'nowrap' }}>{f}</span>
+                  {i > 0 && <span aria-hidden="true" className={i === 1 ? 'hero-focus-extra' : undefined} style={{ color: 'var(--accent)' }}>·</span>}
+                  <span className={i === 1 ? 'hero-focus-extra' : undefined} style={{ whiteSpace: 'nowrap' }}>{f}</span>
                 </React.Fragment>
               ))}
             </span>
@@ -845,7 +851,7 @@ const App: React.FC = () => {
                   <NameWordmark delay={0.9} />
                 </div>
                 <div style={{ display: 'grid', gap: 3, ...mono(11.5, { color: 'var(--fg-soft)' }) }}>
-                  <div><span>ROLE&nbsp;/ </span><span style={{ color: 'var(--fg-muted)' }}>{pt ? 'AGENTIC AI · ARQUITETURA DE IA · ML' : 'AGENTIC AI · AI ARCHITECTURE · ML'}</span></div>
+                  <div><span>ROLE&nbsp;/ </span><span style={{ color: 'var(--fg-muted)' }}>{pt ? 'IA AGÊNTICA · ARQUITETURA · ML' : 'AGENTIC AI · ARCHITECTURE · ML'}</span></div>
                   <div><span>STACK/ </span><span style={{ color: 'var(--fg-muted)' }}>PYTHON · BEDROCK · MCP · LANGGRAPH</span></div>
                   <div><span>LOC&nbsp;&nbsp;/ </span><span style={{ color: 'var(--fg-muted)' }}>{content.hero.location}</span></div>
                 </div>

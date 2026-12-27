@@ -18,9 +18,9 @@ export const translations: Record<Language, Content> = {
     hero: {
       kicker:       "Aberto a vagas remotas",
       name:         "Oséias Farias",
-      role:         "Agentic AI Engineer · Arquitetura de IA · ML Engineering",
-      headline:     "Agentic AI Engineer",
-      focus:        ["Sistemas agênticos", "Arquitetura de IA", "IA segura"],
+      role:         "Engenheiro e Arquiteto de IA",
+      headline:     "Engenheiro\ne Arquiteto de IA",
+      focus:        ["Agentes em produção", "RAG e memória", "Segurança"],
       lede:         "Projeto e construo sistemas de IA agêntica para produção: agentes que usam ferramentas, buscam conhecimento e lembram contexto, com segurança, identidade e dados pessoais tratados na arquitetura, não no prompt.",
       ctaPrimary:   "Ver projetos",
       ctaSecondary: "Currículo",
@@ -76,7 +76,7 @@ export const translations: Record<Language, Content> = {
     },
     footer: {
       rights: "© 2026 Oséias Farias",
-      built:  "Agentic AI Engineer · Arquitetura de IA",
+      built:  "Engenheiro e Arquiteto de IA",
     },
     status: {
       ongoing: "Em andamento",
@@ -100,9 +100,9 @@ export const translations: Record<Language, Content> = {
     hero: {
       kicker:       "Open to remote roles",
       name:         "Oséias Farias",
-      role:         "Agentic AI Engineer · AI Architecture · ML Engineering",
-      headline:     "Agentic AI Engineer",
-      focus:        ["Agentic systems", "AI architecture", "Secure AI"],
+      role:         "AI Engineer and Architect",
+      headline:     "AI Engineer\nand Architect",
+      focus:        ["Agents in production", "RAG and memory", "Security"],
       lede:         "I design and build agentic AI systems for production: agents that use tools, retrieve knowledge and remember context, with security, identity and personal data handled in the architecture, not in the prompt.",
       ctaPrimary:   "View projects",
       ctaSecondary: "CV",
@@ -158,7 +158,7 @@ export const translations: Record<Language, Content> = {
     },
     footer: {
       rights: "© 2026 Oséias Farias",
-      built:  "Agentic AI Engineer · AI Architecture",
+      built:  "AI Engineer and Architect",
     },
     status: {
       ongoing: "Ongoing",
