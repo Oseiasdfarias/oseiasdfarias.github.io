@@ -21,30 +21,23 @@ export const translations: Record<Language, Content> = {
       role:         "Agentic AI Engineer · Arquitetura de IA · ML Engineering",
       headline:     "Agentic AI Engineer",
       focus:        ["Sistemas agênticos", "Arquitetura de IA", "IA segura"],
-      lede:         "Projeto e construo sistemas de IA agêntica para produção: agentes que usam ferramentas, buscam conhecimento e lembram contexto, com segurança, identidade e dados pessoais tratados na arquitetura, não no prompt. Engenheiro eletricista que migrou para software e IA, uso Machine Learning e MLOps como a base que sustenta esses agentes.",
+      lede:         "Projeto e construo sistemas de IA agêntica para produção: agentes que usam ferramentas, buscam conhecimento e lembram contexto, com segurança, identidade e dados pessoais tratados na arquitetura, não no prompt.",
       ctaPrimary:   "Ver projetos",
       ctaSecondary: "Currículo",
       location:     "Brasil · Remoto",
     },
     about: {
       title: "Sobre",
-      lede:  "Engenheiro eletricista que migrou para software e IA. Meu foco é IA agêntica: como agentes usam ferramentas, conhecimento e memória com segurança, e como a arquitetura em volta deles se sustenta em produção. Comecei em plantas industriais, por isso me importo com o sistema inteiro, não só com o modelo.",
-      paras: [
-        "<strong>Arquitetura agêntica:</strong> no <strong>Secure Agentic Supply Chain</strong> recriei os seis desafios do laboratório <strong>AWS Agentic AI</strong> (microcredencial conquistada) com orquestrador e especialista, ferramentas por <strong>MCP</strong>, delegação por <strong>A2A</strong>, RAG e memória no padrão do <strong>Bedrock AgentCore</strong>, e com o que um sistema real precisa: guardrails com trilha de segurança, dados pessoais pseudonimizados antes do modelo (LGPD), escopo OAuth2 por ferramenta e rede sem saída para a internet. Nove ameaças do OWASP Top 10 para LLM têm teste de ataque, e mais de 1.200 testes rodam no CI.",
-        "<strong>Pesquisa aplicada (UFABC, projeto financiado pela AFOSR):</strong> num supervisor com <strong>agentes LLM</strong> para um conversor de energia, construí a <strong>memória de casos (RAG)</strong>, que recupera falhas parecidas e reaproveita a receita já validada, cortando 76% das chamadas ao LLM, e a <strong>planta simulada</strong> no Simulink, em software-in-the-loop, com a detecção de falhas (<strong>filtro de Kalman</strong> UKF e CUSUM) e a ligação ao supervisor por ZeroMQ e MQTT. 1º autor no <strong>CBA 2026</strong>.",
-        "<strong>Produção (Verzel):</strong> como <strong>Desenvolvedor Backend & IA</strong>, entreguei funções de voz com IA e integrações multi-tenant na plataforma de agentes <strong>Lunella</strong>, com Java (Quarkus), Vue.js e AWS serverless. Cada cliente conecta a própria conta de voz, com a chave criptografada, e integrei agentes de voz para atendimento por telefone, numa plataforma de mais de 9 microsserviços. A função de voz foi peça central da venda da plataforma em modelo white label, e a venda foi fechada.",
-        "<strong>Machine Learning como base:</strong> serviço de detecção de anomalias em vibração escalado em réplicas, com modelos no S3 e estado no Redis, que me levou à etapa final do processo de ML Engineering da <strong>Tractian</strong> (top 5%). Mantenho o <strong>Youfy</strong>, laboratório de MLOps com DVC e MLflow, e publiquei no PyPI o <strong>glassllm</strong>, um Transformer em NumPy em que se vê cada cálculo de um LLM.",
-        "<strong>Ferramentas do dia a dia:</strong> trabalho em <strong>Linux</strong> tanto em IA, ML, deep learning e ciência de dados quanto na pesquisa do mestrado, com <strong>Docker</strong>, <strong>AWS</strong> e CI/CD com <strong>GitHub Actions</strong>. Uso MATLAB e Simulink para controle, Python para modelos e serviços, Shell para automação, Git para versionar tudo e Claude Code como parte do fluxo de desenvolvimento, do código aos testes.",
-      ],
+      lede:  "Sou engenheiro e arquiteto de IA, com base em engenharia elétrica. Projeto como agentes usam ferramentas, conhecimento e memória com segurança, e como a arquitetura em volta deles se sustenta em produção. Comecei em plantas industriais, por isso me importo com o sistema inteiro, não só com o modelo. Também publiquei no PyPI o glassllm, um Transformer em NumPy em que se vê cada cálculo de um LLM.",
     },
     focus: {
       title:    "No que sou forte",
       subtitle: "IA agêntica à frente, com engenharia sólida por baixo",
       pillars: [
-        { k: "IA agêntica", t: "Agentes que usam ferramentas e conhecimento", d: "Agentes LLM com ferramentas reais por MCP, delegação entre agentes por A2A, RAG com memória de casos e memória de longo prazo no padrão do AgentCore. Orquestração com Strands, LangGraph, CrewAI e LangChain, e agentes de voz multi-tenant em produção.", tags: ["Strands Agents", "MCP", "A2A", "LangGraph", "RAG", "CrewAI", "LangChain"] },
-        { k: "Arquitetura de IA", t: "Segura, testada e pronta para a AWS", d: "Guardrails no padrão Bedrock com trilha de segurança, dados pessoais pseudonimizados antes do modelo (LGPD), OAuth2 com escopo por ferramenta, rede isolada e Clean Architecture. Serverless e orientada a eventos na AWS (Lambda, SQS, DynamoDB), seguindo os contratos do Bedrock AgentCore.", tags: ["Bedrock AgentCore", "Guardrails", "OAuth2", "LGPD", "AWS Lambda", "Terraform", "Docker"] },
-        { k: "ML Engineering & MLOps", t: "A base que sustenta os agentes", d: "Dados versionados (DVC), treino reprodutível rastreado no MLflow, registro de modelos com portão de promoção e serving que recusa entradas fora da especificação. Serviço de inferência em réplicas atrás de nginx, com modelos no S3 e estado no Redis. Testes automatizados e CI.", tags: ["Python", "PyTorch", "MLflow", "DVC", "Pytest", "Redis", "nginx"] },
-        { k: "Avaliação & confiabilidade", t: "Medir antes de confiar no agente", d: "Conjuntos de casos com resposta conhecida para comparar agente e pipeline fixo, observabilidade com Langfuse, troca de provedor com LiteLLM, limite de passos e revisão humana. Testes de ataque para cada ameaça e uma porta de segurança determinística antes de qualquer ação do agente.", tags: ["Langfuse", "LiteLLM", "Avaliação", "Testes de ataque", "Pytest", "Hypothesis"] },
+        { k: "IA agêntica", t: "Agentes que usam ferramentas e conhecimento", d: "Ferramentas reais por MCP, delegação por A2A, RAG e memória de longo prazo, com orquestração em Strands, LangGraph e CrewAI. Agentes de voz multi-tenant em produção.", tags: ["Strands Agents", "MCP", "A2A", "LangGraph", "RAG"] },
+        { k: "Arquitetura de IA", t: "Segura, testada e pronta para a AWS", d: "Guardrails com trilha de segurança, dados pessoais pseudonimizados antes do modelo (LGPD), OAuth2 por ferramenta e rede isolada. Serverless e orientada a eventos, no padrão do Bedrock AgentCore.", tags: ["Bedrock AgentCore", "Guardrails", "OAuth2", "LGPD", "AWS Lambda"] },
+        { k: "ML Engineering & MLOps", t: "A base que sustenta os agentes", d: "Dados versionados, treino reprodutível no MLflow, registro de modelos com portão de promoção e inferência em réplicas, com testes automatizados e CI.", tags: ["Python", "PyTorch", "MLflow", "DVC", "Pytest"] },
+        { k: "Avaliação & confiabilidade", t: "Medir antes de confiar no agente", d: "Casos com resposta conhecida, observabilidade com Langfuse, testes de ataque para cada ameaça e uma porta de segurança determinística antes de qualquer ação do agente.", tags: ["Langfuse", "LiteLLM", "Avaliação", "Testes de ataque", "Pytest"] },
       ],
     },
     research: {
@@ -110,30 +103,23 @@ export const translations: Record<Language, Content> = {
       role:         "Agentic AI Engineer · AI Architecture · ML Engineering",
       headline:     "Agentic AI Engineer",
       focus:        ["Agentic systems", "AI architecture", "Secure AI"],
-      lede:         "I design and build agentic AI systems for production: agents that use tools, retrieve knowledge and remember context, with security, identity and personal data handled in the architecture, not in the prompt. Electrical engineer turned software and AI engineer; machine learning and MLOps are the foundation those agents stand on.",
+      lede:         "I design and build agentic AI systems for production: agents that use tools, retrieve knowledge and remember context, with security, identity and personal data handled in the architecture, not in the prompt.",
       ctaPrimary:   "View projects",
       ctaSecondary: "CV",
       location:     "Brazil · Remote",
     },
     about: {
       title: "About",
-      lede:  "Electrical engineer who moved into software and AI. My focus is agentic AI: how agents use tools, knowledge and memory safely, and how the architecture around them holds up in production. I started in industrial plants, so I care about the whole system, not only the model.",
-      paras: [
-        "<strong>Agentic architecture:</strong> in <strong>Secure Agentic Supply Chain</strong> I rebuilt the six challenges of the <strong>AWS Agentic AI</strong> lab (microcredential earned) with an orchestrator and a specialist, tools over <strong>MCP</strong>, delegation over <strong>A2A</strong>, RAG and memory shaped like <strong>Bedrock AgentCore</strong>, plus what a real system needs: guardrails with a security trace, personal data pseudonymized before the model (LGPD), an OAuth2 scope per tool and a network with no route out. Nine OWASP Top 10 for LLM threats have attack tests, and 1,200+ tests run in CI.",
-        "<strong>Applied research (UFABC, AFOSR-funded project):</strong> in a supervisor where <strong>LLM agents</strong> close the loop with a power converter, I built the <strong>case memory (RAG)</strong>, which retrieves similar faults and reuses the already validated recipe, cutting LLM calls by 76%, and the <strong>simulated plant</strong> in Simulink, in software-in-the-loop, with its fault detection (an <strong>unscented Kalman filter</strong> and CUSUM) and its link to the supervisor over ZeroMQ and MQTT. First author at <strong>CBA 2026</strong>.",
-        "<strong>Production (Verzel):</strong> as a <strong>Backend & AI Developer</strong>, I delivered voice AI features and multi-tenant integrations for <strong>Lunella</strong>, an AI agent platform, with Java (Quarkus), Vue.js and AWS serverless. Each client connects its own voice account, with the key stored encrypted, and I integrated voice agents for phone support, on a platform of 9+ microservices. The voice feature was central to selling the platform as a white-label product, and the deal closed.",
-        "<strong>Machine learning as the foundation:</strong> a vibration anomaly detection service scaled across replicas, with models in S3 and state in Redis, which took me to the final stage of <strong>Tractian</strong>'s ML Engineering hiring process (top 5%). I maintain <strong>Youfy</strong>, an MLOps lab with DVC and MLflow, and published <strong>glassllm</strong> on PyPI, a NumPy Transformer where you see every calculation of an LLM.",
-        "<strong>Everyday tools:</strong> I work on <strong>Linux</strong> for AI, ML, deep learning and data science as well as for my master's research, with <strong>Docker</strong>, <strong>AWS</strong> and CI/CD with <strong>GitHub Actions</strong>. I use MATLAB and Simulink for control, Python for models and services, Shell for automation, Git for versioning everything and Claude Code as part of my development workflow, from code to tests.",
-      ],
+      lede:  "I am an AI engineer and architect with a background in electrical engineering. I design how agents use tools, knowledge and memory safely, and how the architecture around them holds up in production. I started in industrial plants, so I care about the whole system, not only the model. I also published glassllm on PyPI, a NumPy Transformer where you see every calculation of an LLM.",
     },
     focus: {
       title:    "What I'm strong at",
       subtitle: "Agentic AI first, with solid engineering underneath",
       pillars: [
-        { k: "Agentic AI", t: "Agents that use tools and knowledge", d: "LLM agents with real tools over MCP, agent-to-agent delegation over A2A, RAG with case memory and long-term memory shaped like AgentCore. Orchestration with Strands, LangGraph, CrewAI and LangChain, and multi-tenant voice agents in production.", tags: ["Strands Agents", "MCP", "A2A", "LangGraph", "RAG", "CrewAI", "LangChain"] },
-        { k: "AI architecture", t: "Secure, tested and AWS-ready", d: "Bedrock-style guardrails with a security trace, personal data pseudonymized before the model (LGPD), an OAuth2 scope per tool, network isolation and Clean Architecture. Serverless and event-driven on AWS (Lambda, SQS, DynamoDB), following the Bedrock AgentCore contracts.", tags: ["Bedrock AgentCore", "Guardrails", "OAuth2", "LGPD", "AWS Lambda", "Terraform", "Docker"] },
-        { k: "ML Engineering & MLOps", t: "The foundation under the agents", d: "Versioned data (DVC), reproducible training tracked in MLflow, a model registry with a promotion gate and serving that rejects inputs outside the spec. Inference service on replicas behind nginx, with models in S3 and state in Redis. Automated tests and CI.", tags: ["Python", "PyTorch", "MLflow", "DVC", "Pytest", "Redis", "nginx"] },
-        { k: "Evaluation & reliability", t: "Measure before trusting the agent", d: "Case sets with known answers to compare an agent against a fixed pipeline, observability with Langfuse, provider fallback with LiteLLM, step limits and human review. Attack tests for every threat and a deterministic safety gate before any agent action.", tags: ["Langfuse", "LiteLLM", "Evals", "Attack tests", "Pytest", "Hypothesis"] },
+        { k: "Agentic AI", t: "Agents that use tools and knowledge", d: "Real tools over MCP, delegation over A2A, RAG and long-term memory, orchestrated with Strands, LangGraph and CrewAI. Multi-tenant voice agents in production.", tags: ["Strands Agents", "MCP", "A2A", "LangGraph", "RAG"] },
+        { k: "AI architecture", t: "Secure, tested and AWS-ready", d: "Guardrails with a security trace, personal data pseudonymized before the model (LGPD), OAuth2 per tool and network isolation. Serverless and event-driven, shaped like Bedrock AgentCore.", tags: ["Bedrock AgentCore", "Guardrails", "OAuth2", "LGPD", "AWS Lambda"] },
+        { k: "ML Engineering & MLOps", t: "The foundation under the agents", d: "Versioned data, reproducible training in MLflow, a model registry with a promotion gate and replicated inference, with automated tests and CI.", tags: ["Python", "PyTorch", "MLflow", "DVC", "Pytest"] },
+        { k: "Evaluation & reliability", t: "Measure before trusting the agent", d: "Cases with known answers, observability with Langfuse, attack tests for every threat and a deterministic safety gate before any agent action.", tags: ["Langfuse", "LiteLLM", "Evals", "Attack tests", "Pytest"] },
       ],
     },
     research: {
@@ -191,9 +177,9 @@ export const getResearch = (lang: Language): ResearchData[] => [
     period:      lang === 'pt' ? "abr 2025 — presente" : "Apr 2025 — Present",
     ongoing:     true,
     description: lang === 'pt'
-      ? "Supervisão autônoma de um conversor Buck com agentes LLM (CrewAI): os agentes diagnosticam a falha e especificam a receita de controle, e o cálculo dos ganhos, a porta de segurança e o veredito são determinísticos. Uma memória de casos no estilo RAG (PostgreSQL com pgvector) reaproveita receitas validadas e cortou 76% das chamadas ao LLM. A planta no Simulink, em software-in-the-loop, detecta a falha com filtro de Kalman (UKF) e CUSUM; 169 episódios, nenhum instável."
-      : "Autonomous supervision of a buck converter with LLM agents (CrewAI): the agents diagnose the fault and specify the control recipe, while gain computation, the safety gate and the verdict stay deterministic. A RAG-style case memory (PostgreSQL with pgvector) reuses validated recipes and cut LLM calls by 76%. The Simulink plant, in software-in-the-loop, detects the fault with an unscented Kalman filter and CUSUM; 169 episodes, none unstable.",
-    tags: ["Python", "LLM agents", "RAG", "pgvector", lang === 'pt' ? "Filtro de Kalman" : "Kalman filter", "CUSUM", "Simulink"],
+      ? "Agentes LLM (CrewAI) diagnosticam a falha de um conversor Buck e especificam a receita de controle; o cálculo dos ganhos, a porta de segurança e o veredito são determinísticos. Em software-in-the-loop, foram 169 episódios, nenhum instável."
+      : "LLM agents (CrewAI) diagnose the fault in a buck converter and specify the control recipe; gain computation, the safety gate and the verdict stay deterministic. In software-in-the-loop: 169 episodes, none unstable.",
+    tags: ["Python", "LLM agents", "RAG", "pgvector", "Simulink"],
     lab: {
       label:  lang === 'pt' ? "Projeto de pesquisa" : "Research project",
       img:    "logos/labs/idra.webp",
@@ -213,9 +199,9 @@ export const getResearch = (lang: Language): ResearchData[] => [
     period:      lang === 'pt' ? "2025 — presente" : "2025 — Present",
     ongoing:     true,
     description: lang === 'pt'
-      ? "Controle preditivo de conjunto finito (FCS-MPC) para inversores conectados à rede, com o modelo da planta identificado online (ARX via RLS) e combinado com aprendizado por reforço profundo (DQN, em PyTorch). Ensaios reprodutíveis: modelo do Simulink gerado por script, mais de 1.700 execuções conferidas por hash SHA-256 e análise pré-registrada em Python, para que cada resultado possa ser refeito do zero. Artigo apresentado no CBA 2026."
-      : "Finite control set predictive control (FCS-MPC) for grid-connected inverters, with the plant model identified online (ARX via RLS) and combined with deep reinforcement learning (DQN, in PyTorch). Reproducible trials: a script-generated Simulink model, 1,700+ runs verified by SHA-256 hash and a pre-registered analysis in Python, so every result can be rebuilt from scratch. Paper presented at CBA 2026.",
-    tags: ["PyTorch", "Deep RL", "DQN", "FCS-MPC", "MATLAB", "SciPy", lang === 'pt' ? "Reprodutibilidade" : "Reproducibility"],
+      ? "Controle preditivo para inversores conectados à rede, com o modelo da planta identificado online e combinado com aprendizado por reforço profundo (DQN, em PyTorch). Mais de 1.700 execuções reprodutíveis, conferidas por hash."
+      : "Predictive control for grid-connected inverters, with the plant model identified online and combined with deep reinforcement learning (DQN, in PyTorch). 1,700+ reproducible runs, verified by hash.",
+    tags: ["PyTorch", "Deep RL", "DQN", "FCS-MPC", lang === 'pt' ? "Reprodutibilidade" : "Reproducibility"],
     lab: {
       img:   "logos/labs/lince.webp",
       name:  "LINCE",
@@ -367,21 +353,21 @@ export const getExperience = (lang: Language): ExperienceData[] => {
       type:        "research",
       current:     true,
       description: pt
-        ? "Supervisor com agentes LLM (CrewAI) para um conversor de energia, com porta de segurança determinística antes de qualquer mudança na planta. Construí a memória de casos no estilo RAG (PostgreSQL com pgvector), que recupera falhas parecidas e reaproveita receitas validadas, cortando 76% das chamadas ao LLM; a planta no Simulink com detecção e isolamento de falhas (filtro de Kalman UKF, CUSUM), portada para Python com paridade numérica; campanhas de ensaio pareadas; e o software que liga o Simulink e o hardware-in-the-loop ao supervisor, por ZeroMQ e MQTT. Antes, supervisor multiagente JADE com troca a quente sem salto (1º autor, CBA 2026). Ponte entre o time de software e IA e o de hardware e controle."
-        : "Supervisor with LLM agents (CrewAI) for a power converter, with a deterministic safety gate before any change reaches the plant. I built the RAG-style case memory (PostgreSQL with pgvector), which retrieves similar faults and reuses validated recipes, cutting LLM calls by 76%; the Simulink plant with fault detection and isolation (unscented Kalman filter, CUSUM), ported to Python with numerical parity; paired test campaigns; and the software that links Simulink and hardware-in-the-loop to the supervisor, over ZeroMQ and MQTT. Before that, a JADE multi-agent supervisor with a bumpless hot swap (first author, CBA 2026). Bridge between the software and AI team and the hardware and control team.",
-      tags: ["Python", "LLM agents", "RAG", pt ? "Filtro de Kalman" : "Kalman filter", "MQTT", "Simulink", "Docker", "Pytest"],
+        ? "Supervisor com agentes LLM (CrewAI) para um conversor de energia, com porta de segurança determinística antes de qualquer mudança na planta. Construí a memória de casos (RAG com pgvector), que cortou 76% das chamadas ao LLM, e a planta simulada com detecção de falhas."
+        : "Supervisor with LLM agents (CrewAI) for a power converter, with a deterministic safety gate before any change reaches the plant. I built the case memory (RAG with pgvector), which cut LLM calls by 76%, and the simulated plant with fault detection.",
+      tags: ["Python", "LLM agents", "RAG", "MQTT", "Docker"],
     },
     {
-      title:       pt ? "Fundador e Engenheiro Líder"                    : "Founder & Lead Engineer",
-      company:     "Otensor IoT",
+      title:       pt ? "Fundador e consultor de IA agêntica" : "Founder & Agentic AI Consultant",
+      company:     "otensor",
       brand:       "otensor",
-      period:      pt ? "jun 2026 a presente"                            : "Jun 2026 to Present",
+      period:      pt ? "dez 2026 a presente" : "Dec 2026 to Present",
       type:        "industry",
       current:     true,
       description: pt
-        ? "Plataforma multi-tenant de automação IoT: dispositivos ESP32 e Raspberry Pi ligados a um painel em tempo real e a um motor de automações orientado a eventos, com AWS SAM e Lambda (Python). Ciclo completo validado em hardware real. Fase de MVP, documentação pública em docs.otensor.com.br."
-        : "Multi-tenant IoT automation platform: ESP32 and Raspberry Pi devices connected to a real-time dashboard and an event-driven automation engine, with AWS SAM and Lambda (Python). Full loop validated on real hardware. MVP stage, public docs at docs.otensor.com.br.",
-      tags: ["Python", "ESP32", "Raspberry Pi", "MQTT", "AWS SAM", "Docker"],
+        ? "Consultoria em agentes de IA para pequenas e médias empresas: diagnóstico com arquitetura, custo mensal estimado e riscos; implantação com testes em casos reais e permissões mínimas; e sustentação. Explico os mesmos temas em vídeo e no blog."
+        : "AI agent consulting for small and mid-sized companies: an assessment with architecture, estimated monthly cost and risks; implementation with tests on real cases and minimal permissions; and ongoing support. I explain the same topics on video and on the blog.",
+      tags: [pt ? "IA agêntica" : "Agentic AI", pt ? "Arquitetura" : "Architecture", "Evals", pt ? "Segurança de IA" : "AI security", pt ? "Consultoria" : "Consulting"],
     },
     {
       title:       pt ? "Desenvolvedor Backend & IA"                     : "Backend & AI Developer",
@@ -391,9 +377,9 @@ export const getExperience = (lang: Language): ExperienceData[] => {
       type:        "industry",
       current:     false,
       description: pt
-        ? "Funcionalidades de ponta a ponta na Lunella, plataforma de agentes de IA: funções de voz em que cada empresa cliente conecta a própria conta de IA de voz, com chave guardada criptografada e prévia das vozes; integração com uma plataforma de agentes de voz para atendimento por telefone, com cadastro de números e transferência entre agentes especialistas. Plataforma com 9+ microsserviços: agentes LLM (TaskingAI), Java reativo (Quarkus, PostgreSQL, Redis, Keycloak), Vue.js, GraphQL e serviços serverless na AWS. A função de voz foi peça central da venda da plataforma em modelo white label (venda fechada), e entreguei assistentes de IA para empresas clientes, em produção."
-        : "End-to-end features for Lunella, an AI agent platform: voice features where each customer company connects its own voice AI account, with encrypted key storage and voice previews; integration with a voice-agent platform so customers run their agents over the phone, with phone number setup and call routing between specialist agents. A 9+ microservice platform: LLM agents (TaskingAI), reactive Java (Quarkus, PostgreSQL, Redis, Keycloak), Vue.js, GraphQL and AWS serverless services. The voice feature was central to selling the platform as a white-label product (deal closed), and I delivered AI assistants to customer companies, running in production.",
-      tags: ["Java", "Quarkus", "Vue.js", "GraphQL", "AWS Lambda", "LLM agents", "Voice AI"],
+        ? "Funcionalidades de ponta a ponta na Lunella, plataforma de agentes de IA com 9+ microsserviços: voz com IA em que cada empresa conecta a própria conta, com chave criptografada, e agentes de voz por telefone. A função de voz foi peça central da venda da plataforma em modelo white label (venda fechada), e entreguei assistentes de IA a empresas clientes, em produção."
+        : "End-to-end features for Lunella, an AI agent platform with 9+ microservices: voice AI where each company connects its own account, with encrypted keys, and voice agents over the phone. The voice feature was central to selling the platform as a white-label product (deal closed), and I delivered AI assistants to customer companies, running in production.",
+      tags: ["LLM agents", "Voice AI", "AWS Lambda", "Java", "Quarkus"],
     },
     {
       title:       pt ? "Instrutor"                                       : "Instructor",
@@ -607,9 +593,9 @@ const CERT_TITLES_EN: Record<string, string> = {
 // Agrupados por categoria; dentro de cada uma, do mais recente para o mais antigo
 const CERTIFICATIONS: CertificationData[] = [
   // IA, ML & Deep Learning
-  { title: "AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents", issuer: "Udemy · Ligency, Ed Donner", date: "nov 2026", category: "ai", link: "https://udemy-certificate.s3.amazonaws.com/pdf/UC-2051246d-bb2a-497d-905f-8d73213149e3.pdf" },
-  { title: "Formação IA Generativa — ONE (ChatGPT, 25h)",             issuer: "Alura · Oracle ONE", date: "out 2024", category: "ai", link: alura("degree-ia-generativa-one-797632") },
-  { title: "AWS Machine Learning Foundations",                          issuer: "Udacity",            date: "out 2021", category: "ai" },
+  { title: "AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents", featured: true, issuer: "Udemy · Ligency, Ed Donner", date: "nov 2026", category: "ai", link: "https://udemy-certificate.s3.amazonaws.com/pdf/UC-2051246d-bb2a-497d-905f-8d73213149e3.pdf" },
+  { title: "Formação IA Generativa — ONE (ChatGPT, 25h)", featured: true,             issuer: "Alura · Oracle ONE", date: "out 2024", category: "ai", link: alura("degree-ia-generativa-one-797632") },
+  { title: "AWS Machine Learning Foundations", featured: true,                          issuer: "Udacity",            date: "out 2021", category: "ai" },
   { title: "Aprendizagem por Reforço com Deep Learning, PyTorch e Python", issuer: "Udemy",           date: "2021", category: "ai", link: UDEMY + "UC-0e7a0cc8-54f6-4720-bd15-740088404273" },
   { title: "Machine Learning e Data Science com Python de A a Z",      issuer: "Udemy",              date: "2021", category: "ai", link: UDEMY + "UC-e38f3500-7c76-40d9-aa3d-414dfc3a9d9c" },
   { title: "Deep Learning com Python de A a Z — O Curso Completo",     issuer: "Udemy",              date: "2021", category: "ai", link: UDEMY + "UC-63c2f666-44e2-4525-a0f3-a6a05df483b6" },
@@ -624,11 +610,11 @@ const CERTIFICATIONS: CertificationData[] = [
   { title: "Formação SQL com MySQL Server da Oracle — ONE (70h)",       issuer: "Alura · Oracle ONE", date: "nov 2024", category: "data", link: alura("degree-oracle-mysql-one-401691") },
   { title: "Formação SQL com MySQL Server da Oracle (66h)",                   issuer: "Alura", date: "nov 2024", category: "data", link: alura("degree-oracle-mysql-v3983-3983") },
   // Back-end & APIs
-  { title: "REST APIs com Python e Flask",                              issuer: "Udemy",              date: "out 2025", category: "backend", link: UDEMY + "UC-563dd22a-5969-472b-903f-810314964a90" },
-  { title: "Arquitetura Java: descomplicando a Clean Architecture",     issuer: "Alura · Oracle ONE", date: "set 2024", category: "backend", link: ALURA_FULL },
+  { title: "REST APIs com Python e Flask", featured: true,                              issuer: "Udemy",              date: "out 2025", category: "backend", link: UDEMY + "UC-563dd22a-5969-472b-903f-810314964a90" },
+  { title: "Arquitetura Java: descomplicando a Clean Architecture", featured: true,     issuer: "Alura · Oracle ONE", date: "set 2024", category: "backend", link: ALURA_FULL },
   { title: "Programa Oracle Next Education F2 T6 — Back-end (303h, 6 formações)", issuer: "Alura · Oracle ONE", date: "jul 2024", category: "backend", link: ALURA_PROGRAM + "deb0e367-c4ec-486d-9572-9eeb41e2bb63" },
   // Cloud & DevOps
-  { title: "AWS Lambda com Python e Serverless Framework",              issuer: "Udemy",              date: "abr 2024", category: "cloud", link: UDEMY + "UC-e9b6a86d-443f-47a8-81b9-9f4f46a20ef8" },
+  { title: "AWS Lambda com Python e Serverless Framework", featured: true,              issuer: "Udemy",              date: "abr 2024", category: "cloud", link: UDEMY + "UC-e9b6a86d-443f-47a8-81b9-9f4f46a20ef8" },
   { title: "Git e GitHub: compartilhando e colaborando em projetos",    issuer: "Alura",              date: "jan 2024", category: "cloud", link: ALURA + "95e10d93-4b98-4e9a-8d99-6e8b524c91f4" },
   { title: "Curso de Shell Script do Iniciante ao Avançado",            issuer: "Udemy",              date: "2021", category: "cloud", link: UDEMY + "UC-f7ab28e8-928a-4b9f-a672-bf722c0c5493" },
   // Embarcados, IoT & Robótica
@@ -651,8 +637,8 @@ export const getCredentials = (lang: Language): CredentialData[] => {
       level: pt ? "Microcredencial" : "Microcredential",
       date: pt ? "nov 2026" : "Nov 2026",
       description: pt
-        ? "Exame prático em laboratório, com tempo: diagnosticar, consertar, integrar e melhorar agentes no Amazon Bedrock (AgentCore) e Bedrock Guardrails num ambiente AWS real."
-        : "A timed, hands-on exam lab: troubleshooting, repairing, integrating and enhancing Bedrock agents (AgentCore) and Bedrock Guardrails in a real AWS environment.",
+        ? "Exame prático, com tempo, num ambiente AWS real: diagnosticar, consertar e melhorar agentes no Bedrock (AgentCore) e Guardrails."
+        : "A timed, hands-on exam in a real AWS environment: troubleshooting, repairing and enhancing Bedrock agents (AgentCore) and Guardrails.",
       badge: "/assets/certificados/aws-agentic-ai-badge.webp",
       certificate: "/assets/certificados/aws-agentic-ai-demonstrated.pdf",
       certificateImage: "/assets/certificados/aws-agentic-ai-demonstrated.webp",
@@ -667,8 +653,8 @@ export const getCredentials = (lang: Language): CredentialData[] => {
       level: "Knowledge Badge",
       date: pt ? "dez 2026" : "Dec 2026",
       description: pt
-        ? "Aplicações agênticas de nível de produção: ferramentas governadas com Unity Catalog e MCP, sistemas de um e de vários agentes com o OpenAI Agents SDK, Agent Bricks e Genie orquestrados por um agente supervisor, e tracing com MLflow para observar a execução, do protótipo ao deploy. Aprovação com 80% ou mais."
-        : "Production-grade agentic applications: governed tools with Unity Catalog and MCP, single and multi-agent systems with the OpenAI Agents SDK, Agent Bricks and Genie orchestrated by a supervisor agent, and MLflow tracing to observe execution, from prototype to deployment. Passed with a score of 80% or higher.",
+        ? "Ferramentas governadas com Unity Catalog e MCP, sistemas multiagente com supervisor e tracing com MLflow, do protótipo ao deploy."
+        : "Governed tools with Unity Catalog and MCP, multi-agent systems with a supervisor and MLflow tracing, from prototype to deployment.",
       badge: "/assets/certificados/databricks-agentic-apps-badge.webp",
       verify: "https://credentials.databricks.com/102f0907-9c71-48eb-8bd3-abba04145fad",
     },
@@ -681,8 +667,8 @@ export const getCredentials = (lang: Language): CredentialData[] => {
       level: "Knowledge Badge",
       date: pt ? "dez 2026" : "Dec 2026",
       description: pt
-        ? "Agentes de recuperação com o Agent Bricks: documentos não estruturados convertidos em dados com AI Functions, chunking para busca semântica, índices no Vector Search e Knowledge Assistants em produção com várias fontes de conhecimento. Aprovação com 80% ou mais."
-        : "Retrieval agents with Agent Bricks: unstructured documents parsed into data with AI Functions, chunking for semantic retrieval, Vector Search indexes and production Knowledge Assistants backed by multiple knowledge sources. Passed with a score of 80% or higher.",
+        ? "Documentos convertidos em dados, chunking para busca semântica, Vector Search e Knowledge Assistants em produção."
+        : "Documents parsed into data, chunking for semantic retrieval, Vector Search and Knowledge Assistants in production.",
       badge: "/assets/certificados/databricks-rag-agents-badge.webp",
       verify: "https://credentials.databricks.com/c04e71ea-4067-405d-a83a-8bd4e86df782",
     },
@@ -822,8 +808,8 @@ export const getCredentials = (lang: Language): CredentialData[] => {
         : "Gen AI fundamentals, Google Cloud's gen AI offerings, techniques to improve model output, and business strategy for gen AI solutions.",
       info: "https://cloud.google.com/learn/certification/generative-ai-leader",
       progress: pt
-        ? "Trilha preparatória concluída (5 badges acima) · voucher solicitado"
-        : "Prep learning path completed (5 badges above) · exam voucher requested",
+        ? "Trilha preparatória concluída (5 badges) · voucher solicitado"
+        : "Prep learning path completed (5 badges) · exam voucher requested",
     },
     {
       title: "AWS Certified AI Practitioner",

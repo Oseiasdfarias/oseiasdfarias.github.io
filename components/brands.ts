@@ -54,6 +54,8 @@ export const BRANDS: Record<string, Brand> = {
   'opencv': { name: "OpenCV", src: 'logos/tech/opencv.svg', hex: '#5C3EE8', kind: 'mono' },
   'udemy': { name: "Udemy", src: 'logos/tech/udemy.svg', hex: '#A435F0', kind: 'mono' },
   'medium': { name: "Medium", src: 'logos/tech/medium.svg', hex: '#000000', kind: 'mono', dark: true },
+  'instagram': { name: "Instagram", src: 'logos/tech/instagram.svg', hex: '#E4405F', kind: 'mono' },
+  'linkedin': { name: "LinkedIn", src: 'logos/tech/linkedin.svg', hex: '#0A66C2', kind: 'mono' },
   'youtube': { name: "YouTube", src: 'logos/tech/youtube.svg', hex: '#FF0000', kind: 'mono' },
   'github': { name: "GitHub", src: 'logos/tech/github.svg', hex: '#181717', kind: 'mono', dark: true },
   'pypi': { name: "PyPI", src: 'logos/tech/pypi.svg', hex: '#3775A9', kind: 'mono' },
@@ -74,7 +76,7 @@ export const BRANDS: Record<string, Brand> = {
   'oracle-one': { name: "Oracle ONE", src: 'logos/oracle_one.png', hex: '#C74634', kind: 'image' },
   'alumnione': { name: "AlumniONE BR", src: 'logos/alumnione-br.webp', hex: '#C74634', kind: 'image' },
   'verzel': { name: "Verzel", src: 'logos/org/verzel.svg', hex: '#7D72FF', kind: 'mono' },
-  'otensor': { name: "Otensor", src: 'logos/org/otensor.svg', hex: '#00B4A0', kind: 'mono' },
+  'otensor': { name: "otensor", src: 'logos/org/otensor.svg', hex: '#15171a', kind: 'image', plate: true },
   'dow': { name: "Dow", src: 'logos/org/dow.svg', hex: '#EB192E', kind: 'mono' },
   'ibge': { name: "IBGE", src: 'logos/org/ibge.svg', hex: '#1F4E9C', kind: 'image' },
   // Eletrobras: Wikimedia Commons, CC BY-SA 3.0
