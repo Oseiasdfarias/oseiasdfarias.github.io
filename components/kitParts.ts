@@ -49,7 +49,7 @@ export const makeKit = (ctx: CanvasRenderingContext2D, P: Pal) => {
     text(name, x, y, c, align, true); if (sub) text(sub, x, y + 13, P.mid, align);
   };
   const fade = (a: number, draw: () => void) => { if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; draw(); ctx.restore(); };
-  const rail = (...pts: Pt[]) => { ctx.save(); ctx.setLineDash([11, 4, 2, 4]); line(pts, 1.25, P.idle); ctx.restore(); };
+  const rail = (...pts: Pt[]) => { ctx.save(); line(pts, 1.25, P.idle); ctx.restore(); };
   const sign = (x: number, y: number, ok: boolean, k = 1) => {
     const c = ok ? P.bg : P.onErr;
     if (ok) line([[x - 7 * k, y], [x - 2 * k, y + 5 * k], [x + 7 * k, y - 6 * k]], 2.5 * k, c);

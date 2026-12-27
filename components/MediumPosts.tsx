@@ -5,7 +5,7 @@ import { Language } from '../types';
 
 // ─── Artigos do Medium ───────────────────────────────────────────────────────
 // Lê public/data/medium.json (gerado por scripts/medium-posts.mjs no predeploy).
-// Os 3 mais recentes viram cards com capa; os demais, linhas editoriais.
+// Mostra os 3 mais recentes; os demais ficam no perfil.
 
 type Post = {
   title: string; url: string; date: string; tags: string[];
@@ -52,7 +52,6 @@ export const MediumPosts: React.FC<{ lang: Language }> = ({ lang }) => {
   const L = (p: Post) => (!pt && p.en ? p.en : p);
   const tagsOf = (p: Post) => (!pt && p.en ? p.en.tags : p.tags);
   const featured = data.posts.slice(0, 3);
-  const rest = data.posts.slice(3);
 
   return (
     <div>
@@ -82,27 +81,9 @@ export const MediumPosts: React.FC<{ lang: Language }> = ({ lang }) => {
         ))}
       </div>
 
-      <div style={{ marginTop: 28 }}>
-        {rest.map((p, i) => (
-          <motion.a
-            key={p.url} href={p.url} target="_blank" rel="noreferrer" className="writing-row"
-            initial={{ opacity: 0 }} whileInView={{ opacity: 1 }}
-            viewport={{ once: true, margin: '-20px' }}
-            transition={{ duration: 0.5, delay: i * 0.05 }}
-          >
-            <span className="writing-row-date" style={mono(11, { color: 'var(--fg-soft)' })}>{fmt(p.date)}</span>
-            <span className="writing-row-title">{L(p).title}</span>
-            <span className="writing-row-meta" style={mono(11, { color: 'var(--fg-soft)' })}>
-              {p.series ? <SeriesTag s={p.series} pt={pt} /> : tagsOf(p).slice(0, 2).join(' · ')}
-            </span>
-            <ArrowUpRight size={15} className="writing-row-arrow" />
-          </motion.a>
-        ))}
-      </div>
-
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 14, marginTop: 28 }}>
         <span style={label(10)}>
-          {pt ? `${data.posts.length} artigos mais recentes` : `${data.posts.length} latest articles · titles translated, articles in Portuguese`}
+          {pt ? 'Os 3 mais recentes' : 'The 3 latest · titles translated, articles in Portuguese'}
         </span>
         <a href={data.profile} target="_blank" rel="noreferrer" className="btn">
           {pt ? 'Todos os artigos' : 'All articles'} <ArrowUpRight size={14} />

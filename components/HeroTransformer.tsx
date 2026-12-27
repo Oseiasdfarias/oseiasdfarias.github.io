@@ -135,7 +135,6 @@ export const HeroTransformer: React.FC<{ dark: boolean; lang: Language; label: s
     const BG = read('--bg', dark ? '#050505' : '#f5f5f4');
     const MONO = "'JetBrains Mono', monospace";
     const kit = makeKit(ctx, { bg: BG, ink: INK, mid: SOFT, idle: SOFT, faint: SOFT, err: POS, onErr: BG });
-    const AXIS = [11, 4, 2, 4];                                 // traço de eixo do desenho técnico
     const { tf: TF, steps: STEPS, evs: EVS, items: ITEMS, end: END_MS, cycle: CYCLE_MS } = RUNS[L === 0 ? 'pt' : 'en'];
     const V = TF.vocab.length;
     const Wt = (k: string) => TF[k] as Mat;
@@ -496,7 +495,7 @@ export const HeroTransformer: React.FC<{ dark: boolean; lang: Language; label: s
       // ── trilho do código: trava → ferramenta → resultado volta ao texto ──
       const yW = slotY(0);
       ctx.strokeStyle = INK; ctx.lineWidth = 1; ctx.lineJoin = 'round';
-      ctx.globalAlpha = 0.45; ctx.setLineDash(AXIS);
+      ctx.globalAlpha = 0.3;
       polyPart(railPts(yW).slice(1), 1e9);
       ctx.setLineDash([]);
       const pts = railPts(yW), segL = polyLen(pts), total = segL.reduce((x, y) => x + y, 0);

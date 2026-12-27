@@ -6,6 +6,7 @@ import { CredentialData, Language } from '../types';
 import { CERT_PLATFORMS } from '../content';
 import { BrandMark } from './BrandMark';
 import { BadgeGrid } from './BadgeGrid';
+import { More } from './More';
 import { MONO, asset, verifierName } from './credentialUtils';
 
 const linkStyle: React.CSSProperties = {
@@ -14,62 +15,34 @@ const linkStyle: React.CSSProperties = {
   textDecoration: 'none', background: 'var(--bg)',
 };
 
-/** A conquered credential: badge, details, verification and the certificate itself. */
+/** A conquered credential: badge, details and verification. */
 const Earned: React.FC<{ c: CredentialData; pt: boolean }> = ({ c, pt }) => (
-  <div className="mod cred-earned" style={{
-    border: '1px solid var(--line)', borderRadius: 8, background: 'var(--panel)', padding: 22,
-    display: 'grid', gap: 22, alignItems: 'center',
-  }}>
+  <div className="mod cred-earned" style={{ border: '1px solid var(--line)', background: 'var(--panel)' }}>
     <span className="modbar" />
-    {c.badge && <img src={asset(c.badge)} alt={`${c.title} badge`} width={150} height={150}
-      style={{ width: 150, height: 150, objectFit: 'contain', justifySelf: 'center' }} loading="lazy" />}
-    <div className="cred-body">
-      <div className="cred-meta" style={{ fontFamily: MONO, fontSize: 11, color: 'var(--accent)', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 6 }}>
-        <KitIcon name="check" size={17} /> {pt ? 'Conquistada' : 'Earned'} · {c.date} · {c.level}
-      </div>
-      <h3 style={{ margin: '0 0 4px', fontSize: 22, fontWeight: 500, letterSpacing: '-.02em', lineHeight: 1.2 }}>{c.title}</h3>
-      <div style={{ fontFamily: MONO, fontSize: 11, color: 'var(--fg-soft)', marginBottom: 12 }}>{c.issuer}</div>
-      <p style={{ margin: '0 0 16px', fontSize: 14, lineHeight: 1.55, color: 'var(--fg-muted)', maxWidth: 560 }}>{c.description}</p>
-      <div className="cred-actions" style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-        {c.verify && <a href={c.verify} target="_blank" rel="noopener noreferrer" style={linkStyle}>
-          <KitIcon name="check" size={16} /> {pt ? `Verificar na ${verifierName(c.verify)}` : `Verify on ${verifierName(c.verify)}`} <ArrowUpRight size={12} /></a>}
-        {c.certificate && <a href={asset(c.certificate)} target="_blank" rel="noopener noreferrer" style={linkStyle}>
-          <KitIcon name="papers" size={16} /> {pt ? 'Certificado (PDF)' : 'Certificate (PDF)'} <ArrowUpRight size={12} /></a>}
-      </div>
+    {c.badge && <img src={asset(c.badge)} alt={`${c.title} badge`} width={96} height={96}
+      style={{ width: 96, height: 96, objectFit: 'contain' }} loading="lazy" />}
+    <div style={{ fontFamily: MONO, fontSize: 11, color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: 6 }}>
+      <KitIcon name="check" size={17} /> {c.level} · {c.date}
     </div>
-    {c.certificateImage && (
-      <a href={asset(c.certificate ?? c.certificateImage)} target="_blank" rel="noopener noreferrer" className="cred-cert"
-        style={{ display: 'block', border: '1px solid var(--line)', borderRadius: 6, overflow: 'hidden', background: '#fff' }}>
-        <img src={asset(c.certificateImage)} alt={pt ? `Certificado ${c.title}` : `${c.title} certificate`}
-          style={{ display: 'block', width: '100%' }} loading="lazy" />
-      </a>
-    )}
+    <h3 style={{ margin: 0, fontSize: 19, fontWeight: 500, letterSpacing: '-.02em', lineHeight: 1.25 }}>{c.title}</h3>
+    <div style={{ fontFamily: MONO, fontSize: 11, color: 'var(--fg-soft)' }}>{c.issuer}</div>
+    <p style={{ margin: 0, flex: 1, fontSize: 14, lineHeight: 1.55, color: 'var(--fg-muted)' }}>{c.description}</p>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 6 }}>
+      {c.verify && <a href={c.verify} target="_blank" rel="noopener noreferrer" style={linkStyle}>
+        {pt ? `Verificar na ${verifierName(c.verify)}` : `Verify on ${verifierName(c.verify)}`} <ArrowUpRight size={12} /></a>}
+      {c.certificate && <a href={asset(c.certificate)} target="_blank" rel="noopener noreferrer" style={linkStyle}>
+        PDF <ArrowUpRight size={12} /></a>}
+    </div>
   </div>
 );
 
-/** A credential in preparation: a compact row with the exam code and the official page. */
-const Planned: React.FC<{ c: CredentialData; pt: boolean }> = ({ c }) => (
-  <a href={c.info} target="_blank" rel="noopener noreferrer" className="mod card-interactive brand-host" style={{
-    display: 'grid', gridTemplateColumns: '48px minmax(0,1fr) auto', gridTemplateRows: '1fr auto', columnGap: 14, rowGap: 12,
-    alignItems: 'start', padding: '14px 16px',
-    border: '1px solid var(--line)', borderRadius: 8, background: 'var(--panel)', color: 'var(--fg)', textDecoration: 'none',
-  }}>
-    <span className="brand-host" style={{ marginTop: 2 }}><BrandMark id={c.logo} height={34} maxWidth={48} /></span>
-    <div>
-      <div style={{ fontSize: 14.5, fontWeight: 500, lineHeight: 1.3 }}>{c.title} <span style={{ color: 'var(--fg-soft)' }}>· {c.level}</span></div>
-      <div style={{ fontSize: 12.5, lineHeight: 1.5, color: 'var(--fg-muted)', marginTop: 4 }}>{c.description}</div>
-    </div>
-    <span style={{ fontFamily: MONO, fontSize: 10.5, color: 'var(--fg-soft)', whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-      {c.code} <ArrowUpRight size={12} />
-    </span>
-    {/* Status até o exame: largura toda do cartão, sempre na base, mesma altura nos cartões */}
-    {c.progress && (
-      <div className="kit-strip" style={{ gridColumn: '1 / -1', display: 'flex', alignItems: 'center', gap: 10, padding: '8px 12px 8px 20px', borderRadius: 6,
-        minHeight: 64, boxSizing: 'border-box', fontFamily: MONO, fontSize: 11.5, lineHeight: 1.4, color: 'var(--accent)',
-        border: '1px solid var(--line-2)', background: 'var(--inset)', ['--kit-bg' as string]: 'var(--inset)' }}>
-        <KitIcon name="ticket" size={24} /> {c.progress}
-      </div>
-    )}
+/** A credential in preparation: one line with the current step and the official page. */
+const Planned: React.FC<{ c: CredentialData }> = ({ c }) => (
+  <a href={c.info} target="_blank" rel="noopener noreferrer" className="cred-line brand-host">
+    <BrandMark id={c.logo} height={22} maxWidth={36} />
+    <span className="cred-line-title">{c.title}</span>
+    <span className="cred-line-step">{c.progress ?? c.level}</span>
+    <ArrowUpRight size={14} aria-hidden="true" />
   </a>
 );
 
@@ -83,28 +56,29 @@ export const Credentials: React.FC<{ items: CredentialData[]; lang: Language }> 
     letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--fg-muted)' };
   return (
     <div>
+      <div className="cred-grid">
       {featured.map((c, i) => (
         <motion.div key={c.title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.6, delay: i * 0.06, ease: [0.2, 0.7, 0.2, 1] }}
-          style={{ marginBottom: 14 }}>
+          style={{ display: 'flex' }}>
           <Earned c={c} pt={pt} />
         </motion.div>
       ))}
-      {rest.length > 0 && (
-        <>
-          <div style={label}><KitIcon name="layers" size={22} style={{ ['--kit-bg' as string]: 'var(--bg)' }} /> Badges</div>
-          <BadgeGrid items={rest} lang={lang} />
-        </>
-      )}
+      </div>
       {planned.length > 0 && (
         <>
           <div style={label}>
             <KitIcon name="target" size={22} style={{ ['--kit-bg' as string]: 'var(--bg)' }} /> {pt ? 'Em preparação' : 'In preparation'}
           </div>
           <div className="cred-planned">
-            {planned.map(c => <Planned key={c.title} c={c} pt={pt} />)}
+            {planned.map(c => <Planned key={c.title} c={c} />)}
           </div>
         </>
+      )}
+      {rest.length > 0 && (
+        <More label={pt ? `Ver mais ${rest.length} badges: Anthropic, Databricks e Google` : `See ${rest.length} more badges: Anthropic, Databricks and Google`}>
+          <BadgeGrid items={rest} lang={lang} />
+        </More>
       )}
     </div>
   );

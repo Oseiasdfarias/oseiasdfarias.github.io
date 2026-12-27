@@ -112,7 +112,7 @@ export const StrokeText: React.FC<{ text: string; delay?: number; stroke?: numbe
 };
 
 /** Hero headline: written on load with the heavy pen. */
-export const AnimatedHeadline: React.FC<{ text: string; delay?: number }> = props => <StrokeText {...props} />;
+export const AnimatedHeadline: React.FC<{ text: string; delay?: number; pace?: number }> = props => <StrokeText {...props} />;
 
 /*
  * Custom initials drawn like the OF mark. Units: 1em = 100, baseline at y=80,

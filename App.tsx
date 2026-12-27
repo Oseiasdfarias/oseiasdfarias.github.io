@@ -22,26 +22,26 @@ const WhenVisible: React.FC<{ children: React.ReactNode; minHeight?: number }> =
 };
 const Aeropendulo3D = React.lazy(() => import('./components/Aeropendulo3D').then(m => ({ default: m.Aeropendulo3D })));
 import { ProjectDiagram } from './components/ProjectDiagram';
-import { Certifications } from './components/Certifications';
+import { Certifications, FeaturedCerts } from './components/Certifications';
 import { HeroNeural } from './components/HeroNeural';
 import { HeroTransformer } from './components/HeroTransformer';
-import { GithubActivity } from './components/GithubActivity';
 import { MediumPosts } from './components/MediumPosts';
 import { TrustBand, StackGrid } from './components/BrandSections';
 import { LogoPlate } from './components/BrandMark';
 import { LogoMark } from './components/LogoMark';
 import { KitIcon, KitIconName } from './components/KitIcon';
 
-// peça do kit que resume cada módulo do Foco e cada pilar do Sobre (mesma ordem de content.ts)
+// peça do kit que resume cada módulo do Foco (mesma ordem de content.ts)
 const FOCUS_ICONS: KitIconName[] = ['agent', 'guard', 'pipeline', 'gauge'];
-const ABOUT_ICONS: KitIconName[] = ['guard', 'signal', 'servers', 'layers', 'terminal'];
 import { AnimatedHeadline, NameWordmark, StrokeText } from './components/HeroType';
 import { NoteHost } from './components/Note';
 import { SubLabel } from './components/SubLabel';
 import { Highlights } from './components/Highlights';
 import { TAG_NOTES } from './components/tagNotes';
 import { ProjectVisual, hasProjectVisual } from './components/ProjectVisual';
+import { More } from './components/More';
 import { LabCard } from './components/LabCard';
+import { Channels, CHANNEL_COUNT } from './components/Channels';
 
 // ─── Theme tokens: black & white editorial ──────────────────────────────────
 // Light (default): off-white paper and ink. Dark: true black and white. No accent colour:
@@ -168,12 +168,7 @@ const SectionHeader: React.FC<{
       <div>
         <div style={caps(10, { marginBottom: 18, display: 'flex', alignItems: 'center', gap: 14 })}>
           <span style={{ color: 'var(--accent)' }}>{num.replace('§', '')}</span>
-          {subtitle && (
-            <>
-              <span aria-hidden="true" className="kit-axis" style={{ width: 'clamp(24px,6vw,64px)' }} />
-              <span>{subtitle.replace(/[[\]]/g, '').trim()}</span>
-            </>
-          )}
+          {subtitle && <span>{subtitle.replace(/[[\]]/g, '').trim()}</span>}
         </div>
         <h2 className="display" style={serif('clamp(34px,4.6vw,64px)' as unknown as number, 300, {
           margin: 0, letterSpacing: '-.045em', lineHeight: 1,
@@ -409,8 +404,58 @@ const App: React.FC = () => {
   const education  = getEducation(lang);
   const research   = getResearch(lang);
   const certs      = getCertifications(lang);
+  const topCerts   = certs.filter(c => c.featured);
+  const otherCerts = certs.filter(c => !c.featured);
   const credentials = getCredentials(lang);
   const pubs       = getPublications(lang);
+
+  const expRow = (exp: (typeof experience)[number], i: number) => (
+      <motion.div key={i}
+        className="experience-row"
+        initial={{ opacity: 0, x: 14 }} whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, margin: '-5%' }}
+        transition={{ duration: 0.65, delay: i * 0.07, ease: [0.2, 0.7, 0.2, 1] }}
+        style={{
+          display: 'grid', gridTemplateColumns: '200px 1fr',
+          gap: 24, padding: '22px 0', borderTop: '1px solid var(--line)',
+        }}>
+        <div className="experience-period"
+          style={mono(12, { color: 'var(--fg-soft)', paddingTop: 4 })}>
+          {exp.period}
+          {exp.brand && <LogoPlate id={exp.brand} />}
+        </div>
+        <div>
+          <div style={{
+            display: 'flex', alignItems: 'baseline', gap: 11,
+            flexWrap: 'wrap', marginBottom: 4,
+          }}>
+            <h3 style={serif(19, 500, { margin: 0 })}>{exp.title}</h3>
+            <span className="badge">
+              {exp.type === 'industry'
+                ? (pt ? 'Mercado' : 'Industry')
+                : exp.type === 'volunteer'
+                  ? (pt ? 'Voluntário' : 'Volunteer')
+                  : (pt ? 'Pesquisa' : 'Research')}
+            </span>
+            {exp.current && (
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                <LiveDot />
+                <span style={mono(10, { color: 'var(--accent)' })}>{pt ? 'atual' : 'current'}</span>
+              </span>
+            )}
+          </div>
+          <p style={{ margin: '0 0 10px', ...mono(12, { color: 'var(--fg-muted)' }) }}>{exp.company}</p>
+          <p style={{ margin: '0 0 12px', fontSize: 14.5, lineHeight: 1.62, color: 'var(--fg-muted)' }}>
+            {exp.description}
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
+            {exp.tags.map(tag => (
+              <NoteHost key={tag} id={tag} className="chip" note={TAG_NOTES[tag]?.[pt ? 0 : 1]}>{tag}</NoteHost>
+            ))}
+          </div>
+        </div>
+      </motion.div>
+  );
 
   const socials = [
     { label: 'GitHub',   href: 'https://github.com/oseiasdfarias/' },
@@ -741,20 +786,26 @@ const App: React.FC = () => {
             initial={{ opacity: 0 }} animate={{ opacity: 1 }}
             transition={{ duration: 0.3 }}
             className="hero-title"
-            style={serif('clamp(34px,min(5.4vw,8vh),76px)' as unknown as number, 600, {
+            style={serif('min(8vw,clamp(34px,min(5.4vw,8vh),76px))' as unknown as number, 600, {
               lineHeight: 1.0, letterSpacing: '-.035em', margin: '0 0 clamp(22px,4.5vh,48px)',
             })}>
-            <AnimatedHeadline key={lang} text={content.hero.headline} />
+            {/* One line per "\n" in the headline (a single line on desktop); the second is written after the first */}
+            {content.hero.headline.split('\n').map((line, i) => (
+              <span key={`${lang}-${i}`} className="hero-line">
+                {i > 0 && ' '}
+                <AnimatedHeadline pace={0.065} delay={0.15 + i * 1.3} text={line} />
+              </span>
+            ))}
             <span className="hero-focus" style={{
               display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0 .55em',
               marginTop: 'clamp(10px,1.8vh,18px)',
-              fontSize: 'clamp(17px,min(2.1vw,3.2vh),30px)', fontWeight: 400,
+              fontSize: 'min(4.5vw,clamp(17px,min(2.1vw,3.2vh),30px))', fontWeight: 400,
               letterSpacing: '-.01em', lineHeight: 1.25, color: 'var(--fg-soft)',
             }}>
               {content.hero.focus.map((f, i) => (
                 <React.Fragment key={f}>
-                  {i > 0 && <span aria-hidden="true" style={{ color: 'var(--accent)' }}>·</span>}
-                  <span style={{ whiteSpace: 'nowrap' }}>{f}</span>
+                  {i > 0 && <span aria-hidden="true" className={i === 1 ? 'hero-focus-extra' : undefined} style={{ color: 'var(--accent)' }}>·</span>}
+                  <span className={i === 1 ? 'hero-focus-extra' : undefined} style={{ whiteSpace: 'nowrap' }}>{f}</span>
                 </React.Fragment>
               ))}
             </span>
@@ -800,7 +851,7 @@ const App: React.FC = () => {
                   <NameWordmark delay={0.9} />
                 </div>
                 <div style={{ display: 'grid', gap: 3, ...mono(11.5, { color: 'var(--fg-soft)' }) }}>
-                  <div><span>ROLE&nbsp;/ </span><span style={{ color: 'var(--fg-muted)' }}>{pt ? 'AGENTIC AI · ARQUITETURA DE IA · ML' : 'AGENTIC AI · AI ARCHITECTURE · ML'}</span></div>
+                  <div><span>ROLE&nbsp;/ </span><span style={{ color: 'var(--fg-muted)' }}>{pt ? 'IA AGÊNTICA · ARQUITETURA · ML' : 'AGENTIC AI · ARCHITECTURE · ML'}</span></div>
                   <div><span>STACK/ </span><span style={{ color: 'var(--fg-muted)' }}>PYTHON · BEDROCK · MCP · LANGGRAPH</span></div>
                   <div><span>LOC&nbsp;&nbsp;/ </span><span style={{ color: 'var(--fg-muted)' }}>{content.hero.location}</span></div>
                 </div>
@@ -873,53 +924,10 @@ const App: React.FC = () => {
             subtitle={pt ? 'TRAJETÓRIA' : 'TRACK RECORD'} />
 
           <div style={{ maxWidth: 900 }}>
-            {experience.map((exp, i) => (
-              <motion.div key={i}
-                className="experience-row"
-                initial={{ opacity: 0, x: 14 }} whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: '-5%' }}
-                transition={{ duration: 0.65, delay: i * 0.07, ease: [0.2, 0.7, 0.2, 1] }}
-                style={{
-                  display: 'grid', gridTemplateColumns: '200px 1fr',
-                  gap: 24, padding: '22px 0', borderTop: '1px solid var(--line)',
-                }}>
-                <div className="experience-period"
-                  style={mono(12, { color: 'var(--fg-soft)', paddingTop: 4 })}>
-                  {exp.period}
-                  {exp.brand && <LogoPlate id={exp.brand} />}
-                </div>
-                <div>
-                  <div style={{
-                    display: 'flex', alignItems: 'baseline', gap: 11,
-                    flexWrap: 'wrap', marginBottom: 4,
-                  }}>
-                    <h3 style={serif(19, 500, { margin: 0 })}>{exp.title}</h3>
-                    <span className="badge">
-                      {exp.type === 'industry'
-                        ? (pt ? 'Mercado' : 'Industry')
-                        : exp.type === 'volunteer'
-                          ? (pt ? 'Voluntário' : 'Volunteer')
-                          : (pt ? 'Pesquisa' : 'Research')}
-                    </span>
-                    {exp.current && (
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                        <LiveDot />
-                        <span style={mono(10, { color: 'var(--accent)' })}>{pt ? 'atual' : 'current'}</span>
-                      </span>
-                    )}
-                  </div>
-                  <p style={{ margin: '0 0 10px', ...mono(12, { color: 'var(--fg-muted)' }) }}>{exp.company}</p>
-                  <p style={{ margin: '0 0 12px', fontSize: 14.5, lineHeight: 1.62, color: 'var(--fg-muted)' }}>
-                    {exp.description}
-                  </p>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
-                    {exp.tags.map(tag => (
-                      <NoteHost key={tag} id={tag} className="chip" note={TAG_NOTES[tag]?.[pt ? 0 : 1]}>{tag}</NoteHost>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+            {experience.slice(0, 3).map(expRow)}
+            <More label={pt ? 'Experiências anteriores: ensino, comunidade e indústria' : 'Earlier experience: teaching, community and industry'}>
+              {experience.slice(3).map(expRow)}
+            </More>
           </div>
         </section>
 
@@ -930,25 +938,6 @@ const App: React.FC = () => {
           borderBottom: '1px solid var(--line)',
         }}>
           <SectionHeader num="§02" title={content.projects.title} subtitle={content.projects.subtitle} />
-
-          {/* Fluxograma animado do projeto principal, no estilo da rede neural do topo */}
-          <FadeIn>
-            <figure className="agent-flow-fig" style={{ margin: '0 0 clamp(28px,4vw,44px)' }}>
-              <HeroTransformer dark={darkMode} lang={lang} height="var(--fig02-h)" label={agentFigLabel} />
-              <figcaption style={{
-                display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12,
-                borderTop: '1px solid var(--line)', paddingTop: 12, marginTop: 8,
-              }}>
-                <span style={mono(11.5, { color: 'var(--fg-soft)', letterSpacing: '.04em' })}>
-                  {pt ? 'FIG.02 — UM AGENTE POR DENTRO · O MODELO ESCREVE A CHAMADA, O CÓDIGO CONFERE E EXECUTA'
-                      : 'FIG.02 — AN AGENT FROM THE INSIDE · THE MODEL WRITES THE CALL, THE CODE CHECKS AND RUNS IT'}
-                </span>
-                <button type="button" className="btn" onClick={openAgenticProject}>
-                  Secure Agentic Supply Chain <ArrowRight size={14} />
-                </button>
-              </figcaption>
-            </figure>
-          </FadeIn>
 
           <div className="projects-grid">
             {projects.map((proj, i) => (
@@ -976,6 +965,25 @@ const App: React.FC = () => {
             ))}
           </div>
 
+          {/* Fluxograma animado do projeto principal, no estilo da rede neural do topo */}
+          <FadeIn>
+            <figure className="agent-flow-fig" style={{ margin: 'clamp(28px,4vw,44px) 0 0' }}>
+              <HeroTransformer dark={darkMode} lang={lang} height="var(--fig02-h)" label={agentFigLabel} />
+              <figcaption style={{
+                display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12,
+                borderTop: '1px solid var(--line)', paddingTop: 12, marginTop: 8,
+              }}>
+                <span style={mono(11.5, { color: 'var(--fg-soft)', letterSpacing: '.04em' })}>
+                  {pt ? 'FIG.02 — UM AGENTE POR DENTRO · O MODELO ESCREVE A CHAMADA, O CÓDIGO CONFERE E EXECUTA'
+                      : 'FIG.02 — AN AGENT FROM THE INSIDE · THE MODEL WRITES THE CALL, THE CODE CHECKS AND RUNS IT'}
+                </span>
+                <button type="button" className="btn" onClick={openAgenticProject}>
+                  Secure Agentic Supply Chain <ArrowRight size={14} />
+                </button>
+              </figcaption>
+            </figure>
+          </FadeIn>
+
           {/* Destaque: Roadmap AI Engineer, conteúdo aberto que mantenho (card largo abaixo dos projetos) */}
           <FadeIn>
             <article className="mod roadmap-feature">
@@ -995,8 +1003,8 @@ const App: React.FC = () => {
                 </h3>
                 <p style={{ margin: '0 0 20px', fontSize: 15.5, lineHeight: 1.6, color: 'var(--fg-muted)', maxWidth: 560 }}>
                   {pt
-                    ? 'Roadmap aberto, em português, para quem quer chegar a AI Engineer: estudo e carreira lado a lado, com linha do tempo em meses, 5 projetos de portfólio em camadas e dicas de estágio, currículo, LinkedIn e entrevistas. Cada tópico tem resumo completo e fontes verificadas; o progresso fica salvo no navegador.'
-                    : 'An open roadmap, in Portuguese, for anyone aiming at AI Engineer: study and career side by side, with a timeline in months, 5 layered portfolio projects and tips on internships, résumé, LinkedIn and interviews. Every topic has a full summary and verified sources; progress is saved in the browser.'}
+                    ? 'Roadmap aberto, em português, para quem quer chegar a AI Engineer: estudo e carreira lado a lado, com projetos de portfólio e fontes verificadas em cada tópico.'
+                    : 'An open roadmap, in Portuguese, for anyone aiming at AI Engineer: study and career side by side, with portfolio projects and verified sources on every topic.'}
                 </p>
                 <div className="pm-metrics roadmap-feature-metrics" style={{ marginBottom: 20, borderBottom: 'none' }}>
                   {[
@@ -1081,14 +1089,6 @@ const App: React.FC = () => {
             ))}
           </div>
           <StackGrid lang={lang} />
-        </section>
-
-        {/* ── METRICS ─────────────────────────────────────────── */}
-        <section className="github-strip" style={{
-          padding: 'clamp(28px,4vw,44px) 0',
-          borderBottom: '1px solid var(--line)',
-        }}>
-          <GithubActivity lang={lang} />
         </section>
 
         {/* ── RESEARCH §04 ───────────────────────────────────── */}
@@ -1197,7 +1197,7 @@ const App: React.FC = () => {
             <div style={{ marginTop: 24 }}>
               <a href="https://oseiasdfarias.github.io/research/" target="_blank" rel="noreferrer"
                 className="btn">
-                {pt ? 'Site de pesquisa: todas as publicações, Lattes e ORCID' : 'Research site: all publications, Lattes and ORCID'} <ArrowRight size={14} />
+                {pt ? 'Todas as publicações e Lattes' : 'All publications and ORCID'} <ArrowRight size={14} />
               </a>
             </div>
           </FadeIn>
@@ -1256,12 +1256,13 @@ const App: React.FC = () => {
             ))}
           </div>
 
-          {/* Certifications */}
-          <FadeIn>
-            <SubLabel>{content.education.certifications}</SubLabel>
-          </FadeIn>
-          <CertPlatforms lang={lang} />
-          <Certifications certs={certs} lang={lang} />
+          {/* Cursos: os mais relevantes à vista, os demais recolhidos */}
+          <SubLabel>{pt ? 'Cursos e certificados' : 'Courses and certificates'}</SubLabel>
+          <FeaturedCerts certs={topCerts} lang={lang} />
+          <More label={pt ? `Ver os outros ${otherCerts.length} cursos e certificados` : `See the other ${otherCerts.length} courses and certificates`}>
+            <CertPlatforms lang={lang} />
+            <Certifications certs={otherCerts} lang={lang} />
+          </More>
         </section>
 
         {/* ── ABOUT §07 ──────────────────────────────────────── */}
@@ -1273,7 +1274,7 @@ const App: React.FC = () => {
           <SectionHeader
             num="§07"
             title={content.about.title}
-            subtitle={`[ 04 ${pt ? 'PILARES' : 'PILLARS'} ]`}
+            subtitle={pt ? 'QUEM SOU' : 'WHO I AM'}
           />
           <FadeIn>
             <div className="about-lede">
@@ -1281,7 +1282,7 @@ const App: React.FC = () => {
                 <LogoMark size={132} draw title="Oséias Farias" />
                 <figcaption>
                   <span className="mf-k">O</span> {pt ? 'nó' : 'node'}
-                  <span className="mf-wire kit-axis" aria-hidden="true" />
+                  <span aria-hidden="true">·</span>
                   <span className="mf-k">F</span> {pt ? 'sinal' : 'signal'}
                 </figcaption>
               </figure>
@@ -1293,38 +1294,6 @@ const App: React.FC = () => {
               </p>
             </div>
           </FadeIn>
-          <div className="about-paras-grid" style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
-            gap: 20,
-          }}>
-            {content.about.paras.map((para, i) => (
-              <FadeIn key={i} delay={i * 0.08}>
-                <div className="mod" style={{
-                  border: '1px solid var(--line)',
-                  borderRadius: 0,
-                  background: 'var(--panel)',
-                  padding: '24px 22px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  height: '100%',
-                }}>
-                  <span className="modbar" />
-                  <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 16 }}>
-                    <KitIcon name={ABOUT_ICONS[i] ?? 'layers'} size={48} />
-                    <span style={mono(11, { color: 'var(--fg-soft)' })}>0{i + 1}</span>
-                  </div>
-                  <p style={{
-                    fontSize: 14,
-                    lineHeight: 1.65,
-                    color: 'var(--fg-muted)',
-                    margin: 0,
-                  }}
-                    dangerouslySetInnerHTML={{ __html: para }} />
-                </div>
-              </FadeIn>
-            ))}
-          </div>
         </section>
 
         {/* ── WRITING §08 ────────────────────────────────────── */}
@@ -1365,87 +1334,9 @@ const App: React.FC = () => {
           <SectionHeader
             num="§09"
             title={pt ? 'Onde estou online' : 'Find me online'}
-            subtitle={pt ? '[ 04 CANAIS ]' : '[ 04 CHANNELS ]'}
+            subtitle={`[ ${String(CHANNEL_COUNT).padStart(2, '0')} ${pt ? 'CANAIS' : 'CHANNELS'} ]`}
           />
-          <div className="community-grid">
-            {([
-              {
-                platform: 'YouTube',
-                handle:   '@otensor',
-                href:     'https://www.youtube.com/@otensor',
-                tag:      'VIDEO',
-                desc: pt
-                  ? 'Vídeos sobre machine learning, controle inteligente e engenharia de software, do conceito ao código. 1,7 mil inscritos.'
-                  : 'Videos on machine learning, intelligent control and software engineering, from concept to code. 1.7k subscribers.',
-                cta: pt ? 'Assistir' : 'Watch',
-              },
-              {
-                platform: 'Medium',
-                handle:   '@oseiasfarias',
-                href:     'https://medium.com/@oseiasfarias',
-                tag:      'BLOG',
-                desc: pt
-                  ? 'Artigos técnicos sobre MLOps, APIs, arquitetura de sistemas e experiências de pesquisa acadêmica.'
-                  : 'Technical articles on MLOps, APIs, system architecture and academic research experiences.',
-                cta: pt ? 'Ler artigos' : 'Read articles',
-              },
-              {
-                platform: 'Udemy',
-                handle:   pt ? '2 cursos' : '2 courses',
-                href:     'https://www.udemy.com/course/python-iniciante-passo-a-passo/',
-                tag:      'COURSES',
-                desc: pt
-                  ? 'Cursos de Python para iniciantes, com mais de 2.100 alunos e notas 4,4 e 4,7.'
-                  : 'Python courses for beginners, with 2,100+ students and ratings of 4.4 and 4.7.',
-                cta: pt ? 'Ver curso' : 'See course',
-              },
-              {
-                platform: 'GitHub',
-                handle:   '@oseiasdfarias',
-                href:     'https://github.com/oseiasdfarias',
-                tag:      'CODE',
-                desc: pt
-                  ? 'Repositórios de projetos open source, experimentos de pesquisa e código dos vídeos e artigos.'
-                  : 'Open source project repos, research experiments and code from videos and articles.',
-                cta: pt ? 'Ver projetos' : 'View projects',
-              },
-            ]).map(({ platform, handle, href, tag, desc, cta }, i) => (
-              <motion.div
-                key={platform}
-                initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-30px' }}
-                transition={{ duration: 0.6, delay: i * 0.08, ease: [0.2, 0.7, 0.2, 1] }}
-                style={{ display: 'flex', flexDirection: 'column' }}
-              >
-                <div className="mod" style={{
-                  border: '1px solid var(--line)', borderRadius: 0,
-                  background: 'var(--panel)', padding: '24px 22px',
-                  display: 'flex', flexDirection: 'column', flex: 1,
-                }}>
-                  <span className="modbar" />
-                  <div style={{
-                    display: 'flex', alignItems: 'center',
-                    justifyContent: 'space-between', marginBottom: 20,
-                  }}>
-                    <span className="badge">{tag}</span>
-                    <span style={mono(11, { color: 'var(--fg-soft)' })}>{handle}</span>
-                  </div>
-                  <h3 style={serif(32, 500, { margin: '0 0 12px', letterSpacing: '-.02em', lineHeight: 1 })}>
-                    {platform}
-                  </h3>
-                  <p style={{ margin: '0 0 24px', fontSize: 14, lineHeight: 1.65, color: 'var(--fg-muted)', flex: 1 }}>
-                    {desc}
-                  </p>
-                  <a
-                    href={href} target="_blank" rel="noreferrer"
-                    className="btn" style={{ alignSelf: 'flex-start' }}
-                  >
-                    {cta} <ArrowUpRight size={14} />
-                  </a>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+          <Channels lang={lang} />
         </section>
 
         {/* ── CONTACT §10 ────────────────────────────────────── */}
@@ -1463,7 +1354,6 @@ const App: React.FC = () => {
               <div>
                 <div style={caps(10, { marginBottom: 18, display: 'flex', alignItems: 'center', gap: 14 })}>
                   <span style={{ color: 'var(--accent)' }}>10</span>
-                  <span aria-hidden="true" className="kit-axis" style={{ width: 'clamp(24px,6vw,64px)' }} />
                   <span>{pt ? 'CONTATO' : 'CONTACT'}</span>
                 </div>
                 <h2 className="display" style={serif('clamp(34px,4.6vw,64px)' as unknown as number, 300, {
@@ -1556,13 +1446,6 @@ const App: React.FC = () => {
               </p>
               <span className="sf-status"><span className="sf-dot" aria-hidden="true" />{pt ? 'Aberto a vagas remotas' : 'Open to remote roles'}</span>
             </div>
-
-            <nav className="sf-col" aria-label={pt ? 'Seções do rodapé' : 'Footer sections'}>
-              <p className="sf-h">{pt ? 'Navegar' : 'Navigate'}</p>
-              {NAV_ITEMS.filter(it => !it.drawerOnly).map(it => (
-                <a key={it.id} href={`#${it.id}`} onClick={e => { e.preventDefault(); scrollTo(it.id); }}>{it.label}</a>
-              ))}
-            </nav>
 
             <div className="sf-col">
               <p className="sf-h">{pt ? 'Redes' : 'Elsewhere'}</p>
