@@ -1,34 +1,50 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Share image, in the style of the site hero. The headline letters are the strokes from components/HeroType.tsx. -->
 <style>
+  @font-face { font-family: 'Space Grotesk'; font-weight: 400; src: url('../../public/fonts/space-grotesk-latin-400.woff2'); }
+  @font-face { font-family: 'Space Grotesk'; font-weight: 500; src: url('../../public/fonts/space-grotesk-latin-500.woff2'); }
+  @font-face { font-family: 'Space Grotesk'; font-weight: 700; src: url('../../public/fonts/space-grotesk-latin-700.woff2'); }
   * { margin: 0; box-sizing: border-box; }
-  body { width: 1200px; height: 630px; background: #050505; color: #f4f4f3; font-family: 'Plus Jakarta Sans', sans-serif;
-    background-image: linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 300px 100%; }
-  .wrap { position: absolute; inset: 64px 72px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid rgba(255,255,255,.12); padding: 52px 56px; }
-  .k { font: 500 15px 'JetBrains Mono', monospace; letter-spacing: .2em; text-transform: uppercase; color: #d97a4a; display: flex; gap: 14px; align-items: center; }
-  .k i { width: 9px; height: 9px; background: #d97a4a; display: inline-block; }
-  .k span { color: #8a8a86; }
-  h1 { font-size: 76px; font-weight: 600; letter-spacing: -.035em; line-height: 1; margin-top: 26px; }
-  h2 { font-size: 34px; font-weight: 500; letter-spacing: -.02em; color: #b9b9b4; margin-top: 16px; }
-  .row { display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid rgba(255,255,255,.12); padding-top: 26px; }
-  .tags { font: 400 17px 'JetBrains Mono', monospace; color: #8a8a86; letter-spacing: .04em; }
-  .url { font: 500 19px 'JetBrains Mono', monospace; color: #f4f4f3; }
-  svg { position: absolute; right: 56px; top: 54px; }
+  body { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #faf9f5; color: #141413; font-family: 'Space Grotesk', sans-serif; }
+  .brand { position: absolute; left: 72px; top: 60px; display: flex; align-items: center; gap: 18px; font-size: 34px; font-weight: 700; letter-spacing: -.025em; }
+  .brand img { width: 56px; height: 56px; display: block; }
+  h1 { position: absolute; left: 72px; top: 192px; font-size: 88px; line-height: 1; }
+  h1 div { height: 94px; white-space: nowrap; }
+  .w { display: inline-block; height: 1.06em; margin-right: .26em; overflow: visible; }
+  .w path { fill: none; stroke: currentColor; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+  .w circle { fill: currentColor; }
+  .focus { position: absolute; left: 72px; top: 408px; font-size: 28px; color: #5e5d59; }
+  .focus b { color: #141413; margin: 0 .3em; }
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 52px; padding-top: 24px; border-top: 1px solid rgba(20,20,19,.22); display: flex; justify-content: space-between; font-size: 24px; color: #5e5d59; }
+  .foot strong { font-weight: 500; color: #141413; }
+  #net { position: absolute; left: 774px; top: 56px; }
 </style></head>
-<body><div class="wrap">
-  <svg width="330" height="120" viewBox="0 0 330 120" fill="none">
-    <path d="M0 70 C20 62 40 78 60 70 S100 62 120 70 L128 20 L136 104 L146 34 L156 92 L168 48 L180 82 L192 60 L204 70 C230 64 250 76 270 70 S310 64 330 70" stroke="#d97a4a" stroke-width="2.4"/>
-    <line x1="128" y1="0" x2="128" y2="120" stroke="#e05a5a" stroke-dasharray="3 4"/>
-    <line x1="204" y1="0" x2="204" y2="120" stroke="#3fb8a8" stroke-dasharray="3 4"/>
-  </svg>
-  <div>
-    <div class="k"><i></i>Open to remote roles <span>· Brazil · UTC-3</span></div>
-    <h1>Oséias Farias</h1>
-    <h2>Machine Learning &amp; AI Engineer · MLOps</h2>
-  </div>
-  <div class="row">
-    <div class="tags">LLM agents · RAG · MLOps · AWS · control systems</div>
-    <div class="url">oseiasdfarias.github.io</div>
-  </div>
-</div></body></html>
+<body>
+  <svg id="net" width="410" height="430" viewBox="0 0 410 430" fill="none"></svg>
+  <div class="brand"><img src="../../public/favicon.svg" alt="">Oséias Farias</div>
+  <h1 aria-label="AI Engineer and Architect">
+    <div><svg class="w" viewBox="-6 0 90 106" style="width:0.9em"><g transform="translate(0 0)"><path d="M7 74.5L32 15.5L57 74.5"/><path d="M15.7 54H48.3"/></g><g transform="translate(64 0)"><path d="M8.5 15.5V74.5"/></g></svg><svg class="w" viewBox="-6 0 398 106" style="width:3.98em"><g transform="translate(0 0)"><path d="M49 15.5H11V74.5H49"/><path d="M11 45H43"/></g><g transform="translate(58 0)"><path d="M8.5 35.5V74.5"/><path d="M8.5 54.5A18.75 19 0 0 1 46 54.5V74.5"/></g><g transform="translate(114 0)"><path d="M45.5 55A19.5 19.5 0 1 0 6.5 55A19.5 19.5 0 1 0 45.5 55"/><path d="M45.5 35.5V80C45.5 92 38 96.5 27 96.5C19 96.5 13 94 9.5 90"/></g><g transform="translate(170 0)"><path d="M8.5 35.5V74.5"/><circle cx="8.5" cy="17" r="6.6"/></g><g transform="translate(190 0)"><path d="M8.5 35.5V74.5"/><path d="M8.5 54.5A18.75 19 0 0 1 46 54.5V74.5"/></g><g transform="translate(246 0)"><path d="M6.5 55H45.5A19.5 19.5 0 1 0 40.9 67.5"/></g><g transform="translate(300 0)"><path d="M6.5 55H45.5A19.5 19.5 0 1 0 40.9 67.5"/></g><g transform="translate(354 0)"><path d="M8.5 35.5V74.5"/><path d="M8.5 55C8.5 43 15.5 35.5 26 35.5H31"/></g></svg></div>
+    <div><svg class="w" viewBox="-6 0 174 106" style="width:1.74em"><g transform="translate(0 0)"><path d="M45.5 55A19.5 19.5 0 1 0 6.5 55A19.5 19.5 0 1 0 45.5 55"/><path d="M45.5 35.5V74.5"/></g><g transform="translate(56 0)"><path d="M8.5 35.5V74.5"/><path d="M8.5 54.5A18.75 19 0 0 1 46 54.5V74.5"/></g><g transform="translate(112 0)"><path d="M45.5 55A19.5 19.5 0 1 0 6.5 55A19.5 19.5 0 1 0 45.5 55"/><path d="M45.5 15.5V74.5"/></g></svg><svg class="w" viewBox="-6 0 426 106" style="width:4.26em"><g transform="translate(0 0)"><path d="M7 74.5L32 15.5L57 74.5"/><path d="M15.7 54H48.3"/></g><g transform="translate(64 0)"><path d="M8.5 35.5V74.5"/><path d="M8.5 55C8.5 43 15.5 35.5 26 35.5H31"/></g><g transform="translate(102 0)"><path d="M39.8 41.2A19.5 19.5 0 1 0 39.8 68.8"/></g><g transform="translate(152 0)"><path d="M8.5 15.5V74.5"/><path d="M8.5 54.5A18.75 19 0 0 1 46 54.5V74.5"/></g><g transform="translate(208 0)"><path d="M8.5 35.5V74.5"/><circle cx="8.5" cy="17" r="6.6"/></g><g transform="translate(228 0)"><path d="M20 17V66C20 72 23 74.5 29 74.5H37"/><path d="M7 35.5H36"/></g><g transform="translate(272 0)"><path d="M6.5 55H45.5A19.5 19.5 0 1 0 40.9 67.5"/></g><g transform="translate(326 0)"><path d="M39.8 41.2A19.5 19.5 0 1 0 39.8 68.8"/></g><g transform="translate(376 0)"><path d="M20 17V66C20 72 23 74.5 29 74.5H37"/><path d="M7 35.5H36"/></g></svg></div>
+  </h1>
+  <div class="focus">Agents in production<b>·</b>RAG and memory<b>·</b>Security</div>
+  <div class="foot"><span>Open to remote roles</span><strong>oseiasdfarias.github.io</strong></div>
+<script>
+  // Fully connected layers with one active path, like the network in the hero
+  const layers = [[70, 9], [210, 12], [340, 7]], H = 430, active = [[1, 4, 6], [2, 5, 6, 9], [3]];
+  const y = (n, i) => H / 2 + (i - (n - 1) / 2) * (n > 10 ? 35 : n > 8 ? 42 : 48);
+  let lines = '', strong = '', nodes = '';
+  layers.forEach(([x, n], l) => {
+    for (let i = 0; i < n; i++) {
+      const on = active[l].includes(i), next = layers[l + 1];
+      nodes += `<circle cx="${x}" cy="${y(n, i)}" r="${l === 2 && on ? 13 : 8}" fill="${on ? '#141413' : '#e6e4db'}" stroke="#141413" stroke-opacity="${on ? 1 : .4}"/>`;
+      if (next) for (let j = 0; j < next[1]; j++) {
+        const a = y(n, i), b = y(next[1], j), m = (x + next[0]) / 2, both = on && active[l + 1].includes(j);
+        const p = `<path d="M${x} ${a}C${m} ${a} ${m} ${b} ${next[0]} ${b}" stroke="#141413" stroke-opacity="${both ? .85 : .09}" stroke-width="${both ? 1.8 : 1}"/>`;
+        both ? strong += p : lines += p;
+      }
+    }
+  });
+  document.getElementById('net').innerHTML = lines + strong + nodes;
+</script>
+</body></html>
