@@ -25,7 +25,7 @@ import { ProjectDiagram } from './components/ProjectDiagram';
 import { Certifications, FeaturedCerts } from './components/Certifications';
 import { HeroNeural } from './components/HeroNeural';
 import { HeroTransformer } from './components/HeroTransformer';
-import { MediumPosts } from './components/MediumPosts';
+import { BuilderCenter } from './components/BuilderCenter';
 import { TrustBand, StackGrid } from './components/BrandSections';
 import { LogoPlate } from './components/BrandMark';
 import { LogoMark } from './components/LogoMark';
@@ -1302,27 +1302,8 @@ const App: React.FC = () => {
           padding: 'clamp(40px,6vw,72px) 0',
           borderBottom: '1px solid var(--line)',
         }}>
-          <SectionHeader num="§08" title={pt ? 'Artigos' : 'Writing'} subtitle={pt ? 'AWS BUILDER CENTER · MEDIUM' : 'AWS BUILDER CENTER · MEDIUM'} />
-          <FadeIn>
-            <a href="https://builder.aws.com/content/3Nf4dnA3LmZBFqO9sYoSsJE7mmD/architecting-agentic-systems-on-aws-the-system-around-the-agent"
-              target="_blank" rel="noreferrer" className="cert-card" style={{ marginBottom: 28 }}>
-              <div style={{ minWidth: 0, flex: 1 }}>
-                <div className="cert-title pub-title">Architecting agentic systems on AWS: the system around the agent</div>
-                <div className="cert-meta">
-                  <span className="cert-issuer">AWS Builder Center</span>
-                  <span aria-hidden="true">·</span>
-                  <span style={{ whiteSpace: 'nowrap' }}>{pt ? 'dez 2026' : 'Dec 2026'}</span>
-                </div>
-                <p style={{ fontSize: 14, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '10px 0 0' }}>
-                  {pt
-                    ? 'Meu primeiro artigo na comunidade de builders da AWS: o sistema em volta de um agente em produção, com AgentCore, Bedrock Guardrails, execução durável com SQS e Step Functions, aprovação humana e fronteiras de confiança. Três leitores acharam um bug e um limite que eu não tinha previsto, e as correções entraram no artigo.'
-                    : 'My first article in the AWS builder community: the system around an agent in production, with AgentCore, Bedrock Guardrails, durable execution with SQS and Step Functions, human approval and trust boundaries. Three readers found a bug and a limit I had missed, and the fixes went into the article.'}
-                </p>
-              </div>
-              <ArrowUpRight size={12} className="cert-arrow" />
-            </a>
-          </FadeIn>
-          <MediumPosts lang={lang} />
+          <SectionHeader num="§08" title={pt ? 'Artigos' : 'Writing'} subtitle="AWS BUILDER CENTER" />
+          <BuilderCenter lang={lang} />
         </section>
 
         {/* ── COMMUNITY §09 ─────────────────────────────────── */}

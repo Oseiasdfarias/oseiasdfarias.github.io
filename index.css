@@ -471,3 +471,59 @@ a.badge-card:hover, a.badge-card:focus-visible { border-color: var(--line-2); }
 @media (min-width: 1024px) {
   .hero-line { display: inline; }
 }
+
+/* ── Artigos: AWS Builder Center ── */
+.bc { display: grid; gap: 20px; }
+.bc-lead { margin: 0 0 8px; font-size: 16px; line-height: 1.6; color: var(--fg-muted); max-width: 62ch; }
+.bc-lead b { display: block; font: 500 21px/1.35 'Space Grotesk', sans-serif; letter-spacing: -.02em; color: var(--fg); }
+.bc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; }
+.bc-cell { display: flex; min-width: 0; }
+.bc-card { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 12px; color: var(--fg); text-decoration: none; }
+.bc-cover { aspect-ratio: 40 / 21; border-radius: 12px; overflow: hidden; background: #000; }
+.bc-banner { width: 100%; height: 100%; display: block; }
+.bc-banner text { fill: #fff; font-family: 'JetBrains Mono', monospace; font-weight: 400; letter-spacing: -.01em; }
+.bc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.bc-body { flex: 1; display: flex; flex-direction: column; padding: 20px 10px 10px; min-width: 0; }
+.bc-meta { display: flex; gap: 12px; font-size: 13.5px; color: var(--fg-soft); }
+.bc-title { margin: 10px 0; font: 500 20px/1.25 'Space Grotesk', sans-serif; letter-spacing: -.02em; text-wrap: balance; }
+.bc-excerpt { margin: 0 0 20px; font-size: 15px; line-height: 1.6; color: var(--fg-muted); }
+.bc-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 13.5px; color: var(--fg-soft); }
+.bc-arrow { flex-shrink: 0; color: var(--fg-soft); transition: transform .3s, color .3s; }
+a.bc-card:hover .bc-arrow, .bc-author:hover .bc-arrow { color: var(--accent); transform: translate(2px, -2px); }
+/* Cartão do perfil: o banner de compartilhamento do Builder Center, preto nos dois temas */
+.bc-author {
+  --u: 96px; --rule: #3a3a3a; position: relative; overflow: hidden; display: block; border-radius: 16px;
+  border: 1px solid var(--rule); background: #000; color: #fff; text-decoration: none;
+}
+.bc-author::before { content: ''; position: absolute; z-index: 1; left: var(--u); top: 0; height: calc(var(--u) * 3); width: 1px; background: var(--rule); }
+.bc-rail { width: var(--u); height: var(--u); flex-shrink: 0; display: block; }
+.bc-top { display: flex; height: calc(var(--u) * 3); }
+.bc-brand { flex: 1; align-self: center; padding-left: 36px; font: 400 44px/1.25 'JetBrains Mono', monospace; }
+.bc-brand span { display: block; }
+.bc-tiles { width: calc(var(--u) * 4); height: calc(var(--u) * 3); flex-shrink: 0; }
+.bc-who { display: flex; align-items: center; border-top: 1px solid var(--rule); }
+.bc-who > img { width: var(--u); height: var(--u); object-fit: cover; flex-shrink: 0; }
+.bc-author-name { flex: 1; min-width: 0; padding: 0 20px; display: flex; flex-direction: column; gap: 3px; font-size: 15px; color: #b5b5b0; }
+.bc-author-name b { font: 500 21px/1.2 'Space Grotesk', sans-serif; letter-spacing: -.02em; color: #fff; }
+.bc-author-go { display: inline-flex; align-items: center; gap: 6px; padding-right: 28px; white-space: nowrap; font-size: 15px; }
+.bc-author .bc-arrow { color: #b5b5b0; }
+.bc-author:hover .bc-arrow { color: #fff; }
+.bc-badges { display: flex; flex-wrap: wrap; gap: 12px 28px; padding: 16px 20px; border-top: 1px solid var(--rule); font-size: 14px; color: #b5b5b0; }
+.bc-badges > span { display: inline-flex; align-items: center; gap: 10px; }
+.bc-badges img { width: 40px; height: 40px; }
+@media (max-width: 639px) {
+  .bc-author { --u: 60px; }
+  .bc-brand { padding-left: 14px; font-size: clamp(16px, 5.4vw, 22px); }
+  .bc-tiles { width: calc(100vw - 215px); max-width: 240px; height: auto; align-self: flex-start; }
+  .bc-who { flex-wrap: wrap; }
+  .bc-author-name { padding: 0 12px; font-size: 13px; }
+  .bc-author-name b { font-size: 17px; }
+  .bc-author-go { width: 100%; justify-content: space-between; padding: 14px 16px; border-top: 1px solid var(--rule); }
+}
+@media (min-width: 860px) {
+  .bc-card.is-featured { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: stretch; }
+  .bc-card.is-featured .bc-cover { align-self: center; }
+  .bc-card.is-featured .bc-body { padding: 18px 20px 14px 30px; }
+  .bc-card.is-featured .bc-title { font-size: clamp(25px, 2.5vw, 33px); line-height: 1.15; margin: 16px 0; }
+  .bc-card.is-featured .bc-excerpt { font-size: 16px; }
+}
