@@ -3,8 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { Language } from '../types';
 import { BrandMark } from './BrandMark';
-import { Mascots } from './Mascots';
-import { OtensorRing } from './OtensorRing';
+import { OtensorMark } from './OtensorMark';
 import { KitIcon, KitIconName } from './KitIcon';
 
 // Seção final "Onde estou online": a consultoria como serviço, o mesmo assunto do otensor em
@@ -16,7 +15,7 @@ type Channel = { icon: string; name: T2; handle: T2; href: string; desc: T2 };
 const PATHS: { tag: T2; title: T2; lead: T2; channels: Channel[] }[] = [
   {
     tag: ['Redes de vídeo', 'Video'],
-    title: ['Para entusiastas', 'For enthusiasts'],
+    title: ['Para quem tem curiosidade', 'For the curious'],
     lead: [
       'Uma ideia por vídeo, em linguagem do dia a dia. Dá para acompanhar sem nunca ter programado.',
       'One idea per video, in everyday language. No programming background needed. In Portuguese.',
@@ -25,23 +24,25 @@ const PATHS: { tag: T2; title: T2; lead: T2; channels: Channel[] }[] = [
       { icon: 'youtube', name: ['YouTube', 'YouTube'], handle: ['@otensor', '@otensor'], href: 'https://www.youtube.com/@otensor',
         desc: ['Todos os vídeos, organizados por série. 1,7 mil inscritos.', 'Every video, organized by series. 1.7k subscribers.'] },
       { icon: 'instagram', name: ['Instagram', 'Instagram'], handle: ['@_otensor', '@_otensor'], href: 'https://www.instagram.com/_otensor/',
-        desc: ['Os vídeos em Reels, com stories e conversa nos comentários.', 'The videos as Reels, plus stories and conversation in the comments.'] },
+        desc: ['O dia a dia de quem trabalha com IA, e os vídeos em Reels.', 'My days working with AI, and the videos as Reels. In Portuguese.'] },
+      { icon: 'tiktok', name: ['TikTok', 'TikTok'], handle: ['@otensor', '@otensor'], href: 'https://www.tiktok.com/@otensor',
+        desc: ['Só os vídeos curtos, um assunto por vez.', 'Just the short videos, one topic at a time.'] },
     ],
   },
   {
     tag: ['Profissional', 'Professional'],
     title: ['Para quem decide', 'For decision makers'],
     lead: [
-      'Onde um agente de IA vale a pena, quanto custa por mês e que risco traz, sem jargão e sem promessa.',
-      'Where an AI agent is worth it, what it costs per month and what risks it brings, with no jargon and no hype.',
+      'Onde um agente de IA vale a pena, quanto custa por mês e o que pode dar errado, em linguagem de quem toca a empresa.',
+      'Where an AI agent is worth it, what it costs per month and what can go wrong, in plain business language.',
     ],
     channels: [
       { icon: 'otensor', name: ['Site e blog', 'Website and blog'], handle: ['otensor.com.br', 'otensor.com.br'], href: 'https://otensor.com.br/',
-        desc: ['Artigos sobre onde usar IA, quanto custa e quais são os riscos.', 'Articles on where to use AI, what it costs and what the risks are. In Portuguese.'] },
+        desc: ['A consultoria, com etapas e preços abertos, e artigos curtos para quem decide.', 'The consultancy, with open steps and prices, plus short articles. In Portuguese.'] },
       { icon: 'linkedin', name: ['LinkedIn', 'LinkedIn'], handle: ['Oséias Farias', 'Oséias Farias'], href: 'https://www.linkedin.com/in/oseiasfarias/',
         desc: ['Minha trajetória, meus projetos e contato direto comigo.', 'My background, my projects and a direct line to me.'] },
       { icon: 'linkedin', name: ['LinkedIn', 'LinkedIn'], handle: ['otensor', 'otensor'], href: 'https://www.linkedin.com/company/otensor-ia/',
-        desc: ['A página da consultoria, com publicações sobre gestão, custo e risco de IA.', 'The consultancy page, with posts on managing AI, its cost and its risks.'] },
+        desc: ['A página da consultoria: serviços, custo e risco de IA na empresa.', 'The consultancy page: services, cost and risks of AI at work.'] },
     ],
   },
 ];
@@ -57,17 +58,17 @@ const PHASES: { icon: KitIconName; name: T2; desc: T2 }[] = [
 
 const FRONTS: { title: T2; desc: T2 }[] = [
   {
-    title: ['Agentes de IA na empresa', 'AI agents for companies'],
+    title: ['IA agêntica na empresa', 'Agentic AI for companies'],
     desc: [
-      'Para pequenas e médias empresas, em três fases. Dá para parar no fim de qualquer uma.',
-      'For small and mid-sized companies, in three phases. You can stop at the end of any of them.',
+      'Um agente assume o repetido e a sua equipe fica com as decisões. São três fases, e dá para parar no fim de qualquer uma.',
+      'An agent takes the repetitive work and your team keeps the decisions. Three phases, and you can stop at the end of any of them.',
     ],
   },
   {
     title: ['IA no seu dia a dia', 'AI in your daily work'],
     desc: [
-      'Encontros individuais por videochamada, a partir das tarefas reais do seu trabalho.',
-      'One-on-one video sessions built around the real tasks in your job.',
+      'Consultoria individual por videochamada, em cima das suas tarefas de verdade. Para qualquer área, sem precisar programar.',
+      'One-on-one video sessions built around your real tasks. For any field, no coding needed.',
     ],
   },
 ];
@@ -95,7 +96,7 @@ const Reveal: React.FC<{ className: string; delay?: number; children: React.Reac
 const ChannelLink: React.FC<{ c: Channel; i: 0 | 1 }> = ({ c, i }) => (
   <a className="ch-link brand-host" href={c.href} target="_blank" rel="noreferrer">
     <span className="ch-icon" aria-hidden="true">
-      {c.icon === 'otensor' ? <OtensorRing size={24} /> : <BrandMark id={c.icon} height={22} maxWidth={26} />}
+      {c.icon === 'otensor' ? <OtensorMark size={24} /> : <BrandMark id={c.icon} height={22} maxWidth={26} />}
     </span>
     <span className="ch-link-body">
     <span className="ch-link-head">
@@ -114,11 +115,11 @@ export const Channels: React.FC<{ lang: Language }> = ({ lang }) => {
   return (
     <div className="channels">
       <div className="ch-intro">
-        <OtensorRing size={76} />
+        <OtensorMark size={76} />
         <p>
         {pt
-          ? 'O otensor é meu projeto sobre agentes de IA: como funcionam, quanto custam e onde falham. Falo do mesmo assunto de dois jeitos: em vídeo, para entusiastas de IA, e em conversa de trabalho, para quem decide numa empresa.'
-          : 'otensor is my project about AI agents: how they work, what they cost and where they fail. I cover the same subject in two ways: on video, for AI enthusiasts, and in business terms, for people who make decisions at a company.'}
+          ? 'O otensor é a minha consultoria de agentes de IA e também o lugar onde eu explico o assunto. Ajudo empresas e profissionais a descobrir onde a IA vale a pena, quanto custa e o que pode dar errado. Nos vídeos, conto a mesma coisa em linguagem do dia a dia.'
+          : 'otensor is my AI agent consultancy and also where I explain the subject. I help companies and professionals find out where AI is worth it, what it costs and what can go wrong. On video, I tell the same story in everyday language.'}
         </p>
       </div>
 
@@ -128,8 +129,8 @@ export const Channels: React.FC<{ lang: Language }> = ({ lang }) => {
           <h3>{pt ? 'Consultoria em IA agêntica' : 'Agentic AI consulting'}</h3>
           <p className="ch-lead">
             {pt
-              ? 'Presto consultoria para decidir onde a IA vale a pena e colocá-la para funcionar com custo e risco medidos.'
-              : 'I offer consulting to work out where AI is worth using and to put it to work with measured cost and risk.'}
+              ? 'Tem uma tarefa que a sua equipe repete todo dia? Me conta em 20 minutos, de graça, e eu te digo se vale a pena usar IA ali e por onde começar.'
+              : 'Is there a task your team repeats every day? Tell me about it in a free 20-minute call and I will tell you if AI is worth it there and where to start.'}
           </p>
           <a href="https://otensor.com.br/" target="_blank" rel="noreferrer" className="btn btn-primary">
             {pt ? 'Conhecer a consultoria' : 'See the consulting service'} <ArrowUpRight size={14} />
@@ -159,14 +160,13 @@ export const Channels: React.FC<{ lang: Language }> = ({ lang }) => {
 
       <div className="ch-paths">
         {PATHS.map((p, k) => (
-          <Reveal key={p.tag[1]} className={k === 0 ? 'ch-box ch-video' : 'ch-box'} delay={k * 0.08}>
+          <Reveal key={p.tag[1]} className="ch-box" delay={k * 0.08}>
             <span className="badge">{p.tag[i]}</span>
-            <h3><span>{p.title[i]}</span></h3>
+            <h3>{p.title[i]}</h3>
             <p className="ch-lead">{p.lead[i]}</p>
             <div className="ch-links">
               {p.channels.map(c => <ChannelLink key={c.href} c={c} i={i} />)}
             </div>
-            {k === 0 && <Mascots />}
           </Reveal>
         ))}
       </div>

@@ -57,6 +57,7 @@ export const BRANDS: Record<string, Brand> = {
   'instagram': { name: "Instagram", src: 'logos/tech/instagram.svg', hex: '#E4405F', kind: 'mono' },
   'linkedin': { name: "LinkedIn", src: 'logos/tech/linkedin.svg', hex: '#0A66C2', kind: 'mono' },
   'youtube': { name: "YouTube", src: 'logos/tech/youtube.svg', hex: '#FF0000', kind: 'mono' },
+  'tiktok': { name: "TikTok", src: 'logos/tech/tiktok.svg', hex: '#FE2C55', kind: 'mono' },
   'github': { name: "GitHub", src: 'logos/tech/github.svg', hex: '#181717', kind: 'mono', dark: true },
   'pypi': { name: "PyPI", src: 'logos/tech/pypi.svg', hex: '#3775A9', kind: 'mono' },
   'coursera': { name: "Coursera", src: 'logos/tech/coursera.svg', hex: '#0056D2', kind: 'mono' },
