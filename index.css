@@ -420,16 +420,6 @@ a.badge-card:hover, a.badge-card:focus-visible { border-color: var(--line-2); }
 /* ligação entre as fases: traço e ponta de seta, na vertical no celular e na horizontal no desktop */
 .ch-phases li + li::before { content: ''; position: absolute; top: -36px; left: 50%; width: 1px; height: 26px; background: var(--fg-soft); }
 .ch-phases li + li::after { content: ''; position: absolute; top: -18px; left: 50%; width: 7px; height: 7px; margin-left: -3.5px; border: solid var(--fg); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
-/* lado dos vídeos: letra e faixa amarela do canal, e o piso dos mascotes */
-[data-theme-root] .ch-video h3 { font-family: 'Bricolage Grotesque', 'Space Grotesk', sans-serif !important; font-weight: 800; line-height: 1.25; }
-.ch-video h3 span { padding: 0 .22em .04em; background: #ffe03a; color: #15171a; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-.ch-video .ch-links { flex: none; }
-.ch-video .ch-links .ch-link:last-child { padding-bottom: 14px; }
-.ch-ground { flex: 1 0 clamp(88px, 22vw, 108px); width: calc(100% + 44px); margin: 0 -22px -24px;
-  background: linear-gradient(#aab4bd 0 0) 0 calc(100% - 18px) / 100% 2px no-repeat, linear-gradient(#dfe5ea 0 0) 0 100% / 100% 18px no-repeat; }
-.theme-dark .ch-ground { background: linear-gradient(#5b6772 0 0) 0 calc(100% - 18px) / 100% 2px no-repeat, linear-gradient(#2d363f 0 0) 0 100% / 100% 18px no-repeat; }
-.ch-video { position: relative; overflow: hidden; }
-.ch-mascots { position: absolute; left: 0; bottom: 0; z-index: 1; pointer-events: none; }
 .ch-more { display: grid; gap: 12px; }
 .ch-more-item { border: 1px solid var(--line); background: var(--panel); }
 .ch-more-item .ch-link { height: 100%; padding: 16px 18px; }
